@@ -11,6 +11,8 @@ import LevelInfoModal from '../../components/LevelInfo/LevelInfoModal';
 import LoadingSkeleton from '../../components/States/LoadingSkeleton';
 import ErrorState from '../../components/States/ErrorState';
 import BottomNavBar from '../../components/Navigation/BottomNavBar';
+import { VECoin } from '../../components/Badges/VECoin';
+import { GemCrystal } from '../../components/Badges/GemCrystal';
 import { soundEffects } from '../../utils/audio';
 
 import { 
@@ -19,10 +21,10 @@ import {
   VolumeX, 
   Smartphone, 
   Monitor, 
-  RotateCcw, 
+  Bell,
+  SlidersHorizontal,
   Gamepad2,
-  Activity,
-  Compass
+  CheckCircle2
 } from 'lucide-react';
 
 export const LevelDashboard = () => {
@@ -34,6 +36,7 @@ export const LevelDashboard = () => {
   const [viewLayout, setViewLayout] = useState('responsive');
   const [isMuted, setIsMuted] = useState(false);
   const [simState, setSimState] = useState('normal');
+  const [showDevControls, setShowDevControls] = useState(false);
 
   const [isLevelUpModalOpen, setIsLevelUpModalOpen] = useState(false);
   const [levelInfoModal, setLevelInfoModal] = useState({ isOpen: false, type: 'level' });
@@ -127,122 +130,272 @@ export const LevelDashboard = () => {
     setIsMuted(muted);
   };
 
-  const progressPercent = Math.min(100, Math.round((userData.currentXP / userData.requiredXP) * 100));
+  const scrollToSection = (id) => {
+    setActiveTab(id);
+    const elem = document.getElementById(id);
+    if (elem) {
+      elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <div 
       style={{ 
         minHeight: '100vh', 
-        backgroundColor: '#161827', 
+        backgroundColor: '#121526', 
         color: '#FFFFFF',
-        position: 'relative',
-        paddingBottom: viewLayout === 'mobile-mockup' ? '0' : '90px'
+        position: 'relative'
       }}
     >
-      {/* Top Floating Evaluation Toolbar */}
-      <div 
+      {/* Top Navbar */}
+      <nav 
         style={{
           position: 'sticky',
           top: 0,
           zIndex: 500,
-          background: 'rgba(10, 12, 22, 0.95)',
+          background: 'rgba(14, 17, 32, 0.92)',
           backdropFilter: 'blur(16px)',
           borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          padding: '8px 18px',
+          padding: '10px 24px',
           display: 'flex',
-          flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '10px'
+          gap: '14px'
         }}
       >
+        {/* Brand */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div 
+            style={{
+              width: '28px',
+              height: '28px',
+              borderRadius: '8px',
+              background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#161827',
+              fontWeight: 900,
+              fontSize: '0.9rem',
+              fontFamily: "'Outfit', sans-serif"
+            }}
+          >
+            V
+          </div>
           <span 
             style={{ 
               fontFamily: "'Outfit', sans-serif", 
               fontWeight: 900, 
-              fontSize: '0.95rem', 
-              color: '#FBBF24',
+              fontSize: '1.05rem', 
+              color: '#FFFFFF',
               letterSpacing: '0.5px' 
             }}
           >
-            VELOOP REWARDS
-          </span>
-          <span 
-            style={{ 
-              background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)', 
-              color: '#161827', 
-              fontSize: '0.66rem', 
-              fontWeight: 900, 
-              padding: '2px 8px', 
-              borderRadius: '6px' 
-            }}
-          >
-            PREMIUM REDESIGN
+            VELOOP <span style={{ color: '#FBBF24', fontSize: '0.8rem', fontWeight: 800 }}>REWARDS</span>
           </span>
         </div>
 
-        {/* Demo Switchers for Reviewers */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          {/* Layout switcher */}
-          <div style={{ display: 'flex', background: 'rgba(255,255,255,0.06)', borderRadius: '12px', padding: '2px' }}>
+        {/* Center Nav Links (Desktop) */}
+        {viewLayout === 'responsive' && (
+          <div 
+            className="d-none d-md-flex" 
+            style={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: '6px',
+              background: 'rgba(255, 255, 255, 0.04)',
+              padding: '3px 6px',
+              borderRadius: '14px',
+              border: '1px solid rgba(255, 255, 255, 0.06)'
+            }}
+          >
+            {[
+              { id: 'overview', label: 'Overview' },
+              { id: 'progression', label: 'Progression' },
+              { id: 'arcade', label: 'Arcade' },
+              { id: 'earning', label: 'Earning Hub' }
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                style={{
+                  background: activeTab === item.id ? 'rgba(255, 255, 255, 0.12)' : 'none',
+                  color: activeTab === item.id ? '#FFFFFF' : '#94A3B8',
+                  border: 'none',
+                  borderRadius: '10px',
+                  padding: '5px 12px',
+                  fontSize: '0.78rem',
+                  fontWeight: activeTab === item.id ? 800 : 600,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease'
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Right Tools & Balances */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {/* VE Coin Pill */}
+          <div 
+            style={{
+              background: 'rgba(245, 158, 11, 0.1)',
+              border: '1px solid rgba(245, 158, 11, 0.25)',
+              borderRadius: '20px',
+              padding: '4px 10px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px',
+              fontSize: '0.82rem',
+              fontWeight: 800,
+              color: '#FDE68A'
+            }}
+          >
+            <VECoin size={15} glow={false} />
+            <span>{userData?.veBalance?.toLocaleString() || '1,240'}</span>
+          </div>
+
+          {/* Gems Pill */}
+          <div 
+            style={{
+              background: 'rgba(168, 85, 247, 0.1)',
+              border: '1px solid rgba(168, 85, 247, 0.25)',
+              borderRadius: '20px',
+              padding: '4px 10px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px',
+              fontSize: '0.82rem',
+              fontWeight: 800,
+              color: '#E9D5FF'
+            }}
+          >
+            <GemCrystal size={14} variant="amethyst" glow={false} />
+            <span>{userData?.gemsBalance || 85}</span>
+          </div>
+
+          {/* Audio Mute */}
+          <button
+            onClick={toggleSound}
+            style={{
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '50%',
+              width: '32px',
+              height: '32px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: isMuted ? '#64748B' : '#FBBF24',
+              cursor: 'pointer'
+            }}
+            title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
+          >
+            {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+          </button>
+
+          {/* Preview / Dev Controls Dropdown Toggle */}
+          <button
+            onClick={() => setShowDevControls(!showDevControls)}
+            style={{
+              background: showDevControls ? '#F59E0B' : 'rgba(255, 255, 255, 0.08)',
+              color: showDevControls ? '#161827' : '#94A3B8',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: '10px',
+              padding: '5px 10px',
+              fontSize: '0.74rem',
+              fontWeight: 800,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px'
+            }}
+            title="Preview options (Mobile view, states, celebration demo)"
+          >
+            <SlidersHorizontal size={13} />
+            <span className="d-none d-sm-inline">Preview</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Floating Preview Tools Panel */}
+      {showDevControls && (
+        <div 
+          style={{
+            position: 'absolute',
+            top: '56px',
+            right: '24px',
+            zIndex: 600,
+            background: 'rgba(18, 22, 40, 0.98)',
+            backdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 255, 255, 0.15)',
+            borderRadius: '16px',
+            padding: '14px',
+            boxShadow: '0 16px 40px rgba(0,0,0,0.6)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+            width: '280px',
+            animation: 'fadeIn 0.15s ease-out'
+          }}
+        >
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            Display Layout
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
             <button
-              onClick={() => setViewLayout('responsive')}
+              onClick={() => { setViewLayout('responsive'); setShowDevControls(false); }}
               style={{
-                background: viewLayout === 'responsive' ? '#F59E0B' : 'none',
-                color: viewLayout === 'responsive' ? '#161827' : '#94A3B8',
+                background: viewLayout === 'responsive' ? '#F59E0B' : 'rgba(255,255,255,0.06)',
+                color: viewLayout === 'responsive' ? '#161827' : '#FFFFFF',
                 border: 'none',
-                borderRadius: '10px',
-                padding: '5px 12px',
-                fontSize: '0.74rem',
+                borderRadius: '8px',
+                padding: '6px',
+                fontSize: '0.75rem',
                 fontWeight: 800,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px'
+                cursor: 'pointer'
               }}
-              title="Full Responsive Desktop View"
             >
-              <Monitor size={13} /> Desktop View
+              Desktop
             </button>
             <button
-              onClick={() => setViewLayout('mobile-mockup')}
+              onClick={() => { setViewLayout('mobile-mockup'); setShowDevControls(false); }}
               style={{
-                background: viewLayout === 'mobile-mockup' ? '#F59E0B' : 'none',
-                color: viewLayout === 'mobile-mockup' ? '#161827' : '#94A3B8',
+                background: viewLayout === 'mobile-mockup' ? '#F59E0B' : 'rgba(255,255,255,0.06)',
+                color: viewLayout === 'mobile-mockup' ? '#161827' : '#FFFFFF',
                 border: 'none',
-                borderRadius: '10px',
-                padding: '5px 12px',
-                fontSize: '0.74rem',
+                borderRadius: '8px',
+                padding: '6px',
+                fontSize: '0.75rem',
                 fontWeight: 800,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '5px'
+                cursor: 'pointer'
               }}
-              title="Mobile Device Mockup View"
             >
-              <Smartphone size={13} /> Mobile Mockup
+              Mobile Frame
             </button>
           </div>
 
-          {/* State selector */}
-          <div style={{ display: 'flex', background: 'rgba(255,255,255,0.06)', borderRadius: '12px', padding: '2px' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '4px' }}>
+            Simulate State
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
             {[
               { id: 'normal', label: 'Normal' },
-              { id: 'loading', label: 'Loading' },
+              { id: 'loading', label: 'Skeleton' },
               { id: 'empty', label: 'Empty' },
               { id: 'error', label: 'Error' }
             ].map(st => (
               <button
                 key={st.id}
-                onClick={() => setSimState(st.id)}
+                onClick={() => { setSimState(st.id); setShowDevControls(false); }}
                 style={{
-                  background: simState === st.id ? 'rgba(255,255,255,0.18)' : 'none',
-                  color: simState === st.id ? '#FFFFFF' : '#94A3B8',
+                  background: simState === st.id ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.06)',
+                  color: '#FFFFFF',
                   border: 'none',
-                  borderRadius: '10px',
-                  padding: '5px 9px',
+                  borderRadius: '8px',
+                  padding: '6px',
                   fontSize: '0.72rem',
                   fontWeight: 700,
                   cursor: 'pointer'
@@ -253,76 +406,55 @@ export const LevelDashboard = () => {
             ))}
           </div>
 
-          {/* Trigger Celebration Demo Button */}
           <button
-            onClick={() => setIsLevelUpModalOpen(true)}
+            onClick={() => { setIsLevelUpModalOpen(true); setShowDevControls(false); }}
             style={{
               background: 'linear-gradient(135deg, #A855F7 0%, #7E22CE 100%)',
               color: '#FFFFFF',
               border: 'none',
-              borderRadius: '12px',
-              padding: '5px 12px',
-              fontSize: '0.74rem',
-              fontWeight: 900,
+              borderRadius: '10px',
+              padding: '8px',
+              fontSize: '0.75rem',
+              fontWeight: 800,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
-              gap: '4px',
-              boxShadow: '0 0 12px rgba(168, 85, 247, 0.45)'
-            }}
-            title="Preview Level-Up Celebration Modal"
-          >
-            <Sparkles size={13} /> Level Up Demo
-          </button>
-
-          {/* Sound Toggle */}
-          <button
-            onClick={toggleSound}
-            style={{
-              background: 'rgba(255,255,255,0.08)',
-              color: isMuted ? '#94A3B8' : '#FBBF24',
-              border: 'none',
-              borderRadius: '50%',
-              width: '30px',
-              height: '30px',
-              display: 'flex',
-              alignItems: 'center',
               justifyContent: 'center',
-              cursor: 'pointer'
+              gap: '6px',
+              marginTop: '4px'
             }}
-            title={isMuted ? 'Unmute Sound FX' : 'Mute Sound FX'}
           >
-            {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+            <Sparkles size={14} /> Trigger Level Up Demo
           </button>
         </div>
-      </div>
+      )}
 
       {/* Main Container */}
-      <div 
+      <main 
         style={{
           width: '100%',
-          maxWidth: viewLayout === 'mobile-mockup' ? '430px' : '1240px',
+          maxWidth: viewLayout === 'mobile-mockup' ? '420px' : '1180px',
           margin: '0 auto',
-          padding: viewLayout === 'mobile-mockup' ? '16px 12px 100px' : '26px 20px',
+          padding: viewLayout === 'mobile-mockup' ? '16px 12px 30px' : '20px 20px 60px',
           transition: 'max-width 0.3s ease'
         }}
       >
-        {/* Mobile Mockup Mode */}
-        {viewLayout === 'mobile-mockup' && (
+        {/* Mobile Mockup Wrapper */}
+        {viewLayout === 'mobile-mockup' ? (
           <div 
             style={{
-              border: '10px solid #282C3F',
-              borderRadius: '44px',
+              border: '8px solid #242940',
+              borderRadius: '40px',
               overflow: 'hidden',
-              background: '#161827',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.1)',
-              padding: '20px 16px',
+              background: '#121526',
+              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8)',
+              padding: '16px 14px 70px',
               position: 'relative'
             }}
           >
             {/* Phone Notch */}
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
-              <div style={{ width: '120px', height: '18px', backgroundColor: '#0A0C16', borderRadius: '14px' }} />
+              <div style={{ width: '110px', height: '16px', backgroundColor: '#090B14', borderRadius: '14px' }} />
             </div>
 
             {simState === 'loading' ? (
@@ -331,90 +463,47 @@ export const LevelDashboard = () => {
               <ErrorState onRetry={() => setSimState('normal')} />
             ) : (
               <div>
-                {activeTab === 'home' && (
-                  <>
-                    <LevelHero 
-                      userData={userData} 
-                      onOpenLevelInfo={() => setLevelInfoModal({ isOpen: true, type: 'level' })}
-                      onTriggerLevelUp={() => setIsLevelUpModalOpen(true)}
-                      onOpenNotifications={() => alert('All recent rewards and level perks are up to date!')}
-                    />
+                <LevelHero 
+                  userData={userData} 
+                  onOpenLevelInfo={() => setLevelInfoModal({ isOpen: true, type: 'level' })}
+                  onTriggerLevelUp={() => setIsLevelUpModalOpen(true)}
+                />
 
-                    <NextLevelRewardCard 
-                      rewardData={userData.nextLevelReward}
-                      currentLevel={userData.currentLevel}
-                      nextLevel={userData.nextLevel}
-                      progressPercent={progressPercent}
-                      onOpenRewardInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
-                    />
+                <div style={{ marginTop: '14px' }}>
+                  <NextLevelRewardCard 
+                    rewardData={userData.nextLevelReward}
+                    nextLevel={userData.nextLevel}
+                    onOpenRewardInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
+                  />
+                </div>
 
-                    <LevelRoadmap 
-                      levels={levelRoadmap}
-                      currentLevel={userData.currentLevel}
-                    />
+                <div style={{ marginTop: '18px' }}>
+                  <LevelRoadmap 
+                    levels={levelRoadmap}
+                    currentLevel={userData.currentLevel}
+                  />
+                </div>
 
-                    <EarnMoreXP 
-                      activities={activitiesList}
-                      userData={userData}
-                      onLaunchGame={() => setActiveTab('game')}
-                      onClaimActivityReward={handleClaimActivityReward}
-                    />
-                  </>
-                )}
-
-                {activeTab === 'earn' && (
+                <div style={{ marginTop: '18px' }}>
                   <EarnMoreXP 
                     activities={activitiesList}
                     userData={userData}
                     onLaunchGame={() => setActiveTab('game')}
                     onClaimActivityReward={handleClaimActivityReward}
                   />
-                )}
+                </div>
 
-                {activeTab === 'game' && (
-                  <GameContainer 
-                    currentXP={userData.currentXP}
-                    requiredXP={userData.requiredXP}
-                    currentLevel={userData.currentLevel}
-                    nextLevel={userData.nextLevel}
-                    highScore={userData.highScoreXPGame}
-                    onRewardEarned={handleGameRewardEarned}
-                    onClose={() => setActiveTab('home')}
-                    onOpenRulesInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
-                  />
-                )}
-
-                {activeTab === 'rewards' && (
-                  <>
-                    <NextLevelRewardCard 
-                      rewardData={userData.nextLevelReward}
-                      currentLevel={userData.currentLevel}
-                      nextLevel={userData.nextLevel}
-                      progressPercent={progressPercent}
-                      onOpenRewardInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
-                    />
-                    <LevelRoadmap 
-                      levels={levelRoadmap}
-                      currentLevel={userData.currentLevel}
-                    />
-                  </>
-                )}
-
-                {activeTab === 'activity' && (
-                  <XPActivity 
-                    activities={simState === 'empty' ? [] : recentActivitiesList}
-                    todayXP={userData.todayXPEarned}
-                    todayVEs={userData.todayVEsEarned}
-                    onStartEarning={() => setActiveTab('earn')}
-                  />
-                )}
+                {/* Bottom Navigation strictly for mockup */}
+                <BottomNavBar 
+                  activeTab={activeTab} 
+                  onTabChange={(tab) => setActiveTab(tab)} 
+                  isInsideMockup={true}
+                />
               </div>
             )}
           </div>
-        )}
-
-        {/* Responsive Desktop / Tablet Layout */}
-        {viewLayout === 'responsive' && (
+        ) : (
+          /* Sleek Minimal Desktop Layout */
           <div>
             {simState === 'loading' ? (
               <LoadingSkeleton />
@@ -422,80 +511,84 @@ export const LevelDashboard = () => {
               <ErrorState onRetry={() => setSimState('normal')} />
             ) : (
               <div>
-                {/* 2-Column Hero + Next Reward Grid */}
+                {/* Clean Page Title Greeting */}
+                <div style={{ marginBottom: '16px' }} id="overview">
+                  <h1 
+                    style={{ 
+                      fontFamily: "'Outfit', sans-serif", 
+                      fontSize: '1.45rem', 
+                      fontWeight: 900, 
+                      color: '#FFFFFF',
+                      margin: 0,
+                      letterSpacing: '-0.3px'
+                    }}
+                  >
+                    Good Morning, {userData?.name || 'VeLooper'} 👋
+                  </h1>
+                  <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '3px 0 0' }}>
+                    Track your level journey, unlock milestone chests, and climb the tiers.
+                  </p>
+                </div>
+
+                {/* Top 2-Column Hero & Next Reward Grid */}
                 <div 
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-                    gap: '22px',
-                    marginBottom: '22px'
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+                    gap: '16px',
+                    marginBottom: '20px',
+                    alignItems: 'stretch'
                   }}
                 >
                   <LevelHero 
                     userData={userData} 
                     onOpenLevelInfo={() => setLevelInfoModal({ isOpen: true, type: 'level' })}
                     onTriggerLevelUp={() => setIsLevelUpModalOpen(true)}
-                    onOpenNotifications={() => alert('All recent rewards and level perks are up to date!')}
                   />
 
                   <NextLevelRewardCard 
                     rewardData={userData.nextLevelReward}
-                    currentLevel={userData.currentLevel}
                     nextLevel={userData.nextLevel}
-                    progressPercent={progressPercent}
                     onOpenRewardInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
                   />
                 </div>
 
-                {/* Level Roadmap Across Width */}
-                <LevelRoadmap 
-                  levels={levelRoadmap}
-                  currentLevel={userData.currentLevel}
-                />
+                {/* Level Roadmap Journey */}
+                <div id="progression">
+                  <LevelRoadmap 
+                    levels={levelRoadmap}
+                    currentLevel={userData.currentLevel}
+                  />
+                </div>
 
                 {/* 2-Column Grid: Mini-Game | Recent Activity */}
                 <div 
+                  id="arcade"
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-                    gap: '24px',
-                    marginBottom: '26px'
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+                    gap: '20px',
+                    marginBottom: '22px'
                   }}
                 >
                   {/* Play & Earn Container */}
                   <div>
-                    <div style={{ marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <div 
-                        style={{
-                          width: '28px',
-                          height: '28px',
-                          borderRadius: '8px',
-                          background: 'linear-gradient(135deg, #38BDF8 0%, #1D4ED8 100%)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: '#FFFFFF'
+                    <div style={{ marginBottom: '12px' }}>
+                      <h2 
+                        style={{ 
+                          fontFamily: "'Outfit', sans-serif", 
+                          fontSize: '1.2rem', 
+                          fontWeight: 900, 
+                          color: '#FFFFFF',
+                          margin: 0,
+                          letterSpacing: '-0.2px'
                         }}
                       >
-                        <Gamepad2 size={16} />
-                      </div>
-                      <div>
-                        <h2 
-                          style={{ 
-                            fontFamily: "'Outfit', sans-serif", 
-                            fontSize: '1.3rem', 
-                            fontWeight: 900, 
-                            color: '#FFFFFF',
-                            margin: 0,
-                            letterSpacing: '-0.3px'
-                          }}
-                        >
-                          Play & Earn: XP Catcher
-                        </h2>
-                        <p style={{ color: '#94A3B8', fontSize: '0.8rem', margin: 0 }}>
-                          Collect falling XP orbs & VE coins to surge your progression
-                        </p>
-                      </div>
+                        XP Catcher Arcade
+                      </h2>
+                      <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: 0 }}>
+                        Catch falling tokens in a 20-second sprint to boost your balance
+                      </p>
                     </div>
 
                     <GameContainer 
@@ -511,28 +604,30 @@ export const LevelDashboard = () => {
                   </div>
 
                   {/* Recent Activity Feed */}
-                  <div>
+                  <div id="activity">
                     <XPActivity 
                       activities={simState === 'empty' ? [] : recentActivitiesList}
                       todayXP={userData.todayXPEarned}
                       todayVEs={userData.todayVEsEarned}
-                      onStartEarning={() => window.scrollTo({ top: 900, behavior: 'smooth' })}
+                      onStartEarning={() => scrollToSection('earning')}
                     />
                   </div>
                 </div>
 
-                {/* Full-Width Earning Opportunities Hub */}
-                <EarnMoreXP 
-                  activities={activitiesList}
-                  userData={userData}
-                  onLaunchGame={() => window.scrollTo({ top: 380, behavior: 'smooth' })}
-                  onClaimActivityReward={handleClaimActivityReward}
-                />
+                {/* Earning Opportunities Hub */}
+                <div id="earning">
+                  <EarnMoreXP 
+                    activities={activitiesList}
+                    userData={userData}
+                    onLaunchGame={() => scrollToSection('arcade')}
+                    onClaimActivityReward={handleClaimActivityReward}
+                  />
+                </div>
               </div>
             )}
           </div>
         )}
-      </div>
+      </main>
 
       {/* Level Up Celebration Modal */}
       <LevelUpModal 
@@ -550,7 +645,7 @@ export const LevelDashboard = () => {
         onClose={() => setLevelInfoModal({ isOpen: false, type: 'level' })}
       />
 
-      {/* Bottom Navigation Bar */}
+      {/* Bottom Nav Bar (Mobile-only via CSS) */}
       <BottomNavBar activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
     </div>
   );

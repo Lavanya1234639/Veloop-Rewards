@@ -1,7 +1,7 @@
 import React from 'react';
-import { Home, DollarSign, Gift, Wallet, Gamepad2, History } from 'lucide-react';
+import { Home, DollarSign, Gift, Gamepad2, History } from 'lucide-react';
 
-export const BottomNavBar = ({ activeTab = 'home', onTabChange }) => {
+export const BottomNavBar = ({ activeTab = 'home', onTabChange, isInsideMockup = false }) => {
   const navItems = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'earn', label: 'Earn', icon: DollarSign },
@@ -12,8 +12,9 @@ export const BottomNavBar = ({ activeTab = 'home', onTabChange }) => {
 
   return (
     <div 
+      className={`bottom-nav-bar ${isInsideMockup ? 'mockup-bottom-nav' : 'mobile-only-nav'}`}
       style={{
-        position: 'fixed',
+        position: isInsideMockup ? 'absolute' : 'fixed',
         bottom: 0,
         left: 0,
         right: 0,
@@ -21,7 +22,6 @@ export const BottomNavBar = ({ activeTab = 'home', onTabChange }) => {
         backdropFilter: 'blur(18px)',
         borderTop: '1px solid rgba(255, 255, 255, 0.08)',
         zIndex: 100,
-        display: 'flex',
         justifyContent: 'center'
       }}
     >
@@ -32,7 +32,7 @@ export const BottomNavBar = ({ activeTab = 'home', onTabChange }) => {
           display: 'flex',
           justifyContent: 'space-around',
           alignItems: 'center',
-          padding: '10px 12px 14px'
+          padding: '8px 12px 10px'
         }}
       >
         {navItems.map((item) => {
@@ -49,11 +49,11 @@ export const BottomNavBar = ({ activeTab = 'home', onTabChange }) => {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: '4px',
+                gap: '3px',
                 color: isActive ? '#FBBF24' : '#64748B',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
-                padding: '4px 10px',
+                padding: '4px 8px',
                 position: 'relative'
               }}
             >
@@ -61,17 +61,17 @@ export const BottomNavBar = ({ activeTab = 'home', onTabChange }) => {
                 <div 
                   style={{
                     position: 'absolute',
-                    top: '-10px',
-                    width: '20px',
-                    height: '3px',
+                    top: '-8px',
+                    width: '18px',
+                    height: '2.5px',
                     backgroundColor: '#F59E0B',
                     borderRadius: '2px',
-                    boxShadow: '0 0 10px #F59E0B'
+                    boxShadow: '0 0 8px #F59E0B'
                   }}
                 />
               )}
-              <Icon size={20} color={isActive ? '#FBBF24' : '#94A3B8'} />
-              <span style={{ fontSize: '0.72rem', fontWeight: isActive ? 900 : 500 }}>
+              <Icon size={19} color={isActive ? '#FBBF24' : '#94A3B8'} />
+              <span style={{ fontSize: '0.7rem', fontWeight: isActive ? 800 : 500 }}>
                 {item.label}
               </span>
             </button>
