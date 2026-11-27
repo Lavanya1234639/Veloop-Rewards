@@ -16,57 +16,76 @@ export const LevelHero = ({
 
   return (
     <div 
+      className="responsive-card"
       style={{
         position: 'relative',
         background: 'linear-gradient(145deg, rgba(24, 30, 54, 0.75) 0%, rgba(16, 20, 36, 0.9) 100%)',
         border: '1px solid rgba(255, 255, 255, 0.08)',
         borderRadius: '20px',
-        padding: '20px 22px',
         boxShadow: '0 8px 30px rgba(0, 0, 0, 0.35)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         height: '100%',
-        minHeight: '210px'
+        minHeight: '200px',
+        boxSizing: 'border-box',
+        overflow: 'hidden'
       }}
     >
       {/* Top Row: Rank Tag + Info */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div 
+        style={{ 
+          display: 'flex', 
+          justifyContent: 'space-between', 
+          alignItems: 'center', 
+          marginBottom: '10px',
+          flexWrap: 'wrap',
+          gap: '6px'
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <span 
             style={{
               background: 'rgba(245, 158, 11, 0.12)',
               border: '1px solid rgba(245, 158, 11, 0.3)',
               color: '#FBBF24',
-              fontSize: '0.7rem',
+              fontSize: '0.68rem',
               fontWeight: 800,
-              padding: '2px 8px',
+              padding: '2px 7px',
               borderRadius: '6px',
-              letterSpacing: '0.6px',
+              letterSpacing: '0.5px',
               textTransform: 'uppercase'
             }}
           >
             ACTIVE RANK
           </span>
-          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#E2E8F0' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 800, color: '#E2E8F0' }}>
             Platinum Champion
           </span>
           <button 
             onClick={onOpenLevelInfo}
-            style={{ background: 'none', border: 'none', color: '#64748B', cursor: 'pointer', padding: 0 }}
+            style={{ background: 'none', border: 'none', color: '#64748B', cursor: 'pointer', padding: '2px' }}
             title="Level System Rules"
+            aria-label="Level Info"
           >
             <Info size={13} />
           </button>
         </div>
 
-        <div style={{ fontSize: '0.75rem', color: '#38BDF8', fontWeight: 700 }}>
-          Next: Level {String(nextLevel).padStart(2, '0')}
+        <div style={{ fontSize: '0.74rem', color: '#38BDF8', fontWeight: 700 }}>
+          Target: Level {String(nextLevel).padStart(2, '0')}
         </div>
       </div>
 
       {/* Middle Content: Badge + Large XP Stat */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px', margin: '4px 0 14px' }}>
+      <div 
+        style={{ 
+          display: 'flex', 
+          alignItems: 'center', 
+          gap: '14px', 
+          margin: '4px 0 12px' 
+        }}
+      >
         <div 
           onClick={onTriggerLevelUp} 
           title="Click to preview celebration"
@@ -75,12 +94,12 @@ export const LevelHero = ({
           <LevelBadge level={currentLevel} size="small" animated={true} />
         </div>
 
-        <div style={{ flex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', flexWrap: 'wrap' }}>
             <span 
               style={{ 
                 fontFamily: "'Outfit', sans-serif", 
-                fontSize: '2rem', 
+                fontSize: 'clamp(1.6rem, 5.5vw, 2.1rem)', 
                 fontWeight: 900, 
                 color: '#FFFFFF',
                 lineHeight: 1
@@ -88,18 +107,27 @@ export const LevelHero = ({
             >
               {currentXP.toLocaleString()}
             </span>
-            <span style={{ fontSize: '0.9rem', color: '#94A3B8', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.84rem', color: '#94A3B8', fontWeight: 600 }}>
               / {requiredXP.toLocaleString()} XP
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
-            <span style={{ fontSize: '0.8rem', color: '#FBBF24', fontWeight: 700 }}>
+          <div 
+            style={{ 
+              display: 'flex', 
+              flexWrap: 'wrap', 
+              alignItems: 'center', 
+              gap: '6px', 
+              marginTop: '4px',
+              fontSize: '0.76rem'
+            }}
+          >
+            <span style={{ color: '#FBBF24', fontWeight: 700 }}>
               {xpNeeded.toLocaleString()} XP needed
             </span>
-            <span style={{ color: '#475569' }}>•</span>
-            <span style={{ fontSize: '0.78rem', color: '#94A3B8' }}>
-              to reach Level {String(nextLevel).padStart(2, '0')} (Diamond)
+            <span style={{ color: '#475569' }} className="hide-on-compact">•</span>
+            <span style={{ color: '#94A3B8' }} className="hide-on-compact">
+              to unlock Level {String(nextLevel).padStart(2, '0')}
             </span>
           </div>
         </div>
@@ -107,9 +135,9 @@ export const LevelHero = ({
 
       {/* Bottom Progress Bar & Percentage */}
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', fontSize: '0.76rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', fontSize: '0.74rem' }}>
           <span style={{ color: '#94A3B8' }}>Tier Progress</span>
-          <span style={{ color: '#FDE68A', fontWeight: 800 }}>{progressPercent}%</span>
+          <span style={{ color: '#FDE68A', fontWeight: 800 }}>{progressPercent}% Complete</span>
         </div>
 
         <div 

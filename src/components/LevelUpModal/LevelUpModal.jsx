@@ -50,16 +50,17 @@ export const LevelUpModal = ({ isOpen, level = 5, reward, onClose, onClaim }) =>
           position: 'relative',
           width: '100%',
           maxWidth: '430px',
+          maxHeight: '92vh',
+          overflowY: 'auto',
           backgroundColor: '#161827',
           border: '1px solid rgba(245, 158, 11, 0.45)',
-          borderRadius: '32px',
-          padding: '32px 24px 28px',
+          borderRadius: '30px',
+          padding: '24px 20px 22px',
           boxShadow: '0 30px 70px rgba(0, 0, 0, 0.85), 0 0 45px rgba(245, 158, 11, 0.3)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          textAlign: 'center',
-          overflow: 'hidden'
+          textAlign: 'center'
         }}
         onClick={(e) => e.stopPropagation()}
       >

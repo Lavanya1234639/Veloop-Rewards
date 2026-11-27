@@ -27,10 +27,12 @@ export const LevelInfoModal = ({ isOpen, type = 'level', onClose }) => {
         style={{
           width: '100%',
           maxWidth: '430px',
+          maxHeight: '90vh',
+          overflowY: 'auto',
           backgroundColor: '#161827',
           border: '1px solid rgba(245, 158, 11, 0.35)',
           borderRadius: '26px',
-          padding: '26px',
+          padding: '24px 20px',
           boxShadow: '0 25px 60px rgba(0,0,0,0.85)',
           position: 'relative'
         }}

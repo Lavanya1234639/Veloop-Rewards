@@ -21,10 +21,8 @@ import {
   VolumeX, 
   Smartphone, 
   Monitor, 
-  Bell,
   SlidersHorizontal,
-  Gamepad2,
-  CheckCircle2
+  ChevronDown
 } from 'lucide-react';
 
 export const LevelDashboard = () => {
@@ -32,7 +30,7 @@ export const LevelDashboard = () => {
   const [activitiesList, setActivitiesList] = useState(earningActivities);
   const [recentActivitiesList, setRecentActivitiesList] = useState(initialRecentActivities);
   
-  const [activeTab, setActiveTab] = useState('home');
+  const [activeTab, setActiveTab] = useState('overview');
   const [viewLayout, setViewLayout] = useState('responsive');
   const [isMuted, setIsMuted] = useState(false);
   const [simState, setSimState] = useState('normal');
@@ -134,7 +132,18 @@ export const LevelDashboard = () => {
     setActiveTab(id);
     const elem = document.getElementById(id);
     if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const offset = 65; // navbar height compensation
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = elem.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -144,39 +153,27 @@ export const LevelDashboard = () => {
         minHeight: '100vh', 
         backgroundColor: '#121526', 
         color: '#FFFFFF',
-        position: 'relative'
+        position: 'relative',
+        width: '100%',
+        overflowX: 'hidden'
       }}
     >
       {/* Top Navbar */}
-      <nav 
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 500,
-          background: 'rgba(14, 17, 32, 0.92)',
-          backdropFilter: 'blur(16px)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          padding: '10px 24px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '14px'
-        }}
-      >
+      <header className="dashboard-top-nav">
         {/* Brand */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
           <div 
             style={{
-              width: '28px',
-              height: '28px',
-              borderRadius: '8px',
+              width: '26px',
+              height: '26px',
+              borderRadius: '7px',
               background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: '#161827',
               fontWeight: 900,
-              fontSize: '0.9rem',
+              fontSize: '0.85rem',
               fontFamily: "'Outfit', sans-serif"
             }}
           >
@@ -186,29 +183,19 @@ export const LevelDashboard = () => {
             style={{ 
               fontFamily: "'Outfit', sans-serif", 
               fontWeight: 900, 
-              fontSize: '1.05rem', 
+              fontSize: '0.98rem', 
               color: '#FFFFFF',
-              letterSpacing: '0.5px' 
+              letterSpacing: '0.3px',
+              whiteSpace: 'nowrap'
             }}
           >
-            VELOOP <span style={{ color: '#FBBF24', fontSize: '0.8rem', fontWeight: 800 }}>REWARDS</span>
+            VELOOP <span style={{ color: '#FBBF24', fontSize: '0.78rem', fontWeight: 800 }}>REWARDS</span>
           </span>
         </div>
 
-        {/* Center Nav Links (Desktop) */}
+        {/* Center Nav Links (Desktop Only - Automatically hidden on mobile via CSS) */}
         {viewLayout === 'responsive' && (
-          <div 
-            className="d-none d-md-flex" 
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '6px',
-              background: 'rgba(255, 255, 255, 0.04)',
-              padding: '3px 6px',
-              borderRadius: '14px',
-              border: '1px solid rgba(255, 255, 255, 0.06)'
-            }}
-          >
+          <nav className="desktop-nav-links" aria-label="Desktop Navigation">
             {[
               { id: 'overview', label: 'Overview' },
               { id: 'progression', label: 'Progression' },
@@ -233,27 +220,27 @@ export const LevelDashboard = () => {
                 {item.label}
               </button>
             ))}
-          </div>
+          </nav>
         )}
 
         {/* Right Tools & Balances */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
           {/* VE Coin Pill */}
           <div 
             style={{
               background: 'rgba(245, 158, 11, 0.1)',
               border: '1px solid rgba(245, 158, 11, 0.25)',
               borderRadius: '20px',
-              padding: '4px 10px',
+              padding: '3px 8px',
               display: 'flex',
               alignItems: 'center',
-              gap: '5px',
-              fontSize: '0.82rem',
+              gap: '4px',
+              fontSize: '0.76rem',
               fontWeight: 800,
               color: '#FDE68A'
             }}
           >
-            <VECoin size={15} glow={false} />
+            <VECoin size={13} glow={false} />
             <span>{userData?.veBalance?.toLocaleString() || '1,240'}</span>
           </div>
 
@@ -263,16 +250,16 @@ export const LevelDashboard = () => {
               background: 'rgba(168, 85, 247, 0.1)',
               border: '1px solid rgba(168, 85, 247, 0.25)',
               borderRadius: '20px',
-              padding: '4px 10px',
+              padding: '3px 8px',
               display: 'flex',
               alignItems: 'center',
-              gap: '5px',
-              fontSize: '0.82rem',
+              gap: '4px',
+              fontSize: '0.76rem',
               fontWeight: 800,
               color: '#E9D5FF'
             }}
           >
-            <GemCrystal size={14} variant="amethyst" glow={false} />
+            <GemCrystal size={12} variant="amethyst" glow={false} />
             <span>{userData?.gemsBalance || 85}</span>
           </div>
 
@@ -283,17 +270,19 @@ export const LevelDashboard = () => {
               background: 'rgba(255, 255, 255, 0.06)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '50%',
-              width: '32px',
-              height: '32px',
+              width: '28px',
+              height: '28px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: isMuted ? '#64748B' : '#FBBF24',
-              cursor: 'pointer'
+              cursor: 'pointer',
+              flexShrink: 0
             }}
             title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
+            aria-label="Toggle Sound"
           >
-            {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+            {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
           </button>
 
           {/* Preview / Dev Controls Dropdown Toggle */}
@@ -303,33 +292,36 @@ export const LevelDashboard = () => {
               background: showDevControls ? '#F59E0B' : 'rgba(255, 255, 255, 0.08)',
               color: showDevControls ? '#161827' : '#94A3B8',
               border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '10px',
-              padding: '5px 10px',
-              fontSize: '0.74rem',
+              borderRadius: '8px',
+              padding: '4px 8px',
+              fontSize: '0.72rem',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
-              gap: '5px'
+              gap: '4px',
+              flexShrink: 0
             }}
-            title="Preview options (Mobile view, states, celebration demo)"
+            title="Preview options (States, Celebration Demo)"
+            aria-label="Preview Controls"
           >
-            <SlidersHorizontal size={13} />
-            <span className="d-none d-sm-inline">Preview</span>
+            <SlidersHorizontal size={12} />
+            <span className="hide-on-mobile">Preview</span>
           </button>
         </div>
-      </nav>
+      </header>
 
       {/* Floating Preview Tools Panel */}
       {showDevControls && (
         <div 
           style={{
-            position: 'absolute',
-            top: '56px',
-            right: '24px',
+            position: 'fixed',
+            top: '52px',
+            right: '12px',
             zIndex: 600,
             background: 'rgba(18, 22, 40, 0.98)',
             backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
             border: '1px solid rgba(255, 255, 255, 0.15)',
             borderRadius: '16px',
             padding: '14px',
@@ -337,11 +329,11 @@ export const LevelDashboard = () => {
             display: 'flex',
             flexDirection: 'column',
             gap: '10px',
-            width: '280px',
+            width: '260px',
             animation: 'fadeIn 0.15s ease-out'
           }}
         >
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+          <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
             Display Layout
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
@@ -353,12 +345,12 @@ export const LevelDashboard = () => {
                 border: 'none',
                 borderRadius: '8px',
                 padding: '6px',
-                fontSize: '0.75rem',
+                fontSize: '0.74rem',
                 fontWeight: 800,
                 cursor: 'pointer'
               }}
             >
-              Desktop
+              Responsive
             </button>
             <button
               onClick={() => { setViewLayout('mobile-mockup'); setShowDevControls(false); }}
@@ -368,16 +360,16 @@ export const LevelDashboard = () => {
                 border: 'none',
                 borderRadius: '8px',
                 padding: '6px',
-                fontSize: '0.75rem',
+                fontSize: '0.74rem',
                 fontWeight: 800,
                 cursor: 'pointer'
               }}
             >
-              Mobile Frame
+              Phone Frame
             </button>
           </div>
 
-          <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '4px' }}>
+          <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '4px' }}>
             Simulate State
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
@@ -414,7 +406,7 @@ export const LevelDashboard = () => {
               border: 'none',
               borderRadius: '10px',
               padding: '8px',
-              fontSize: '0.75rem',
+              fontSize: '0.74rem',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'flex',
@@ -424,37 +416,31 @@ export const LevelDashboard = () => {
               marginTop: '4px'
             }}
           >
-            <Sparkles size={14} /> Trigger Level Up Demo
+            <Sparkles size={13} /> Trigger Level Up Demo
           </button>
         </div>
       )}
 
       {/* Main Container */}
-      <main 
-        style={{
-          width: '100%',
-          maxWidth: viewLayout === 'mobile-mockup' ? '420px' : '1180px',
-          margin: '0 auto',
-          padding: viewLayout === 'mobile-mockup' ? '16px 12px 30px' : '20px 20px 60px',
-          transition: 'max-width 0.3s ease'
-        }}
-      >
+      <main className="dashboard-main-container">
         {/* Mobile Mockup Wrapper */}
         {viewLayout === 'mobile-mockup' ? (
           <div 
             style={{
+              maxWidth: '400px',
+              margin: '0 auto',
               border: '8px solid #242940',
               borderRadius: '40px',
               overflow: 'hidden',
               background: '#121526',
               boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8)',
-              padding: '16px 14px 70px',
+              padding: '16px 12px 75px',
               position: 'relative'
             }}
           >
             {/* Phone Notch */}
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
-              <div style={{ width: '110px', height: '16px', backgroundColor: '#090B14', borderRadius: '14px' }} />
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+              <div style={{ width: '100px', height: '14px', backgroundColor: '#090B14', borderRadius: '14px' }} />
             </div>
 
             {simState === 'loading' ? (
@@ -488,7 +474,7 @@ export const LevelDashboard = () => {
                   <EarnMoreXP 
                     activities={activitiesList}
                     userData={userData}
-                    onLaunchGame={() => setActiveTab('game')}
+                    onLaunchGame={() => scrollToSection('arcade')}
                     onClaimActivityReward={handleClaimActivityReward}
                   />
                 </div>
@@ -496,14 +482,14 @@ export const LevelDashboard = () => {
                 {/* Bottom Navigation strictly for mockup */}
                 <BottomNavBar 
                   activeTab={activeTab} 
-                  onTabChange={(tab) => setActiveTab(tab)} 
+                  onTabChange={(tab) => scrollToSection(tab)} 
                   isInsideMockup={true}
                 />
               </div>
             )}
           </div>
         ) : (
-          /* Sleek Minimal Desktop Layout */
+          /* Sleek Minimal Responsive Layout */
           <div>
             {simState === 'loading' ? (
               <LoadingSkeleton />
@@ -512,11 +498,11 @@ export const LevelDashboard = () => {
             ) : (
               <div>
                 {/* Clean Page Title Greeting */}
-                <div style={{ marginBottom: '16px' }} id="overview">
+                <div style={{ marginBottom: '14px' }} id="overview">
                   <h1 
                     style={{ 
                       fontFamily: "'Outfit', sans-serif", 
-                      fontSize: '1.45rem', 
+                      fontSize: 'clamp(1.25rem, 4vw, 1.45rem)', 
                       fontWeight: 900, 
                       color: '#FFFFFF',
                       margin: 0,
@@ -525,21 +511,13 @@ export const LevelDashboard = () => {
                   >
                     Good Morning, {userData?.name || 'VeLooper'} 👋
                   </h1>
-                  <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '3px 0 0' }}>
+                  <p style={{ color: '#94A3B8', fontSize: '0.8rem', margin: '2px 0 0' }}>
                     Track your level journey, unlock milestone chests, and climb the tiers.
                   </p>
                 </div>
 
                 {/* Top 2-Column Hero & Next Reward Grid */}
-                <div 
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-                    gap: '16px',
-                    marginBottom: '20px',
-                    alignItems: 'stretch'
-                  }}
-                >
+                <div className="dashboard-grid-hero">
                   <LevelHero 
                     userData={userData} 
                     onOpenLevelInfo={() => setLevelInfoModal({ isOpen: true, type: 'level' })}
@@ -562,22 +540,14 @@ export const LevelDashboard = () => {
                 </div>
 
                 {/* 2-Column Grid: Mini-Game | Recent Activity */}
-                <div 
-                  id="arcade"
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-                    gap: '20px',
-                    marginBottom: '22px'
-                  }}
-                >
+                <div id="arcade" className="dashboard-grid-arcade">
                   {/* Play & Earn Container */}
                   <div>
-                    <div style={{ marginBottom: '12px' }}>
+                    <div style={{ marginBottom: '10px' }}>
                       <h2 
                         style={{ 
                           fontFamily: "'Outfit', sans-serif", 
-                          fontSize: '1.2rem', 
+                          fontSize: 'clamp(1.1rem, 3.5vw, 1.25rem)', 
                           fontWeight: 900, 
                           color: '#FFFFFF',
                           margin: 0,
@@ -586,7 +556,7 @@ export const LevelDashboard = () => {
                       >
                         XP Catcher Arcade
                       </h2>
-                      <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: 0 }}>
+                      <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: '2px 0 0' }}>
                         Catch falling tokens in a 20-second sprint to boost your balance
                       </p>
                     </div>
@@ -646,7 +616,7 @@ export const LevelDashboard = () => {
       />
 
       {/* Bottom Nav Bar (Mobile-only via CSS) */}
-      <BottomNavBar activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)} />
+      <BottomNavBar activeTab={activeTab} onTabChange={(tab) => scrollToSection(tab)} />
     </div>
   );
 };

@@ -7,9 +7,23 @@ import {
   Sparkles, 
   MapPin, 
   Compass, 
-  ShieldCheck, 
-  X 
+  X,
+  CheckCircle2
 } from 'lucide-react';
+
+const getLevelColor = (levelNum) => {
+  switch (Number(levelNum)) {
+    case 1: return '#94A3B8';
+    case 2: return '#CD7F32';
+    case 3: return '#CBD5E1';
+    case 4: return '#F59E0B';
+    case 5: return '#A855F7';
+    case 6: return '#38BDF8';
+    case 7: return '#10B981';
+    case 8: return '#EC4899';
+    default: return '#F59E0B';
+  }
+};
 
 export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
   const [selectedLevel, setSelectedLevel] = useState(null);
@@ -20,14 +34,14 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
     : levels;
 
   return (
-    <div style={{ width: '100%', marginBottom: '24px' }}>
+    <div style={{ width: '100%', marginBottom: '22px' }}>
       {/* Header */}
       <div 
         style={{ 
           display: 'flex', 
           justifyContent: 'space-between', 
           alignItems: 'center', 
-          marginBottom: '12px',
+          marginBottom: '10px',
           flexWrap: 'wrap',
           gap: '8px'
         }}
@@ -42,7 +56,8 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#161827'
+              color: '#161827',
+              flexShrink: 0
             }}
           >
             <Compass size={15} />
@@ -51,7 +66,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
             <h2 
               style={{ 
                 fontFamily: "'Outfit', sans-serif", 
-                fontSize: '1.2rem', 
+                fontSize: 'clamp(1.1rem, 3.5vw, 1.25rem)', 
                 fontWeight: 900, 
                 color: '#FFFFFF',
                 margin: 0,
@@ -72,7 +87,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
               color: filterMode === 'all' ? '#161827' : '#94A3B8',
               border: 'none',
               borderRadius: '10px',
-              padding: '4px 12px',
+              padding: '4px 10px',
               fontSize: '0.72rem',
               fontWeight: 800,
               cursor: 'pointer',
@@ -88,7 +103,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
               color: filterMode === 'focus' ? '#FFFFFF' : '#94A3B8',
               border: 'none',
               borderRadius: '10px',
-              padding: '4px 12px',
+              padding: '4px 10px',
               fontSize: '0.72rem',
               fontWeight: 800,
               cursor: 'pointer',
@@ -107,7 +122,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
           background: 'rgba(18, 22, 38, 0.75)',
           border: '1px solid rgba(255, 255, 255, 0.08)',
           borderRadius: '20px',
-          padding: '16px 14px',
+          padding: '14px 12px',
           overflow: 'hidden',
           boxShadow: '0 8px 24px rgba(0,0,0,0.3)'
         }}
@@ -115,10 +130,12 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
         <div 
           style={{
             display: 'flex',
-            gap: '12px',
+            gap: '10px',
             overflowX: 'auto',
             paddingBottom: '6px',
-            scrollbarWidth: 'thin'
+            scrollbarWidth: 'thin',
+            scrollSnapType: 'x mandatory',
+            WebkitOverflowScrolling: 'touch'
           }}
         >
           {displayedLevels.map((lvl) => {
@@ -135,12 +152,15 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
                   ? '1px solid rgba(16, 185, 129, 0.3)'
                   : '1px solid rgba(255, 255, 255, 0.06)';
 
+            const xpDisplay = lvl.minXP !== undefined ? lvl.minXP.toLocaleString() : '0';
+
             return (
               <div
                 key={lvl.level}
                 onClick={() => setSelectedLevel(lvl)}
                 style={{
-                  flex: '0 0 155px',
+                  flex: '0 0 138px',
+                  scrollSnapAlign: 'start',
                   background: isCurrent 
                     ? 'linear-gradient(145deg, rgba(32, 40, 70, 0.95) 0%, rgba(18, 22, 42, 0.95) 100%)'
                     : isNext
@@ -148,7 +168,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
                       : 'rgba(20, 24, 42, 0.55)',
                   border: cardBorder,
                   borderRadius: '16px',
-                  padding: '12px 10px',
+                  padding: '10px 8px',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -160,15 +180,15 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
                 }}
               >
                 {/* Status Tag */}
-                <div style={{ marginBottom: '8px' }}>
+                <div style={{ marginBottom: '6px' }}>
                   {isCurrent && (
                     <span 
                       style={{
                         background: 'linear-gradient(90deg, #F59E0B, #FDE047)',
                         color: '#161827',
-                        fontSize: '0.62rem',
+                        fontSize: '0.6rem',
                         fontWeight: 900,
-                        padding: '2px 7px',
+                        padding: '2px 6px',
                         borderRadius: '6px',
                         letterSpacing: '0.4px',
                         display: 'flex',
@@ -186,9 +206,9 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
                         background: 'rgba(16, 185, 129, 0.15)',
                         border: '1px solid rgba(16, 185, 129, 0.3)',
                         color: '#34D399',
-                        fontSize: '0.62rem',
+                        fontSize: '0.6rem',
                         fontWeight: 800,
-                        padding: '2px 6px',
+                        padding: '2px 5px',
                         borderRadius: '6px',
                         display: 'flex',
                         alignItems: 'center',
@@ -205,9 +225,9 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
                         background: 'rgba(56, 189, 248, 0.15)',
                         border: '1px solid rgba(56, 189, 248, 0.35)',
                         color: '#38BDF8',
-                        fontSize: '0.62rem',
+                        fontSize: '0.6rem',
                         fontWeight: 800,
-                        padding: '2px 6px',
+                        padding: '2px 5px',
                         borderRadius: '6px',
                         display: 'flex',
                         alignItems: 'center',
@@ -221,77 +241,51 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
                   {isLocked && (
                     <span 
                       style={{
-                        background: 'rgba(255, 255, 255, 0.04)',
-                        border: '1px solid rgba(255, 255, 255, 0.08)',
+                        background: 'rgba(255, 255, 255, 0.05)',
                         color: '#64748B',
-                        fontSize: '0.62rem',
+                        fontSize: '0.6rem',
                         fontWeight: 700,
-                        padding: '2px 6px',
+                        padding: '2px 5px',
                         borderRadius: '6px',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '3px'
                       }}
                     >
-                      <Lock size={9} /> LOCKED
+                      <Lock size={8} /> LOCKED
                     </span>
                   )}
                 </div>
 
                 {/* Badge Icon */}
-                <div style={{ marginBottom: '6px' }}>
-                  <LevelBadge 
-                    level={lvl.level} 
-                    size="small" 
-                    showGlow={isCurrent}
-                  />
+                <div style={{ margin: '4px 0 6px', transform: 'scale(0.85)' }}>
+                  <LevelBadge level={lvl.level} size="small" animated={isCurrent} />
                 </div>
 
-                {/* Title */}
-                <h4 
-                  style={{
-                    fontFamily: "'Outfit', sans-serif",
-                    fontSize: '0.85rem',
-                    fontWeight: 800,
-                    color: isCurrent ? '#FEF08A' : '#FFFFFF',
+                {/* Rank Title & XP */}
+                <span 
+                  style={{ 
+                    fontFamily: "'Outfit', sans-serif", 
+                    fontSize: '0.78rem', 
+                    fontWeight: 800, 
+                    color: isCurrent ? '#FFFFFF' : '#CBD5E1', 
                     textAlign: 'center',
-                    margin: '0 0 2px',
                     lineHeight: 1.2
                   }}
                 >
-                  {lvl.name}
-                </h4>
-
-                <span style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '8px' }}>
-                  {lvl.minXP.toLocaleString()} XP
+                  {lvl.name || lvl.title}
                 </span>
 
-                {/* Reward Pill */}
-                <div 
-                  style={{
-                    width: '100%',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    borderRadius: '8px',
-                    padding: '4px 6px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '4px',
-                    fontSize: '0.7rem',
-                    fontWeight: 700,
-                    color: isCompleted ? '#34D399' : '#FDE68A'
-                  }}
-                >
-                  <VECoin size={12} glow={false} />
-                  <span>{lvl.reward?.text}</span>
-                </div>
+                <span style={{ fontSize: '0.68rem', color: isCurrent ? '#FBBF24' : '#64748B', marginTop: '2px' }}>
+                  {xpDisplay} XP
+                </span>
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* Tier Inspection Modal */}
+      {/* Level Inspection Modal */}
       {selectedLevel && (
         <div 
           style={{
@@ -301,7 +295,8 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
             right: 0,
             bottom: 0,
             backgroundColor: 'rgba(9, 11, 20, 0.88)',
-            backdropFilter: 'blur(12px)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
             zIndex: 9999,
             display: 'flex',
             alignItems: 'center',
@@ -313,11 +308,13 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
           <div 
             style={{
               width: '100%',
-              maxWidth: '400px',
+              maxWidth: '380px',
+              maxHeight: '90vh',
+              overflowY: 'auto',
               backgroundColor: '#161827',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
+              border: `1.5px solid ${getLevelColor(selectedLevel.level)}`,
               borderRadius: '24px',
-              padding: '24px',
+              padding: '24px 20px',
               boxShadow: '0 25px 60px rgba(0,0,0,0.85)',
               display: 'flex',
               flexDirection: 'column',
@@ -331,8 +328,8 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
               onClick={() => setSelectedLevel(null)}
               style={{
                 position: 'absolute',
-                top: '16px',
-                right: '16px',
+                top: '14px',
+                right: '14px',
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: 'none',
                 borderRadius: '50%',
@@ -344,61 +341,56 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
                 justifyContent: 'center',
                 cursor: 'pointer'
               }}
+              aria-label="Close"
             >
               <X size={15} />
             </button>
 
-            <div style={{ margin: '6px 0 12px' }}>
-              <LevelBadge 
-                level={selectedLevel.level} 
-                size="large" 
-                showGlow={true}
-              />
+            <div style={{ margin: '6px 0 10px', transform: 'scale(0.95)' }}>
+              <LevelBadge level={selectedLevel.level} size="default" animated={true} />
             </div>
 
-            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#FBBF24', letterSpacing: '1px', textTransform: 'uppercase' }}>
-              LEVEL {String(selectedLevel.level).padStart(2, '0')} SPECIFICATION
+            <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.35rem', fontWeight: 900, color: '#FFFFFF', margin: '4px 0 2px' }}>
+              {selectedLevel.name || selectedLevel.title}
+            </h3>
+            <span style={{ fontSize: '0.8rem', color: getLevelColor(selectedLevel.level), fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              Level {String(selectedLevel.level).padStart(2, '0')} • {(selectedLevel.minXP ?? 0).toLocaleString()} XP
             </span>
 
-            <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.45rem', fontWeight: 900, color: '#FFFFFF', margin: '4px 0 6px' }}>
-              {selectedLevel.name}
-            </h3>
-
-            <p style={{ color: '#94A3B8', fontSize: '0.84rem', lineHeight: 1.4, margin: '0 0 16px', maxWidth: '320px' }}>
-              {selectedLevel.description}
+            <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '10px 0 14px', lineHeight: 1.4 }}>
+              {selectedLevel.description || 'Ascend through the VELOOP ranks to unlock premium benefits.'}
             </p>
 
+            {/* Perks list */}
+            {Array.isArray(selectedLevel.perks) && (
+              <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '14px', textAlign: 'left' }}>
+                {selectedLevel.perks.map((p, idx) => (
+                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '0.76rem', color: '#CBD5E1' }}>
+                    <CheckCircle2 size={13} color="#10B981" style={{ marginTop: '2px', flexShrink: 0 }} />
+                    <span>{p}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Rewards Card */}
             <div 
               style={{
                 width: '100%',
                 background: 'rgba(255, 255, 255, 0.04)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
                 borderRadius: '14px',
-                padding: '14px',
+                padding: '12px',
                 marginBottom: '16px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
                 textAlign: 'left'
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
-                <span style={{ color: '#94A3B8' }}>XP Threshold:</span>
-                <strong style={{ color: '#FFFFFF' }}>{selectedLevel.minXP.toLocaleString()} XP</strong>
+              <div style={{ fontSize: '0.7rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '6px' }}>
+                Tier Rewards
               </div>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
-                <span style={{ color: '#94A3B8' }}>Milestone Reward:</span>
-                <strong style={{ color: '#FDE68A' }}>{selectedLevel.reward?.text}</strong>
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
-                <span style={{ color: '#94A3B8' }}>Your Status:</span>
-                <strong style={{ 
-                  color: selectedLevel.level < currentLevel ? '#34D399' : selectedLevel.level === currentLevel ? '#F59E0B' : '#38BDF8' 
-                }}>
-                  {selectedLevel.level < currentLevel ? '✓ Completed' : selectedLevel.level === currentLevel ? '★ Current Rank' : '🔒 Upcoming'}
-                </strong>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#FDE68A', fontWeight: 800, fontSize: '0.85rem' }}>
+                <VECoin size={18} />
+                <span>{selectedLevel.reward?.text || 'Platform Rewards'}</span>
               </div>
             </div>
 
@@ -409,11 +401,11 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
                 background: 'var(--gold-sheen)',
                 color: '#161827',
                 fontFamily: "'Outfit', sans-serif",
-                fontSize: '0.92rem',
+                fontSize: '0.9rem',
                 fontWeight: 900,
                 border: 'none',
                 borderRadius: '9999px',
-                padding: '11px',
+                padding: '10px',
                 cursor: 'pointer'
               }}
             >

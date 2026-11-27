@@ -46,43 +46,44 @@ export const XPActivity = ({
   return (
     <div style={{ width: '100%', marginBottom: '26px' }}>
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <div 
             style={{
-              width: '28px',
-              height: '28px',
+              width: '26px',
+              height: '26px',
               borderRadius: '8px',
               background: 'linear-gradient(135deg, #A855F7 0%, #7E22CE 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#FFFFFF'
+              color: '#FFFFFF',
+              flexShrink: 0
             }}
           >
-            <Activity size={16} />
+            <Activity size={15} />
           </div>
           <div>
             <h2 
               style={{ 
                 fontFamily: "'Outfit', sans-serif", 
-                fontSize: '1.3rem', 
+                fontSize: 'clamp(1.1rem, 3.5vw, 1.25rem)', 
                 fontWeight: 900, 
                 color: '#FFFFFF',
                 margin: 0,
-                letterSpacing: '-0.3px'
+                letterSpacing: '-0.2px'
               }}
             >
               Recent XP Activity
             </h2>
-            <p style={{ color: '#94A3B8', fontSize: '0.8rem', margin: 0 }}>
+            <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: 0 }}>
               Live audit of your recent rewards and level milestones.
             </p>
           </div>
         </div>
 
         {/* Filters */}
-        <div style={{ display: 'flex', gap: '6px' }}>
+        <div style={{ display: 'flex', gap: '5px' }}>
           {['all', 'tasks', 'games'].map((f) => (
             <button
               key={f}
@@ -91,10 +92,10 @@ export const XPActivity = ({
                 background: filter === f ? 'rgba(245, 158, 11, 0.25)' : 'rgba(255, 255, 255, 0.05)',
                 border: filter === f ? '1px solid #F59E0B' : '1px solid rgba(255, 255, 255, 0.1)',
                 color: filter === f ? '#FBBF24' : '#94A3B8',
-                fontSize: '0.72rem',
+                fontSize: '0.7rem',
                 fontWeight: 800,
-                padding: '5px 12px',
-                borderRadius: '12px',
+                padding: '4px 10px',
+                borderRadius: '10px',
                 cursor: 'pointer',
                 textTransform: 'capitalize'
               }}

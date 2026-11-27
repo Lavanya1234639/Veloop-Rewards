@@ -14,7 +14,8 @@ import {
   Sparkles,
   TrendingUp,
   Zap,
-  CheckCircle2
+  CheckCircle2,
+  X
 } from 'lucide-react';
 
 export const EarnMoreXP = ({ 
@@ -47,38 +48,40 @@ export const EarnMoreXP = ({
 
   const getIcon = (type) => {
     switch (type) {
-      case 'video': return <Play size={20} fill="#FFFFFF" />;
-      case 'tasks': return <CheckSquare size={20} />;
-      case 'refer': return <Users size={20} />;
-      case 'magnet': return <Magnet size={20} />;
-      case 'gamepad': return <Gamepad2 size={20} />;
-      case 'streak': return <Flame size={20} />;
-      case 'quiz': return <HelpCircle size={20} />;
-      case 'hunt': return <Search size={20} />;
-      default: return <Sparkles size={20} />;
+      case 'video': return <Play size={18} fill="#FFFFFF" />;
+      case 'tasks': return <CheckSquare size={18} />;
+      case 'refer': return <Users size={18} />;
+      case 'magnet': return <Magnet size={18} />;
+      case 'gamepad': return <Gamepad2 size={18} />;
+      case 'streak': return <Flame size={18} />;
+      case 'quiz': return <HelpCircle size={18} />;
+      case 'hunt': return <Search size={18} />;
+      default: return <Sparkles size={18} />;
     }
   };
 
   return (
-    <div style={{ width: '100%', marginBottom: '26px' }}>
+    <div style={{ width: '100%', marginBottom: '24px' }}>
       {/* Toast Alert */}
       {toastMessage && (
         <div 
           style={{
             position: 'fixed',
-            top: '24px',
+            top: '20px',
             left: '50%',
             transform: 'translateX(-50%)',
             background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
             border: '1px solid #F59E0B',
             color: '#FDE68A',
-            padding: '10px 24px',
+            padding: '8px 18px',
             borderRadius: '9999px',
-            fontSize: '0.85rem',
+            fontSize: '0.8rem',
             fontWeight: 800,
             boxShadow: '0 12px 30px rgba(0,0,0,0.7)',
             zIndex: 10000,
-            animation: 'fadeIn 0.2s ease-out'
+            animation: 'fadeIn 0.2s ease-out',
+            textAlign: 'center',
+            maxWidth: '90vw'
           }}
         >
           {toastMessage}
@@ -90,21 +93,21 @@ export const EarnMoreXP = ({
         style={{
           background: 'linear-gradient(135deg, rgba(26, 32, 58, 0.75) 0%, rgba(16, 20, 36, 0.85) 100%)',
           border: '1px solid rgba(255, 255, 255, 0.1)',
-          borderRadius: '24px',
-          padding: '18px 22px',
-          marginBottom: '22px',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.35)'
+          borderRadius: '20px',
+          padding: '14px 16px',
+          marginBottom: '18px',
+          boxShadow: '0 8px 24px rgba(0,0,0,0.3)'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
-          <span style={{ fontSize: '1.1rem' }}>⚡</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
+          <span style={{ fontSize: '1rem' }}>⚡</span>
           <span 
             style={{ 
               fontFamily: "'Outfit', sans-serif", 
-              fontSize: '0.82rem', 
+              fontSize: '0.78rem', 
               fontWeight: 900, 
               color: '#FBBF24', 
-              letterSpacing: '1.2px',
+              letterSpacing: '1px',
               textTransform: 'uppercase'
             }}
           >
@@ -112,27 +115,27 @@ export const EarnMoreXP = ({
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', textAlign: 'center' }}>
+        <div className="boost-metrics-grid">
           {/* XP Earned */}
-          <div style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '14px 8px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ fontSize: '0.72rem', color: '#94A3B8', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>XP Earned</div>
-            <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.3rem', fontWeight: 900, color: '#FFFFFF' }}>
-              {userData?.todayXPEarned || 215} <span style={{ fontSize: '0.8rem', color: '#C084FC' }}>XP</span>
+          <div className="boost-metrics-item" style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '12px 8px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div className="boost-metrics-label" style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '3px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>XP Earned</div>
+            <div className="boost-metrics-val" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
+              {userData?.todayXPEarned || 215} <span style={{ fontSize: '0.75rem', color: '#C084FC' }}>XP</span>
             </div>
           </div>
 
           {/* Tasks Done */}
-          <div style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '14px 8px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ fontSize: '0.72rem', color: '#94A3B8', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Tasks Done</div>
-            <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.3rem', fontWeight: 900, color: '#FFFFFF' }}>
+          <div className="boost-metrics-item" style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '12px 8px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div className="boost-metrics-label" style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '3px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Tasks Done</div>
+            <div className="boost-metrics-val" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
               {userData?.dailyTasksCompleted || 4} / {userData?.dailyTasksTotal || 8}
             </div>
           </div>
 
           {/* Streak */}
-          <div style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '14px 8px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ fontSize: '0.72rem', color: '#94A3B8', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Daily Streak</div>
-            <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.3rem', fontWeight: 900, color: '#F97316' }}>
+          <div className="boost-metrics-item" style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '12px 8px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div className="boost-metrics-label" style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '3px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Daily Streak</div>
+            <div className="boost-metrics-val" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#F97316', whiteSpace: 'nowrap' }}>
               {userData?.streakDays || 7} Days 🔥
             </div>
           </div>
@@ -140,54 +143,35 @@ export const EarnMoreXP = ({
       </div>
 
       {/* Header for Activities */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
         <div>
           <h2 
             style={{ 
               fontFamily: "'Outfit', sans-serif", 
-              fontSize: '1.3rem', 
+              fontSize: 'clamp(1.1rem, 3.5vw, 1.25rem)', 
               fontWeight: 900, 
               color: '#FFFFFF',
               margin: 0,
-              letterSpacing: '-0.3px'
+              letterSpacing: '-0.2px'
             }}
           >
             Earn & Level Up
           </h2>
-          <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '2px 0 0' }}>
-            Complete missions, stream spotlights, and play games to accelerate your progress.
+          <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: '2px 0 0' }}>
+            Complete missions, stream spotlights, and play games to accelerate progress.
           </p>
         </div>
-
-        <button 
-          onClick={onLaunchGame}
-          style={{
-            background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
-            border: 'none',
-            borderRadius: '50%',
-            width: '34px',
-            height: '34px',
-            color: '#161827',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            boxShadow: '0 4px 12px rgba(245, 158, 11, 0.4)'
-          }}
-          title="Play XP Catcher"
-        >
-          <ChevronRight size={20} />
-        </button>
       </div>
 
       {/* Quick Action Circles Row */}
       <div 
         style={{
           display: 'flex',
-          gap: '14px',
+          gap: '12px',
           overflowX: 'auto',
-          paddingBottom: '14px',
-          marginBottom: '16px'
+          paddingBottom: '10px',
+          marginBottom: '14px',
+          WebkitOverflowScrolling: 'touch'
         }}
       >
         {activities.slice(0, 6).map((act) => (
@@ -195,7 +179,7 @@ export const EarnMoreXP = ({
             key={act.id}
             onClick={() => handleCardClick(act)}
             style={{
-              flex: '0 0 88px',
+              flex: '0 0 78px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -204,22 +188,22 @@ export const EarnMoreXP = ({
           >
             <div 
               style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '18px',
+                width: '50px',
+                height: '50px',
+                borderRadius: '16px',
                 background: act.iconBg,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#FFFFFF',
-                boxShadow: '0 6px 18px rgba(0,0,0,0.35)',
-                marginBottom: '8px',
+                boxShadow: '0 4px 14px rgba(0,0,0,0.3)',
+                marginBottom: '6px',
                 transition: 'transform 0.2s ease'
               }}
             >
               {getIcon(act.iconType)}
             </div>
-            <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#CBD5E1', textAlign: 'center', lineHeight: 1.2 }}>
+            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#CBD5E1', textAlign: 'center', lineHeight: 1.2 }}>
               {act.title}
             </span>
           </div>
@@ -227,7 +211,7 @@ export const EarnMoreXP = ({
       </div>
 
       {/* Earning Cards Detailed List */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '22px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         {activities.map((act) => (
           <div 
             key={act.id}
@@ -235,22 +219,23 @@ export const EarnMoreXP = ({
             style={{
               background: 'rgba(22, 27, 46, 0.75)',
               border: act.id === 'xp-catcher' ? '1px solid rgba(56, 189, 248, 0.45)' : '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '18px',
-              padding: '14px 18px',
+              borderRadius: '16px',
+              padding: '12px 14px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              position: 'relative'
+              position: 'relative',
+              gap: '10px'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: 0 }}>
               <div 
                 style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '15px',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '12px',
                   background: act.iconBg,
                   display: 'flex',
                   alignItems: 'center',
@@ -262,20 +247,21 @@ export const EarnMoreXP = ({
                 {getIcon(act.iconType)}
               </div>
 
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <h4 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.98rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                  <span style={{ fontWeight: 800, fontSize: '0.84rem', color: '#FFFFFF', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {act.title}
-                  </h4>
+                  </span>
                   {act.badge && (
                     <span 
                       style={{
-                        background: act.badge === 'Coming Soon' ? 'rgba(255,255,255,0.08)' : 'rgba(245, 158, 11, 0.2)',
-                        color: act.badge === 'Coming Soon' ? '#94A3B8' : '#FBBF24',
-                        fontSize: '0.66rem',
-                        fontWeight: 900,
-                        padding: '2px 8px',
-                        borderRadius: '8px'
+                        background: act.badge.includes('PROMO') ? 'rgba(245, 158, 11, 0.2)' : 'rgba(56, 189, 248, 0.2)',
+                        border: act.badge.includes('PROMO') ? '1px solid rgba(245, 158, 11, 0.4)' : '1px solid rgba(56, 189, 248, 0.4)',
+                        color: act.badge.includes('PROMO') ? '#FBBF24' : '#38BDF8',
+                        fontSize: '0.62rem',
+                        fontWeight: 800,
+                        padding: '1px 5px',
+                        borderRadius: '4px'
                       }}
                     >
                       {act.badge}
@@ -283,60 +269,28 @@ export const EarnMoreXP = ({
                   )}
                 </div>
 
-                <div style={{ fontSize: '0.78rem', color: '#94A3B8', marginTop: '2px' }}>
-                  {act.subtitle}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+                  <span style={{ color: '#C084FC', fontWeight: 800, fontSize: '0.74rem' }}>
+                    +{act.xpReward} XP
+                  </span>
+                  {act.veReward && (
+                    <>
+                      <span style={{ color: '#475569' }}>•</span>
+                      <span style={{ color: '#FDE68A', fontWeight: 800, fontSize: '0.74rem' }}>
+                        +{act.veReward} VEs
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.92rem', fontWeight: 900, color: '#C084FC' }}>
-                +{act.xpReward} XP
-              </span>
-              <ChevronRight size={17} color="#64748B" />
-            </div>
+            <ChevronRight size={16} color="#64748B" style={{ flexShrink: 0 }} />
           </div>
         ))}
       </div>
 
-      {/* Motivational Banner */}
-      <div 
-        style={{
-          background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(168, 85, 247, 0.12) 100%)',
-          border: '1px solid rgba(245, 158, 11, 0.3)',
-          borderRadius: '18px',
-          padding: '16px 20px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <TrendingUp size={22} color="#FBBF24" />
-          <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#FFFFFF' }}>
-            Keep going! You're 80% to Diamond Master!
-          </span>
-        </div>
-
-        <button 
-          onClick={onLaunchGame}
-          style={{
-            background: 'var(--gold-sheen)',
-            color: '#161827',
-            border: 'none',
-            borderRadius: '20px',
-            padding: '8px 18px',
-            fontSize: '0.82rem',
-            fontWeight: 900,
-            cursor: 'pointer',
-            boxShadow: '0 4px 12px rgba(245, 158, 11, 0.35)'
-          }}
-        >
-          Play Game
-        </button>
-      </div>
-
-      {/* Modal Dialog */}
+      {/* Activity Details / Claim Modal */}
       {activeModal && (
         <div 
           style={{
@@ -347,6 +301,7 @@ export const EarnMoreXP = ({
             bottom: 0,
             backgroundColor: 'rgba(9, 11, 20, 0.88)',
             backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
             zIndex: 9999,
             display: 'flex',
             alignItems: 'center',
@@ -358,77 +313,95 @@ export const EarnMoreXP = ({
           <div 
             style={{
               width: '100%',
-              maxWidth: '400px',
+              maxWidth: '380px',
+              maxHeight: '90vh',
+              overflowY: 'auto',
               backgroundColor: '#161827',
               border: '1px solid rgba(255, 255, 255, 0.15)',
-              borderRadius: '26px',
-              padding: '26px',
+              borderRadius: '24px',
+              padding: '22px 20px',
+              boxShadow: '0 25px 60px rgba(0,0,0,0.85)',
               textAlign: 'center',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.85)'
+              position: 'relative'
             }}
             onClick={(e) => e.stopPropagation()}
           >
+            <button 
+              onClick={() => setActiveModal(null)}
+              style={{
+                position: 'absolute',
+                top: '14px',
+                right: '14px',
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: 'none',
+                borderRadius: '50%',
+                width: '30px',
+                height: '30px',
+                color: '#94A3B8',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer'
+              }}
+              aria-label="Close"
+            >
+              <X size={15} />
+            </button>
+
             <div 
               style={{
-                width: '60px',
-                height: '60px',
-                borderRadius: '20px',
+                width: '56px',
+                height: '56px',
+                borderRadius: '18px',
                 background: activeModal.iconBg,
-                display: 'inline-flex',
+                display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#FFFFFF',
-                marginBottom: '16px'
+                margin: '6px auto 12px'
               }}
             >
               {getIcon(activeModal.iconType)}
             </div>
 
-            <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.35rem', fontWeight: 900, color: '#FFFFFF', margin: '0 0 6px' }}>
+            <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', margin: '0 0 6px' }}>
               {activeModal.title}
             </h3>
 
-            <p style={{ color: '#94A3B8', fontSize: '0.88rem', margin: '0 0 20px', lineHeight: 1.5 }}>
-              {activeModal.subtitle}. You will be awarded <strong style={{ color: '#C084FC' }}>+{activeModal.xpReward} XP</strong> and <strong style={{ color: '#FDE68A' }}>+{activeModal.veReward} VEs</strong> directly.
+            <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '0 0 16px', lineHeight: 1.4 }}>
+              {activeModal.description}
             </p>
+
+            <div style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '12px', borderRadius: '14px', marginBottom: '18px' }}>
+              <div style={{ fontSize: '0.72rem', color: '#94A3B8', marginBottom: '4px', textTransform: 'uppercase' }}>Reward Allocated</div>
+              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px' }}>
+                <span style={{ fontWeight: 900, color: '#C084FC', fontSize: '1rem' }}>+{activeModal.xpReward} XP</span>
+                {activeModal.veReward && (
+                  <span style={{ fontWeight: 900, color: '#FDE68A', fontSize: '1rem' }}>+{activeModal.veReward} VEs</span>
+                )}
+              </div>
+            </div>
 
             <button 
               onClick={() => {
                 onClaimActivityReward(activeModal);
-                showToast(`Completed! Earned +${activeModal.xpReward} XP & +${activeModal.veReward} VEs`);
                 setActiveModal(null);
+                showToast(`Successfully claimed +${activeModal.xpReward} XP!`);
               }}
               style={{
                 width: '100%',
                 background: 'var(--gold-sheen)',
                 color: '#161827',
                 fontFamily: "'Outfit', sans-serif",
-                fontSize: '1rem',
+                fontSize: '0.9rem',
                 fontWeight: 900,
                 border: 'none',
                 borderRadius: '9999px',
-                padding: '12px',
-                cursor: 'pointer',
-                marginBottom: '10px',
-                boxShadow: '0 6px 20px rgba(245, 158, 11, 0.4)'
+                padding: '11px',
+                cursor: 'pointer'
               }}
             >
               Complete & Claim Reward
-            </button>
-
-            <button 
-              onClick={() => setActiveModal(null)}
-              style={{
-                width: '100%',
-                background: 'none',
-                border: 'none',
-                color: '#94A3B8',
-                fontSize: '0.85rem',
-                cursor: 'pointer',
-                padding: '8px'
-              }}
-            >
-              Cancel
             </button>
           </div>
         </div>
