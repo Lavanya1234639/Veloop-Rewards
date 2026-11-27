@@ -17,26 +17,26 @@ export const NextLevelRewardCard = ({
         className="responsive-card"
         style={{
           position: 'relative',
-          background: 'linear-gradient(145deg, rgba(28, 24, 52, 0.75) 0%, rgba(16, 18, 36, 0.9) 100%)',
-          border: '1px solid rgba(168, 85, 247, 0.25)',
-          borderRadius: '20px',
-          boxShadow: '0 8px 30px rgba(0, 0, 0, 0.35)',
+          background: 'linear-gradient(145deg, rgba(30, 24, 58, 0.8) 0%, rgba(16, 18, 38, 0.95) 100%)',
+          border: '1px solid rgba(168, 85, 247, 0.35)',
+          borderRadius: '22px',
+          boxShadow: '0 12px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           height: '100%',
-          minHeight: '200px',
+          minHeight: '225px',
           boxSizing: 'border-box',
           overflow: 'hidden'
         }}
       >
-        {/* Top Row: Tag + Info */}
+        {/* Top Header Row: Upcoming Vault Tag + Unlock XP */}
         <div 
           style={{ 
             display: 'flex', 
             justifyContent: 'space-between', 
             alignItems: 'center', 
-            marginBottom: '8px',
+            marginBottom: '12px',
             flexWrap: 'wrap',
             gap: '6px'
           }}
@@ -44,10 +44,10 @@ export const NextLevelRewardCard = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <span 
               style={{
-                background: 'rgba(168, 85, 247, 0.15)',
-                border: '1px solid rgba(168, 85, 247, 0.35)',
+                background: 'rgba(168, 85, 247, 0.2)',
+                border: '1px solid rgba(168, 85, 247, 0.45)',
                 color: '#C084FC',
-                fontSize: '0.68rem',
+                fontSize: '0.66rem',
                 fontWeight: 800,
                 letterSpacing: '0.5px',
                 padding: '2px 7px',
@@ -55,55 +55,65 @@ export const NextLevelRewardCard = ({
                 textTransform: 'uppercase',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '3px'
+                gap: '4px'
               }}
             >
               <Lock size={10} /> UPCOMING VAULT
             </span>
             <button 
               onClick={onOpenRewardInfo}
-              style={{ background: 'none', border: 'none', color: '#64748B', cursor: 'pointer', padding: '2px' }}
-              title="Reward Rules"
+              style={{ background: 'none', border: 'none', color: '#64748B', cursor: 'pointer', padding: '2px', display: 'flex' }}
+              title="Reward Policy Details"
               aria-label="Reward Info"
             >
               <Info size={13} />
             </button>
           </div>
 
-          <span style={{ fontSize: '0.74rem', color: '#94A3B8' }}>
+          <span 
+            style={{ 
+              fontSize: '0.72rem', 
+              color: '#A855F7', 
+              fontWeight: 800,
+              background: 'rgba(168, 85, 247, 0.1)',
+              padding: '2px 7px',
+              borderRadius: '6px',
+              border: '1px solid rgba(168, 85, 247, 0.25)'
+            }}
+          >
             Unlocks at 8,000 XP
           </span>
         </div>
 
-        {/* Center Row: Details on Left, Chest on Right */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+        {/* Center Row: Details on Left, 3D Chest on Right */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <h3 
               style={{ 
                 fontFamily: "'Outfit', sans-serif", 
-                fontSize: 'clamp(1.1rem, 3.8vw, 1.25rem)', 
-                fontWeight: 800, 
+                fontSize: 'clamp(1.15rem, 3.8vw, 1.3rem)', 
+                fontWeight: 900, 
                 color: '#FFFFFF',
-                margin: '0 0 3px',
+                margin: '0 0 4px',
                 letterSpacing: '-0.2px'
               }}
             >
               Level 06 Diamond Vault
             </h3>
             
-            <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: '0 0 10px', lineHeight: 1.3 }}>
-              Unlock high-yield VEs, Gems & Spins at Level 06.
+            <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: '0 0 10px', lineHeight: 1.35 }}>
+              Unlock high-yield VEs, Gems & wheel spins upon reaching Level 06.
             </p>
 
-            {/* Reward Chips */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
+            {/* Reward Chips with Proper Gaping */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               <div 
                 style={{
-                  background: 'rgba(245, 158, 11, 0.1)',
-                  border: '1px solid rgba(245, 158, 11, 0.25)',
+                  background: 'rgba(245, 158, 11, 0.12)',
+                  border: '1px solid rgba(245, 158, 11, 0.35)',
                   borderRadius: '10px',
-                  padding: '2.5px 7px',
-                  fontSize: '0.72rem',
+                  padding: '3px 8px',
+                  fontSize: '0.74rem',
                   fontWeight: 800,
                   color: '#FDE68A',
                   display: 'flex',
@@ -117,11 +127,11 @@ export const NextLevelRewardCard = ({
 
               <div 
                 style={{
-                  background: 'rgba(168, 85, 247, 0.1)',
-                  border: '1px solid rgba(168, 85, 247, 0.25)',
+                  background: 'rgba(168, 85, 247, 0.12)',
+                  border: '1px solid rgba(168, 85, 247, 0.35)',
                   borderRadius: '10px',
-                  padding: '2.5px 7px',
-                  fontSize: '0.72rem',
+                  padding: '3px 8px',
+                  fontSize: '0.74rem',
                   fontWeight: 800,
                   color: '#E9D5FF',
                   display: 'flex',
@@ -135,11 +145,11 @@ export const NextLevelRewardCard = ({
 
               <div 
                 style={{
-                  background: 'rgba(56, 189, 248, 0.1)',
-                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                  background: 'rgba(56, 189, 248, 0.12)',
+                  border: '1px solid rgba(56, 189, 248, 0.35)',
                   borderRadius: '10px',
-                  padding: '2.5px 7px',
-                  fontSize: '0.72rem',
+                  padding: '3px 8px',
+                  fontSize: '0.74rem',
                   fontWeight: 800,
                   color: '#BAE6FD',
                   display: 'flex',
@@ -153,12 +163,12 @@ export const NextLevelRewardCard = ({
             </div>
           </div>
 
-          {/* Chest Graphic */}
+          {/* 3D Vault Chest Graphic with Ambient Glow */}
           <div 
             style={{ 
               flexShrink: 0,
-              filter: 'drop-shadow(0 0 12px rgba(245, 158, 11, 0.45))',
-              transform: 'scale(0.85)',
+              filter: 'drop-shadow(0 0 14px rgba(245, 158, 11, 0.5))',
+              transform: 'scale(0.92)',
               transformOrigin: 'right center'
             }}
           >
@@ -167,14 +177,14 @@ export const NextLevelRewardCard = ({
         </div>
 
         {/* Action Link Footer */}
-        <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
+        <div style={{ marginTop: '12px', paddingTop: '8px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
           <button
             onClick={() => setShowDrawer(true)}
             style={{
               background: 'none',
               border: 'none',
               color: '#FBBF24',
-              fontSize: '0.76rem',
+              fontSize: '0.78rem',
               fontWeight: 800,
               cursor: 'pointer',
               padding: 0,
@@ -199,8 +209,8 @@ export const NextLevelRewardCard = ({
             right: 0,
             bottom: 0,
             backgroundColor: 'rgba(9, 11, 20, 0.9)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
             zIndex: 9999,
             display: 'flex',
             alignItems: 'center',
@@ -216,10 +226,10 @@ export const NextLevelRewardCard = ({
               maxHeight: '90vh',
               overflowY: 'auto',
               backgroundColor: '#161827',
-              border: '1px solid rgba(168, 85, 247, 0.35)',
+              border: '1px solid rgba(168, 85, 247, 0.45)',
               borderRadius: '24px',
-              padding: '22px 20px',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.85)',
+              padding: '24px 20px',
+              boxShadow: '0 25px 60px rgba(0,0,0,0.85), 0 0 40px rgba(168, 85, 247, 0.25)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -250,38 +260,38 @@ export const NextLevelRewardCard = ({
               <X size={15} />
             </button>
 
-            <div style={{ margin: '4px 0 10px' }}>
-              <RewardChest size={88} />
+            <div style={{ margin: '6px 0 12px' }}>
+              <RewardChest size={85} />
             </div>
 
-            <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.3rem', fontWeight: 900, color: '#FFFFFF', margin: '0 0 6px' }}>
-              Level 06 Vault Preview
+            <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.35rem', fontWeight: 900, color: '#FFFFFF', margin: '0 0 6px' }}>
+              Level 06 Diamond Vault
             </h3>
-            <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '0 0 16px', lineHeight: 1.4 }}>
+            <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '0 0 18px', lineHeight: 1.4 }}>
               Reaching 8,000 XP will immediately unlock and credit the entire bundle below.
             </p>
 
-            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '18px', textAlign: 'left' }}>
+            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '20px', textAlign: 'left' }}>
               <div style={{ background: 'rgba(255,255,255,0.04)', padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <VECoin size={20} />
+                <VECoin size={22} />
                 <div>
-                  <div style={{ fontWeight: 800, color: '#FDE68A', fontSize: '0.9rem' }}>+500 VEs</div>
-                  <div style={{ fontSize: '0.7rem', color: '#94A3B8' }}>Redeemable for platform vouchers or gift cards</div>
+                  <div style={{ fontWeight: 800, color: '#FDE68A', fontSize: '0.92rem' }}>+500 VEs</div>
+                  <div style={{ fontSize: '0.7rem', color: '#94A3B8' }}>Redeemable for platform vouchers or crypto rewards</div>
                 </div>
               </div>
 
               <div style={{ background: 'rgba(255,255,255,0.04)', padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <GemCrystal size={18} variant="amethyst" />
+                <GemCrystal size={20} variant="amethyst" />
                 <div>
-                  <div style={{ fontWeight: 800, color: '#E9D5FF', fontSize: '0.9rem' }}>+25 Premium Gems</div>
-                  <div style={{ fontSize: '0.7rem', color: '#94A3B8' }}>Enter exclusive Diamond weekly cups</div>
+                  <div style={{ fontWeight: 800, color: '#E9D5FF', fontSize: '0.92rem' }}>+25 Premium Gems</div>
+                  <div style={{ fontSize: '0.7rem', color: '#94A3B8' }}>Enter exclusive Diamond weekly tournament cups</div>
                 </div>
               </div>
 
               <div style={{ background: 'rgba(255,255,255,0.04)', padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Sparkles size={17} color="#38BDF8" />
+                <Sparkles size={18} color="#38BDF8" />
                 <div>
-                  <div style={{ fontWeight: 800, color: '#38BDF8', fontSize: '0.9rem' }}>2 Wheel Spins</div>
+                  <div style={{ fontWeight: 800, color: '#38BDF8', fontSize: '0.92rem' }}>2 Wheel Spins</div>
                   <div style={{ fontSize: '0.7rem', color: '#94A3B8' }}>Guaranteed cash or multiplier prize drops</div>
                 </div>
               </div>
@@ -298,7 +308,7 @@ export const NextLevelRewardCard = ({
                 fontWeight: 900,
                 border: 'none',
                 borderRadius: '9999px',
-                padding: '10px',
+                padding: '11px',
                 cursor: 'pointer'
               }}
             >
