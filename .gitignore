@@ -9,3 +9,7 @@ dist-ssr
 *.log
 .env
 .env.*
+
+.vercel
+*.zip
+
