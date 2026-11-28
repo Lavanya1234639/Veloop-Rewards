@@ -88,77 +88,41 @@ export const EarnMoreXP = ({
         </div>
       )}
 
-      {/* TODAY'S BOOST Section */}
-      <div 
-        style={{
-          background: 'linear-gradient(135deg, rgba(26, 32, 58, 0.75) 0%, rgba(16, 20, 36, 0.85) 100%)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          borderRadius: '20px',
-          padding: '14px 16px',
-          marginBottom: '18px',
-          boxShadow: '0 8px 24px rgba(0,0,0,0.3)'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
-          <span style={{ fontSize: '1rem' }}>⚡</span>
-          <span 
-            style={{ 
-              fontFamily: "'Outfit', sans-serif", 
-              fontSize: '0.78rem', 
-              fontWeight: 900, 
-              color: '#FBBF24', 
-              letterSpacing: '1px',
-              textTransform: 'uppercase'
-            }}
-          >
-            Today's Boost Metrics
-          </span>
-        </div>
-
-        <div className="boost-metrics-grid">
-          {/* XP Earned */}
-          <div className="boost-metrics-item" style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '12px 8px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div className="boost-metrics-label" style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '3px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>XP Earned</div>
-            <div className="boost-metrics-val" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
-              {userData?.todayXPEarned || 215} <span style={{ fontSize: '0.75rem', color: '#C084FC' }}>XP</span>
-            </div>
-          </div>
-
-          {/* Tasks Done */}
-          <div className="boost-metrics-item" style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '12px 8px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div className="boost-metrics-label" style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '3px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Tasks Done</div>
-            <div className="boost-metrics-val" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
-              {userData?.dailyTasksCompleted || 4} / {userData?.dailyTasksTotal || 8}
-            </div>
-          </div>
-
-          {/* Streak */}
-          <div className="boost-metrics-item" style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '12px 8px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.06)' }}>
-            <div className="boost-metrics-label" style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '3px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Daily Streak</div>
-            <div className="boost-metrics-val" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#F97316', whiteSpace: 'nowrap' }}>
-              {userData?.streakDays || 7} Days 🔥
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Header for Activities */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
         <div>
-          <h2 
-            style={{ 
-              fontFamily: "'Outfit', sans-serif", 
-              fontSize: 'clamp(1.1rem, 3.5vw, 1.25rem)', 
-              fontWeight: 900, 
-              color: '#FFFFFF',
-              margin: 0,
-              letterSpacing: '-0.2px'
-            }}
-          >
-            Earn & Level Up
-          </h2>
-          <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: '2px 0 0' }}>
-            Complete missions, stream spotlights, and play games to accelerate progress.
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div 
+              style={{
+                width: '26px',
+                height: '26px',
+                borderRadius: '8px',
+                background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#161827',
+                fontWeight: 900,
+                fontSize: '0.85rem'
+              }}
+            >
+              ⚡
+            </div>
+            <h2 
+              style={{ 
+                fontFamily: "'Outfit', sans-serif", 
+                fontSize: 'clamp(1.15rem, 3.5vw, 1.3rem)', 
+                fontWeight: 900, 
+                color: '#FFFFFF',
+                margin: 0,
+                letterSpacing: '-0.2px'
+              }}
+            >
+              Daily Quests & Opportunities
+            </h2>
+          </div>
+          <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: '3px 0 0' }}>
+            Complete missions to stack XP and unlock the Level 06 Diamond Vault faster.
           </p>
         </div>
       </div>

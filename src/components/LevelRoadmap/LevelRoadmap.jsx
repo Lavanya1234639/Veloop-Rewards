@@ -119,14 +119,28 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
       <div 
         style={{
           position: 'relative',
-          background: 'rgba(18, 22, 38, 0.75)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          borderRadius: '20px',
-          padding: '14px 12px',
+          background: 'linear-gradient(180deg, rgba(20, 25, 46, 0.85) 0%, rgba(14, 18, 34, 0.95) 100%)',
+          border: '1px solid rgba(255, 255, 255, 0.09)',
+          borderRadius: '22px',
+          padding: '16px 14px',
           overflow: 'hidden',
-          boxShadow: '0 8px 24px rgba(0,0,0,0.3)'
+          boxShadow: '0 10px 30px rgba(0,0,0,0.4)'
         }}
       >
+        {/* Luminous Circuit Rail behind tier cards */}
+        <div 
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '20px',
+            right: '20px',
+            height: '2px',
+            background: 'linear-gradient(90deg, rgba(16, 185, 129, 0.5) 0%, rgba(245, 158, 11, 0.7) 55%, rgba(168, 85, 247, 0.4) 80%, rgba(255, 255, 255, 0.06) 100%)',
+            zIndex: 0,
+            pointerEvents: 'none'
+          }}
+        />
+
         <div 
           style={{
             display: 'flex',
@@ -135,7 +149,9 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
             paddingBottom: '6px',
             scrollbarWidth: 'thin',
             scrollSnapType: 'x mandatory',
-            WebkitOverflowScrolling: 'touch'
+            WebkitOverflowScrolling: 'touch',
+            position: 'relative',
+            zIndex: 1
           }}
         >
           {displayedLevels.map((lvl) => {

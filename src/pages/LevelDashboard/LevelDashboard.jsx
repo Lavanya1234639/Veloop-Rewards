@@ -19,7 +19,11 @@ import {
   VolumeX, 
   Compass, 
   Gamepad2, 
-  TrendingUp 
+  TrendingUp,
+  Zap,
+  CheckCircle2,
+  Flame,
+  ArrowRight
 } from 'lucide-react';
 
 export const LevelDashboard = () => {
@@ -184,13 +188,21 @@ export const LevelDashboard = () => {
     <div 
       style={{ 
         minHeight: '100vh', 
-        backgroundColor: '#101322', 
+        backgroundColor: '#0A0C16', 
         color: '#FFFFFF',
         position: 'relative',
         width: '100%',
         overflowX: 'hidden'
       }}
     >
+      {/* ========================================================
+          0. ATMOSPHERIC AMBIENT GLOW LAYER (Fixed subtle light auroras)
+          ======================================================== */}
+      <div className="ambient-glow-layer" aria-hidden="true">
+        <div className="ambient-orb ambient-orb-gold" />
+        <div className="ambient-orb ambient-orb-purple" />
+        <div className="ambient-orb ambient-orb-cyan" />
+      </div>
       {/* ========================================================
           1. 100% FLUID TOP NAVBAR (Fits from 320px Mobile S to 4K)
           ======================================================== */}
@@ -411,23 +423,22 @@ export const LevelDashboard = () => {
             </div>
             
             {/* Single-line Dynamic Greeting (Never drops emoji onto line 2) */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <h1 
                 style={{ 
                   fontFamily: "'Outfit', sans-serif", 
-                  fontSize: 'clamp(1.2rem, 4vw, 1.85rem)', 
+                  fontSize: 'clamp(1.18rem, 4vw, 1.85rem)', 
                   fontWeight: 900, 
                   color: '#FFFFFF',
                   margin: 0,
                   letterSpacing: '-0.3px',
-                  lineHeight: 1.15,
-                  display: 'inline-flex',
+                  lineHeight: 1.2,
+                  display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
                 }}
               >
-                <span>{timeGreeting.text}, {userData?.name || 'VeLooper'}!</span>
-                <span style={{ fontSize: 'clamp(1.15rem, 3.8vw, 1.6rem)' }}>{timeGreeting.icon}</span>
+                <span>{timeGreeting.text}, {userData?.name || 'VeLooper'}!&nbsp;{timeGreeting.icon}</span>
               </h1>
             </div>
             
@@ -462,24 +473,125 @@ export const LevelDashboard = () => {
           </div>
         </div>
 
+        {/* ========================================================
+            LUXURY TELEMETRY STRIP (4 Executive Real-Time Metrics)
+            ======================================================== */}
+        <div className="telemetry-strip" aria-label="Daily Telemetry">
+          {/* Card 1: Today's XP */}
+          <div className="telemetry-card">
+            <div style={{
+              width: '36px', height: '36px', borderRadius: '10px',
+              background: 'rgba(245, 158, 11, 0.15)',
+              border: '1px solid rgba(245, 158, 11, 0.35)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: '#FBBF24', flexShrink: 0
+            }}>
+              <Zap size={18} />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 700 }}>
+                Today's XP
+              </div>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.05rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
+                +{userData?.todayXPEarned || 215} <span style={{ fontSize: '0.72rem', color: '#FBBF24' }}>XP</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: VE Velocity */}
+          <div className="telemetry-card">
+            <div style={{
+              width: '36px', height: '36px', borderRadius: '10px',
+              background: 'rgba(245, 158, 11, 0.15)',
+              border: '1px solid rgba(245, 158, 11, 0.35)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              flexShrink: 0
+            }}>
+              <VECoin size={20} glow={false} />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 700 }}>
+                Harvested VEs
+              </div>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.05rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
+                +{userData?.todayVEsEarned || 35} <span style={{ fontSize: '0.72rem', color: '#FDE68A' }}>VEs</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 3: Daily Quests */}
+          <div className="telemetry-card">
+            <div style={{
+              width: '36px', height: '36px', borderRadius: '10px',
+              background: 'rgba(56, 189, 248, 0.15)',
+              border: '1px solid rgba(56, 189, 248, 0.35)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: '#38BDF8', flexShrink: 0
+            }}>
+              <CheckCircle2 size={18} />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 700 }}>
+                Daily Quests
+              </div>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.05rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
+                {userData?.dailyTasksCompleted || 4} / {userData?.dailyTasksTotal || 8} <span style={{ fontSize: '0.68rem', color: '#38BDF8', fontWeight: 700 }}>Done</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 4: Daily Streak */}
+          <div className="telemetry-card">
+            <div style={{
+              width: '36px', height: '36px', borderRadius: '10px',
+              background: 'rgba(249, 115, 22, 0.15)',
+              border: '1px solid rgba(249, 115, 22, 0.35)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: '#F97316', flexShrink: 0
+            }}>
+              <Flame size={18} />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 700 }}>
+                Streak Boost
+              </div>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.05rem', fontWeight: 900, color: '#F97316', lineHeight: 1.15 }}>
+                {userData?.streakDays || 7} Days <span style={{ fontSize: '0.68rem', color: '#FDE68A', background: 'rgba(249, 115, 22, 0.2)', padding: '1px 5px', borderRadius: '4px' }}>1.25x</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* --------------------------------------------------------
-            SECTION 1: LEVEL HERO & NEXT REWARD VAULT (Spacious 2-Col Grid)
+            SECTION 1: UNIFIED MASTER PROGRESSION DECK & CONDUIT
             -------------------------------------------------------- */}
         <section 
           aria-label="Level Status and Milestone Vault"
-          className="responsive-hero-grid section-spacer"
+          className="progression-deck-wrapper"
         >
-          <LevelHero 
-            userData={userData} 
-            onOpenLevelInfo={() => setLevelInfoModal({ isOpen: true, type: 'level' })}
-            onTriggerLevelUp={() => setIsLevelUpModalOpen(true)}
-          />
+          {/* Illuminated Progression Conduit Bridge */}
+          <div className="progression-conduit-bar">
+            <div className="progression-conduit-line" />
+            <Sparkles size={13} color="#FBBF24" style={{ zIndex: 1 }} />
+            <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#FDE68A', zIndex: 1, letterSpacing: '0.4px', textTransform: 'uppercase' }}>
+              Progression Conduit • 80% Complete • 1,580 XP to Level 06 Vault
+            </span>
+            <ArrowRight size={13} color="#C084FC" style={{ zIndex: 1 }} />
+          </div>
 
-          <NextLevelRewardCard 
-            rewardData={userData.nextLevelReward}
-            nextLevel={userData.nextLevel}
-            onOpenRewardInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
-          />
+          <div className="responsive-hero-grid" style={{ marginBottom: 0 }}>
+            <LevelHero 
+              userData={userData} 
+              onOpenLevelInfo={() => setLevelInfoModal({ isOpen: true, type: 'level' })}
+              onTriggerLevelUp={() => setIsLevelUpModalOpen(true)}
+            />
+
+            <NextLevelRewardCard 
+              rewardData={userData.nextLevelReward}
+              nextLevel={userData.nextLevel}
+              onOpenRewardInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
+            />
+          </div>
         </section>
 
         {/* --------------------------------------------------------
