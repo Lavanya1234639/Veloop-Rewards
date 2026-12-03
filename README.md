@@ -18,13 +18,14 @@ A high-end, gamified level progression and rewards engagement dashboard built fo
   - **Level 8: Apex Legend (Pinnacle)**: Mythic Celestial Gold crowned solar sunburst with blazing phoenix wings and orbiting spheres.
 - **Illuminated Progression Roadmap**: An interactive quest journey track with connected neon paths, tier unlock statuses, milestone rewards, and interactive 3D inspection modals.
 - **Dynamic Holographic XP Progress Bar**: Real-time laser gleam effect, milestone markers, and automatically calculated remaining XP (**1,580 XP Needed to Level 06**).
-- **Playable Mini-Game ("XP Catcher")**: A 20-second real-time frontend arcade game featuring drag/touch/keyboard basket controls, falling XP orbs, VE coins, multiplier stars, Web Audio sound effects, and instant reward crediting.
-- **Laurel Trophy Challenge Complete State**: Golden laurel medal badge, score statistics, [New Best!] detection, and XP/VE reward allocation.
-- **Level-Up Celebration Modal**: 3D golden pedestal stage, custom hex badge reveal, light beams, confetti, and unlockable tier perks.
-- **Expandable Earning Hub**: Interactive earning cards (Watch & Earn, Daily Missions, Refer & Earn, Streak Bonus, and clearly tagged Coming Soon features).
-- **Recent XP Activity & Daily Summary**: Real-time logging of XP and VE rewards with category filtering and empty state handling.
-- **Reviewer Simulation Toolbar**: Instant toggles for **Loading Skeleton**, **Empty State**, **Error State**, **Level-Up Celebration Demo**, and **Sound FX (Mute/Unmute)**.
-- **Universal Responsiveness**: Seamless across mobile (320px+), tablet (768px+), laptop (1280px+), and ultra-wide displays (1920px+), plus an interactive **Mobile Mockup Mode**.
+- **Playable Mini-Games Hub ("XP Catcher" & "VE Reflex Sprint")**:
+  - **XP Catcher (20s Round)**: Smooth 60fps delta-time physics with drag/pointer, keyboard (`A`/`D` or `←`/`→`), continuous mobile hold controls, Pause/Resume, combo streak multiplier, spark particle bursts, and 2X star boosts.
+  - **VE Reflex Sprint (15s Round)**: Fast-paced 3x3 vault target challenge with consecutive hit combos and instant XP/VE/Gem credits.
+- **Laurel Trophy Challenge Complete State**: Golden laurel medal badge, itemized catch statistics, `[New Best!]` persistence in `localStorage`, clipboard share toast, and live XP progression bar.
+- **Level-Up Celebration Modal**: 3D golden pedestal stage, custom hex badge reveal, light beams, subtle confetti, and real progression tier advancement (`useLevelProgress`).
+- **Interactive Earning Hub**: Spotlight stream verification (`Watch & Earn`), interactive task checklist (`Daily Missions`), copyable invite link (`Refer & Earn`), arcade launchers, and clearly tagged `Coming Soon` cards.
+- **Recent XP Activity & Daily Summary**: Real-time logging of XP and VE rewards with working category filters (`All`, `Games`, `Tasks`, `Referrals`) and empty state handling.
+- **Universal Responsiveness**: Seamless across mobile (320px+), tablet (768px+), laptop (1280px+), and large displays (1920px+) with sticky desktop navigation, scroll-spy, and thumb-friendly mobile bottom nav.
 
 ---
 
@@ -163,10 +164,11 @@ src/
 │   ├── NextLevelReward/
 │   │   └── NextLevelRewardCard.jsx # Locked reward card & vault preview
 │   ├── PlayAndEarn/
-│   │   ├── GameContainer.jsx    # Game state coordinator
-│   │   ├── GamePlay.jsx         # 60fps canvas & physics loop
+│   │   ├── GameContainer.jsx    # Multi-mode arcade orchestrator
+│   │   ├── GamePlay.jsx         # 60fps XP Catcher physics & particle loop
+│   │   ├── ReflexSprintPlay.jsx # 15s 3x3 VE Reflex Sprint challenge
 │   │   ├── GameResult.jsx       # Challenge Complete laurel screen
-│   │   ├── GameStart.jsx        # Instructions & rules modal
+│   │   ├── GameStart.jsx        # Rules, payouts & personal best lobby
 │   │   └── Game.module.css      # Mini-game isolated styles
 │   ├── States/
 │   │   ├── ErrorState.jsx       # Friendly retry screen
@@ -174,7 +176,9 @@ src/
 │   └── XPActivity/
 │       └── XPActivity.jsx       # Real-time activity timeline & summary
 ├── data/
-│   └── levelData.js             # Decoupled mock & configuration state
+│   └── levelData.js             # Decoupled configuration, tiers & checklists
+├── hooks/
+│   └── useLevelProgress.js      # Centralized XP, rank-up & game state hook
 ├── pages/
 │   └── LevelDashboard/
 │       └── LevelDashboard.jsx   # Master page orchestrator

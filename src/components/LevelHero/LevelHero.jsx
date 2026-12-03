@@ -1,116 +1,154 @@
 import React from 'react';
 import { LevelBadge } from '../Badges/LevelBadge';
-import { Info, Sparkles, TrendingUp, CheckCircle2 } from 'lucide-react';
+import { Info, ShieldCheck, ArrowUpRight } from 'lucide-react';
 
-export const LevelHero = ({ 
-  userData, 
-  onOpenLevelInfo, 
-  onTriggerLevelUp 
+export const LevelHero = ({
+  userData,
+  currentTierInfo,
+  onOpenLevelInfo,
+  onTriggerLevelUp
 }) => {
-  const currentXP = userData?.currentXP || 6420;
-  const requiredXP = userData?.requiredXP || 8000;
-  const currentLevel = userData?.currentLevel || 5;
-  const nextLevel = userData?.nextLevel || 6;
+  const currentXP = userData?.currentXP ?? 6420;
+  const requiredXP = userData?.requiredXP ?? 8000;
+  const currentLevel = userData?.currentLevel ?? 5;
+  const nextLevel = userData?.nextLevel ?? 6;
+  const tierName = currentTierInfo?.name || userData?.currentTierName || 'Platinum Champion';
   const xpNeeded = Math.max(0, requiredXP - currentXP);
   const progressPercent = Math.min(100, Math.round((currentXP / requiredXP) * 100));
+  const isMaxTier = currentLevel === nextLevel && xpNeeded === 0;
 
   return (
-    <div 
+    <div
       className="responsive-card"
       style={{
         position: 'relative',
-        background: 'linear-gradient(145deg, rgba(26, 32, 60, 0.8) 0%, rgba(16, 20, 38, 0.95) 100%)',
-        border: '1px solid rgba(245, 158, 11, 0.28)',
+        background: 'linear-gradient(145deg, rgba(32, 37, 68, 0.88) 0%, rgba(19, 22, 41, 0.96) 100%)',
+        border: '1px solid rgba(245, 158, 11, 0.34)',
         borderRadius: '22px',
-        boxShadow: '0 12px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+        boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         height: '100%',
-        minHeight: '225px',
         boxSizing: 'border-box',
         overflow: 'hidden'
       }}
     >
-      {/* Top Header Row: Status Tag + Next Goal */}
-      <div 
-        style={{ 
-          display: 'flex', 
-          justifyContent: 'space-between', 
-          alignItems: 'center', 
-          marginBottom: '14px',
+      {/* Top Header Row: Status Tag + Target Pill */}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '8px',
           flexWrap: 'wrap',
-          gap: '6px'
+          marginBottom: '16px'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span 
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+          <span
             style={{
-              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.2) 100%)',
-              border: '1px solid rgba(245, 158, 11, 0.45)',
+              background: 'rgba(245, 158, 11, 0.16)',
+              border: '1px solid rgba(245, 158, 11, 0.42)',
               color: '#FBBF24',
               fontSize: '0.66rem',
               fontWeight: 800,
-              padding: '2px 7px',
-              borderRadius: '6px',
-              letterSpacing: '0.4px',
-              textTransform: 'uppercase'
+              padding: '3px 8px',
+              borderRadius: '7px',
+              letterSpacing: '0.5px',
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap',
+              flexShrink: 0
             }}
           >
-            ACTIVE
+            ACTIVE RANK
           </span>
-          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#FFFFFF' }}>
-            Platinum Champion
+          <span
+            style={{
+              fontFamily: "'Outfit', sans-serif",
+              fontSize: '0.94rem',
+              fontWeight: 800,
+              color: '#FFFFFF',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
+            }}
+          >
+            {tierName}
           </span>
-          <button 
+          <button
             onClick={onOpenLevelInfo}
-            style={{ background: 'none', border: 'none', color: '#64748B', cursor: 'pointer', padding: '2px', display: 'flex' }}
-            title="View Tier Rules"
+            style={{
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '50%',
+              color: '#94A3B8',
+              cursor: 'pointer',
+              width: '22px',
+              height: '22px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0
+            }}
+            title="About VELOOP Level Progression"
             aria-label="Level Info"
           >
-            <Info size={13} />
+            <Info size={12} />
           </button>
         </div>
 
-        <div 
-          style={{ 
-            fontSize: '0.72rem', 
-            color: '#38BDF8', 
+        <button
+          onClick={onTriggerLevelUp}
+          style={{
+            fontSize: '0.72rem',
+            color: '#7DD3FC',
             fontWeight: 800,
-            background: 'rgba(56, 189, 248, 0.1)',
-            padding: '2px 7px',
-            borderRadius: '6px',
-            border: '1px solid rgba(56, 189, 248, 0.25)'
+            background: 'rgba(56, 189, 248, 0.12)',
+            padding: '4px 9px',
+            borderRadius: '8px',
+            border: '1px solid rgba(56, 189, 248, 0.28)',
+            whiteSpace: 'nowrap',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            cursor: 'pointer'
           }}
+          title="Preview Level-Up Celebration"
         >
-          Target: Level {String(nextLevel).padStart(2, '0')}
-        </div>
+          <span>{isMaxTier ? 'Max Tier Reached' : `Next: Level ${String(nextLevel).padStart(2, '0')}`}</span>
+          <ArrowUpRight size={12} />
+        </button>
       </div>
 
-      {/* Middle Content Row: Distinct 3D Badge + Large XP Metric */}
-      <div 
-        style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: '14px', 
-          margin: '4px 0 16px' 
+      {/* Center Display: Badge + Primary XP Stat */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '16px',
+          marginBottom: '18px'
         }}
       >
-        <div 
-          onClick={onTriggerLevelUp} 
-          title="Click to preview celebration fanfare"
-          style={{ cursor: 'pointer', flexShrink: 0, transform: 'scale(1)', transition: 'transform 0.2s ease' }}
+        <div
+          onClick={onTriggerLevelUp}
+          title="Click badge to preview celebration"
+          style={{ cursor: 'pointer', flexShrink: 0 }}
         >
-          <LevelBadge level={currentLevel} size="small" animated={true} />
+          <LevelBadge level={currentLevel} size="default" animated={true} />
         </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: '0.72rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '2px' }}>
+            Current Experience
+          </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
-            <span 
-              style={{ 
-                fontFamily: "'Outfit', sans-serif", 
-                fontSize: 'clamp(1.75rem, 5vw, 2.25rem)', 
-                fontWeight: 900, 
+            <span
+              className="tabular-nums"
+              style={{
+                fontFamily: "'Outfit', sans-serif",
+                fontSize: 'clamp(1.75rem, 4.8vw, 2.35rem)',
+                fontWeight: 900,
                 color: '#FFFFFF',
                 lineHeight: 1,
                 letterSpacing: '-0.5px'
@@ -118,56 +156,87 @@ export const LevelHero = ({
             >
               {currentXP.toLocaleString()}
             </span>
-            <span style={{ fontSize: '0.88rem', color: '#94A3B8', fontWeight: 700 }}>
+            <span className="tabular-nums" style={{ fontSize: '0.88rem', color: '#94A3B8', fontWeight: 700, whiteSpace: 'nowrap' }}>
               / {requiredXP.toLocaleString()} XP
             </span>
           </div>
 
-          <div 
-            style={{ 
-              display: 'flex', 
-              flexWrap: 'wrap', 
-              alignItems: 'center', 
-              gap: '6px', 
-              marginTop: '5px',
-              fontSize: '0.78rem'
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              marginTop: '8px',
+              padding: '4px 10px',
+              borderRadius: '8px',
+              background: 'rgba(245, 158, 11, 0.1)',
+              border: '1px solid rgba(245, 158, 11, 0.24)',
+              fontSize: '0.76rem'
             }}
           >
-            <span style={{ color: '#FBBF24', fontWeight: 800 }}>
-              {xpNeeded.toLocaleString()} XP needed
+            <ShieldCheck size={13} color="#FBBF24" />
+            <span className="tabular-nums" style={{ color: '#FDE68A', fontWeight: 800, whiteSpace: 'nowrap' }}>
+              {isMaxTier ? 'Apex Pinnacle Reached' : `${xpNeeded.toLocaleString()} XP needed`}
             </span>
-            <span style={{ color: '#475569' }} className="hide-on-compact">•</span>
-            <span style={{ color: '#94A3B8' }} className="hide-on-compact">
-              to unlock Level 06
-            </span>
+            {!isMaxTier && (
+              <span className="hide-on-xs" style={{ color: '#94A3B8', whiteSpace: 'nowrap' }}>
+                to Level {String(nextLevel).padStart(2, '0')}
+              </span>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Bottom Progress Bar & Tier Progression */}
+      {/* Bottom Visual XP Bar with Milestone Ticks */}
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '7px', fontSize: '0.76rem' }}>
-          <span style={{ color: '#94A3B8', fontWeight: 600 }}>Tier Progression</span>
-          <span style={{ color: '#FDE68A', fontWeight: 900 }}>{progressPercent}% Complete</span>
+          <span style={{ color: '#CBD5E1', fontWeight: 700 }}>
+            Level {String(currentLevel).padStart(2, '0')} Progress
+          </span>
+          <span className="tabular-nums" style={{ color: '#FBBF24', fontWeight: 900 }}>
+            {progressPercent}% Complete
+          </span>
         </div>
 
-        <div 
+        <div
           style={{
             position: 'relative',
             width: '100%',
-            height: '7px',
+            height: '10px',
             backgroundColor: 'rgba(255, 255, 255, 0.08)',
             borderRadius: '9999px',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            border: '1px solid rgba(255, 255, 255, 0.06)'
           }}
         >
-          <div 
+          {/* Milestone Guides */}
+          {[25, 50, 75].map((mark) => (
+            <div
+              key={mark}
+              style={{
+                position: 'absolute',
+                left: `${mark}%`,
+                top: 0,
+                bottom: 0,
+                width: '1px',
+                backgroundColor: 'rgba(255, 255, 255, 0.14)',
+                zIndex: 2
+              }}
+            />
+          ))}
+
+          {/* Animated Fill */}
+          <div
             style={{
               width: `${progressPercent}%`,
               height: '100%',
-              background: 'linear-gradient(90deg, #F59E0B 0%, #FBBF24 70%, #FEF08A 100%)',
+              background: 'linear-gradient(90deg, #D97706 0%, #F59E0B 55%, #FEF08A 100%)',
               borderRadius: '9999px',
-              boxShadow: '0 0 12px rgba(245, 158, 11, 0.65)'
+              boxShadow: '0 0 14px rgba(245, 158, 11, 0.7)',
+              transition: 'width 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
+              animation: 'progressFill 0.9s ease-out',
+              position: 'relative',
+              zIndex: 1
             }}
           />
         </div>
@@ -175,4 +244,5 @@ export const LevelHero = ({
     </div>
   );
 };
+
 export default LevelHero;

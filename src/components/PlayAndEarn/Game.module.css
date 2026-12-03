@@ -1,85 +1,132 @@
 .gameWrapper {
   position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 520px;
   margin: 0 auto;
-  min-height: 590px;
-  background: radial-gradient(circle at 50% 12%, #1e2442 0%, #111426 60%, #0a0c18 100%);
-  border-radius: var(--radius-xl);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  min-height: 580px;
+  background: radial-gradient(circle at 50% 10%, #232846 0%, #161827 58%, #0f111d 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   user-select: none;
 }
 
+.modeTabsBar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: rgba(12, 14, 24, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modeTabBtn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 8px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.modeTabBtn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.modeTabActive {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.25) 100%);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.18);
+}
+
 .gameHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 20px 10px;
+  padding: 14px 16px 8px;
   z-index: 10;
+  gap: 8px;
 }
 
 .navBtn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
+  flex-shrink: 0;
 }
 
 .navBtn:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.16);
   transform: scale(1.05);
 }
 
 .titleArea {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  min-width: 0;
 }
 
 .gameTitle {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.08rem;
   font-weight: 900;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.8px;
   color: #ffffff;
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  white-space: nowrap;
 }
 
 .timerBadge {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.42);
   color: #fbbf24;
-  font-family: var(--font-display), monospace;
+  font-family: var(--font-mono), monospace;
   font-weight: 800;
-  font-size: 1rem;
-  padding: 6px 14px;
-  border-radius: 20px;
+  font-size: 0.92rem;
+  padding: 5px 12px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timerUrgent {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.6);
+  color: #fda4af;
+  animation: pulseGlow 0.9s infinite;
 }
 
 .subtitle {
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   color: #94a3b8;
-  margin-bottom: 8px;
-  padding: 0 20px;
+  margin-bottom: 6px;
+  padding: 0 16px;
 }
 
 /* Play Canvas Area */
@@ -87,28 +134,35 @@
   position: relative;
   flex: 1;
   width: 100%;
-  min-height: 370px;
+  min-height: 355px;
   overflow: hidden;
   touch-action: none;
+  cursor: crosshair;
+  background: radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 65%);
 }
 
 .canvasBgStars {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   pointer-events: none;
-  background-image: 
-    radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-    radial-gradient(1.5px 1.5px at 70px 90px, #fde047, rgba(0,0,0,0)),
-    radial-gradient(2px 2px at 150px 40px, #a855f7, rgba(0,0,0,0)),
-    radial-gradient(1.5px 1.5px at 240px 140px, #38bdf8, rgba(0,0,0,0)),
-    radial-gradient(1px 1px at 300px 70px, #ffffff, rgba(0,0,0,0)),
-    radial-gradient(2px 2px at 180px 220px, #fde047, rgba(0,0,0,0));
+  background-image:
+    radial-gradient(1.5px 1.5px at 22px 32px, #ffffff, rgba(0, 0, 0, 0)),
+    radial-gradient(1.5px 1.5px at 85px 110px, #fde047, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 170px 48px, #a855f7, rgba(0, 0, 0, 0)),
+    radial-gradient(1.5px 1.5px at 250px 150px, #38bdf8, rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 310px 80px, #ffffff, rgba(0, 0, 0, 0));
   background-repeat: repeat;
   background-size: 320px 320px;
-  opacity: 0.7;
+  opacity: 0.55;
+}
+
+.canvasGridLines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 .fallingItem {
@@ -119,26 +173,43 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  will-change: left, top;
 }
 
-/* Net Catcher */
+/* Catcher Net */
 .catcher {
   position: absolute;
   bottom: 14px;
   transform: translateX(-50%);
   pointer-events: none;
-  filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.85));
-  transition: left 0.04s ease-out;
+  filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.65));
+  will-change: left, transform;
+}
+
+.catcherBoosted {
+  filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.95));
 }
 
 .catchPopup {
   position: absolute;
   font-weight: 900;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-family: var(--font-heading);
-  animation: floatFadeUp 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: floatFadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   pointer-events: none;
   z-index: 25;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+
+.sparkParticle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 24;
+  animation: particlePop 0.5s ease-out forwards;
 }
 
 @keyframes floatFadeUp {
@@ -148,155 +219,235 @@
   }
   50% {
     opacity: 1;
-    transform: translate(-50%, -24px) scale(1.15);
+    transform: translate(-50%, -22px) scale(1.12);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -46px) scale(0.85);
+    transform: translate(-50%, -44px) scale(0.88);
   }
 }
 
-.gameFooter {
-  padding: 14px 20px 20px;
-  background: rgba(13, 16, 28, 0.9);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+@keyframes particlePop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+  }
+}
+
+.pauseOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 17, 29, 0.82);
+  backdrop-filter: blur(8px);
+  z-index: 30;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.gameFooter {
+  padding: 12px 16px 16px;
+  background: rgba(15, 17, 29, 0.94);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
   z-index: 10;
+}
+
+.liveHudRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .scoreBanner {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .scoreLabel {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   color: #94a3b8;
   text-transform: uppercase;
 }
 
 .scoreValue {
   font-family: var(--font-heading);
-  font-size: 2.3rem;
+  font-size: 1.85rem;
   font-weight: 900;
   color: #ffffff;
   line-height: 1;
-  text-shadow: 0 0 16px rgba(255, 255, 255, 0.4);
+  font-variant-numeric: tabular-nums;
 }
 
 .badgeRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .miniPill {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-  padding: 5px 14px;
-  font-size: 0.82rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
   font-weight: 800;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: #ffffff;
+  gap: 5px;
+  color: #e2e8f0;
+  white-space: nowrap;
 }
 
 .multiplierActive {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.35) 0%, rgba(217, 119, 6, 0.45) 100%);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.28) 0%, rgba(217, 119, 6, 0.38) 100%);
   border-color: #fbbf24;
-  color: #fbbf24;
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+.comboActive {
+  background: rgba(168, 85, 247, 0.22);
+  border-color: rgba(192, 132, 252, 0.55);
+  color: #e9d5ff;
 }
 
 .mobileControls {
   display: flex;
   width: 100%;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 6px;
+  gap: 10px;
 }
 
 .touchBtn {
   flex: 1;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
   color: #ffffff;
   padding: 10px;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   cursor: pointer;
   user-select: none;
-  transition: all 0.15s ease;
+  touch-action: manipulation;
+  transition: all 0.12s ease;
 }
 
 .touchBtn:active {
-  background: rgba(245, 158, 11, 0.3);
+  background: rgba(245, 158, 11, 0.28);
   border-color: #f59e0b;
+  transform: scale(0.98);
+}
+
+/* Reflex Sprint 3x3 Grid */
+.reflexGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 14px 18px;
+  width: 100%;
+  flex: 1;
+  align-content: center;
+}
+
+.reflexCell {
+  aspect-ratio: 1 / 0.92;
+  min-height: 82px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.reflexCellActive {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, rgba(27, 31, 51, 0.95) 80%);
+  border-color: rgba(245, 158, 11, 0.55);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.24);
+  animation: scalePop 0.18s ease-out;
+}
+
+.reflexCellActive:active {
+  transform: scale(0.93);
 }
 
 /* Start Screen */
 .startScreen {
-  padding: 34px 24px;
+  padding: 20px 18px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   flex: 1;
-  justify-content: center;
+  justify-content: space-between;
 }
 
 .startTitle {
   font-family: var(--font-heading);
-  font-size: 1.9rem;
+  font-size: 1.65rem;
   font-weight: 900;
   color: #ffffff;
-  margin: 16px 0 8px;
-  letter-spacing: 0.5px;
+  margin: 10px 0 6px;
+  letter-spacing: 0.4px;
 }
 
 .startDesc {
   color: #94a3b8;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  max-width: 340px;
-  margin-bottom: 24px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  max-width: 360px;
+  margin-bottom: 16px;
 }
 
 .rulesCard {
-  background: rgba(22, 27, 46, 0.85);
+  background: rgba(22, 24, 39, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-md);
-  padding: 18px;
+  border-radius: 16px;
+  padding: 14px;
   width: 100%;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   text-align: left;
 }
 
 .rulesGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 10px;
+  gap: 10px;
+  margin-top: 8px;
 }
 
 .ruleItem {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
+  gap: 7px;
+  font-size: 0.78rem;
   color: #cbd5e1;
 }
 
@@ -304,16 +455,16 @@
   background: var(--gold-sheen);
   color: #161827;
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 900;
   border: none;
   border-radius: var(--radius-full);
-  padding: 14px 32px;
+  padding: 13px 28px;
   width: 100%;
   max-width: 320px;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.42);
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -322,18 +473,18 @@
 
 .btnPrimaryGold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.6);
+  box-shadow: 0 12px 26px rgba(245, 158, 11, 0.55);
 }
 
 .btnSecondaryOutline {
-  background: transparent;
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
   font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 800;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-full);
-  padding: 12px 28px;
+  padding: 11px 24px;
   width: 100%;
   max-width: 320px;
   cursor: pointer;
@@ -341,13 +492,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.btnSecondaryOutline:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Result Screen */
 .resultScreen {
-  padding: 24px 20px 30px;
+  padding: 16px 18px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -357,74 +512,73 @@
 
 .resultTitle {
   font-family: var(--font-heading);
-  font-size: 1.7rem;
+  font-size: 1.55rem;
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   color: #fbbf24;
-  margin: 12px 0 4px;
+  margin: 6px 0 3px;
   text-transform: uppercase;
-  text-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
 }
 
 .resultSubtitle {
   color: #e2e8f0;
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
 .scoreHighlight {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 12px 0 16px;
+  margin: 8px 0 12px;
 }
 
 .scoreHighlightLabel {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.3px;
   color: #94a3b8;
   text-transform: uppercase;
 }
 
 .scoreHighlightNumber {
   font-family: var(--font-heading);
-  font-size: 3.6rem;
+  font-size: 3rem;
   font-weight: 900;
   color: #ffffff;
-  line-height: 1;
+  line-height: 1.05;
   display: flex;
   align-items: center;
   gap: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 .newBestPill {
   background: #10b981;
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  box-shadow: 0 0 10px #10b981;
+  letter-spacing: 0.4px;
 }
 
 .rewardCardsRow {
-  display: flex;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
   width: 100%;
-  max-width: 360px;
-  margin-bottom: 20px;
+  max-width: 390px;
+  margin-bottom: 14px;
 }
 
 .rewardCardItem {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-md);
-  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 10px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -432,26 +586,26 @@
 
 .rewardAmount {
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: 1.02rem;
   font-weight: 900;
   color: #ffffff;
 }
 
 .rewardTypeLabel {
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   color: #94a3b8;
 }
 
 .progressPreview {
   width: 100%;
-  max-width: 360px;
-  margin-bottom: 24px;
+  max-width: 390px;
+  margin-bottom: 18px;
 }
 
 .progressHeader {
   display: flex;
   justify-content: space-between;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: #94a3b8;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }

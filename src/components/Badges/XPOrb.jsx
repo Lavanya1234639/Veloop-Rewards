@@ -1,42 +1,45 @@
-import React from 'react';
+import React, { useId } from 'react';
 
-export const XPOrb = ({ size = 28, glow = true }) => {
+export const XPOrb = ({ size = 28, glow = true, animated = false }) => {
+  const uid = useId().replace(/:/g, '');
+  const orbGradId = `xpOrb-${uid}`;
+
   return (
-    <div 
+    <div
       style={{
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
         width: size,
         height: size,
-        filter: glow ? 'drop-shadow(0 0 12px rgba(168, 85, 247, 0.75))' : 'none',
+        filter: glow ? 'drop-shadow(0 0 12px rgba(168, 85, 247, 0.72))' : 'none',
+        animation: animated ? 'badgeFloat 3.2s ease-in-out infinite' : 'none',
         flexShrink: 0
       }}
     >
       <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="xpOrbGrad2" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stopColor="#F3E8FF" />
-            <stop offset="25%" stopColor="#C084FC" />
-            <stop offset="65%" stopColor="#9333EA" />
-            <stop offset="100%" stopColor="#3B0764" />
+          <radialGradient id={orbGradId} cx="35%" cy="32%" r="68%">
+            <stop offset="0%" stopColor="#FAF5FF" />
+            <stop offset="28%" stopColor="#C084FC" />
+            <stop offset="68%" stopColor="#7E22CE" />
+            <stop offset="100%" stopColor="#2E1065" />
           </radialGradient>
         </defs>
 
-        <circle cx="20" cy="20" r="18.5" fill="none" stroke="#C084FC" strokeWidth="1" opacity="0.6" />
-        <circle cx="20" cy="20" r="17" fill="url(#xpOrbGrad2)" />
-        <ellipse cx="16" cy="12" rx="7" ry="3.5" fill="#FFFFFF" opacity="0.5" />
+        <circle cx="20" cy="20" r="18.2" fill="none" stroke="#D8B4FE" strokeWidth="1" opacity="0.55" />
+        <circle cx="20" cy="20" r="16.5" fill={`url(#${orbGradId})`} />
+        <ellipse cx="15.5" cy="12" rx="6.5" ry="3.2" fill="#FFFFFF" opacity="0.5" transform="rotate(-18 15.5 12)" />
 
-        <text 
-          x="20" 
-          y="25" 
-          fill="#FFFFFF" 
-          fontSize="13" 
-          fontWeight="900" 
-          letterSpacing="0.5" 
-          textAnchor="middle" 
+        <text
+          x="20"
+          y="24.5"
+          fill="#FFFFFF"
+          fontSize="12.5"
+          fontWeight="900"
+          letterSpacing="0.4"
+          textAnchor="middle"
           fontFamily="'Outfit', sans-serif"
-          filter="drop-shadow(0 1px 2px rgba(0,0,0,0.8))"
         >
           XP
         </text>
@@ -44,4 +47,5 @@ export const XPOrb = ({ size = 28, glow = true }) => {
     </div>
   );
 };
+
 export default XPOrb;

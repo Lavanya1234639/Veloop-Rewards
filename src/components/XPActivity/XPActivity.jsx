@@ -1,33 +1,32 @@
 import React, { useState } from 'react';
 import { XPOrb } from '../Badges/XPOrb';
 import { VECoin } from '../Badges/VECoin';
-import { 
-  Users, 
-  CheckCircle, 
-  Gamepad2, 
-  Flame, 
-  Play, 
-  Filter, 
-  ChevronRight, 
+import {
+  Users,
+  CheckCircle,
+  Gamepad2,
+  Flame,
+  Play,
   Calendar,
   Sparkles,
   ArrowRight,
   Activity
 } from 'lucide-react';
 
-export const XPActivity = ({ 
-  activities = [], 
-  todayXP = 215, 
+export const XPActivity = ({
+  activities = [],
+  todayXP = 215,
   todayVEs = 35,
   onStartEarning
 }) => {
   const [filter, setFilter] = useState('all');
 
-  const filteredActivities = activities.filter(act => {
+  const filteredActivities = activities.filter((act) => {
     if (filter === 'all') return true;
     if (filter === 'tasks') return act.category === 'Tasks';
     if (filter === 'games') return act.category === 'Games';
     if (filter === 'referrals') return act.category === 'Referral';
+    if (filter === 'empty-preview') return false;
     return true;
   });
 
@@ -44,15 +43,24 @@ export const XPActivity = ({
   };
 
   return (
-    <div style={{ width: '100%', marginBottom: '26px' }}>
+    <div
+      style={{
+        width: '100%',
+        background: 'linear-gradient(145deg, rgba(27, 31, 51, 0.85) 0%, rgba(17, 19, 34, 0.95) 100%)',
+        border: '1px solid rgba(255, 255, 255, 0.09)',
+        borderRadius: '24px',
+        padding: '18px 16px',
+        boxShadow: '0 14px 36px rgba(0,0,0,0.45)'
+      }}
+    >
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div 
+        <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
+          <div
             style={{
-              width: '26px',
-              height: '26px',
-              borderRadius: '8px',
+              width: '30px',
+              height: '30px',
+              borderRadius: '9px',
               background: 'linear-gradient(135deg, #A855F7 0%, #7E22CE 100%)',
               display: 'flex',
               alignItems: 'center',
@@ -61,14 +69,14 @@ export const XPActivity = ({
               flexShrink: 0
             }}
           >
-            <Activity size={15} />
+            <Activity size={16} />
           </div>
           <div>
-            <h2 
-              style={{ 
-                fontFamily: "'Outfit', sans-serif", 
-                fontSize: 'clamp(1.1rem, 3.5vw, 1.25rem)', 
-                fontWeight: 900, 
+            <h2
+              style={{
+                fontFamily: "'Outfit', sans-serif",
+                fontSize: 'clamp(1.08rem, 3.3vw, 1.25rem)',
+                fontWeight: 900,
                 color: '#FFFFFF',
                 margin: 0,
                 letterSpacing: '-0.2px'
@@ -76,31 +84,35 @@ export const XPActivity = ({
             >
               Recent XP Activity
             </h2>
-            <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: 0 }}>
-              Live audit of your recent rewards and level milestones.
+            <p style={{ color: '#94A3B8', fontSize: '0.74rem', margin: 0 }}>
+              Real-time ledger of XP & VE earnings.
             </p>
           </div>
         </div>
 
-        {/* Filters */}
-        <div style={{ display: 'flex', gap: '5px' }}>
-          {['all', 'tasks', 'games'].map((f) => (
+        {/* Category Filters */}
+        <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+          {[
+            { id: 'all', label: 'All' },
+            { id: 'games', label: 'Games' },
+            { id: 'tasks', label: 'Tasks' },
+            { id: 'referrals', label: 'Referrals' }
+          ].map((f) => (
             <button
-              key={f}
-              onClick={() => setFilter(f)}
+              key={f.id}
+              onClick={() => setFilter(f.id)}
               style={{
-                background: filter === f ? 'rgba(245, 158, 11, 0.25)' : 'rgba(255, 255, 255, 0.05)',
-                border: filter === f ? '1px solid #F59E0B' : '1px solid rgba(255, 255, 255, 0.1)',
-                color: filter === f ? '#FBBF24' : '#94A3B8',
+                background: filter === f.id ? 'rgba(245, 158, 11, 0.22)' : 'rgba(255, 255, 255, 0.05)',
+                border: filter === f.id ? '1px solid rgba(245, 158, 11, 0.6)' : '1px solid rgba(255, 255, 255, 0.1)',
+                color: filter === f.id ? '#FDE68A' : '#94A3B8',
                 fontSize: '0.7rem',
                 fontWeight: 800,
                 padding: '4px 10px',
                 borderRadius: '10px',
-                cursor: 'pointer',
-                textTransform: 'capitalize'
+                cursor: 'pointer'
               }}
             >
-              {f}
+              {f.label}
             </button>
           ))}
         </div>
@@ -108,69 +120,77 @@ export const XPActivity = ({
 
       {/* Empty State */}
       {filteredActivities.length === 0 ? (
-        <div 
+        <div
           style={{
-            background: 'rgba(22, 27, 46, 0.65)',
+            background: 'rgba(15, 17, 29, 0.55)',
             border: '1px dashed rgba(255, 255, 255, 0.15)',
-            borderRadius: '22px',
-            padding: '38px 20px',
+            borderRadius: '18px',
+            padding: '30px 18px',
             textAlign: 'center',
-            marginBottom: '16px'
+            marginBottom: '14px'
           }}
         >
-          <div style={{ margin: '0 auto 12px' }}>
-            <XPOrb size={46} />
+          <div style={{ margin: '0 auto 10px' }}>
+            <XPOrb size={42} />
           </div>
-          <h4 style={{ fontFamily: "'Outfit', sans-serif", color: '#FFFFFF', margin: '0 0 6px', fontSize: '1.2rem', fontWeight: 800 }}>
+          <h4 style={{ fontFamily: "'Outfit', sans-serif", color: '#FFFFFF', margin: '0 0 5px', fontSize: '1.1rem', fontWeight: 800 }}>
             Your XP journey starts here.
           </h4>
-          <p style={{ color: '#94A3B8', fontSize: '0.88rem', margin: '0 0 18px' }}>
-            Complete your first daily challenge or play XP Catcher to earn rewards.
+          <p style={{ color: '#94A3B8', fontSize: '0.8rem', margin: '0 0 14px' }}>
+            No entries in this category yet. Complete a challenge or play XP Catcher to earn rewards.
           </p>
-          <button 
+          <button
             onClick={onStartEarning}
             style={{
               background: 'var(--gold-sheen)',
               color: '#161827',
               border: 'none',
               borderRadius: '9999px',
-              padding: '10px 24px',
-              fontSize: '0.88rem',
+              padding: '9px 20px',
+              fontSize: '0.82rem',
               fontWeight: 900,
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
-              boxShadow: '0 4px 14px rgba(245, 158, 11, 0.4)'
+              gap: '6px'
             }}
           >
             <span>Start Earning XP</span>
-            <ArrowRight size={15} />
+            <ArrowRight size={14} />
           </button>
         </div>
       ) : (
-        /* Activity List */
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', marginBottom: '18px' }}>
-          {filteredActivities.map((act) => (
-            <div 
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '8px',
+            marginBottom: '16px',
+            maxHeight: '345px',
+            overflowY: 'auto',
+            paddingRight: '2px'
+          }}
+        >
+          {filteredActivities.slice(0, 8).map((act) => (
+            <div
               key={act.id}
               style={{
-                background: 'rgba(22, 27, 46, 0.75)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '16px',
-                padding: '12px 16px',
+                background: 'rgba(22, 24, 39, 0.85)',
+                border: '1px solid rgba(255, 255, 255, 0.07)',
+                borderRadius: '14px',
+                padding: '10px 12px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                transition: 'background 0.2s ease'
+                gap: '8px'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div 
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                <div
                   style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '12px',
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '10px',
                     background: 'rgba(255, 255, 255, 0.06)',
                     display: 'flex',
                     alignItems: 'center',
@@ -181,28 +201,41 @@ export const XPActivity = ({
                   {getActivityIcon(act.icon)}
                 </div>
 
-                <div>
-                  <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.92rem', fontWeight: 800, color: '#FFFFFF' }}>
+                <div style={{ minWidth: 0 }}>
+                  <div
+                    style={{
+                      fontFamily: "'Outfit', sans-serif",
+                      fontSize: '0.86rem',
+                      fontWeight: 800,
+                      color: '#FFFFFF',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis'
+                    }}
+                  >
                     {act.title}
                   </div>
-                  <div style={{ fontSize: '0.74rem', color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
-                    <Calendar size={11} />
+                  <div style={{ fontSize: '0.7rem', color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '1px' }}>
+                    <Calendar size={10} />
                     <span>{act.time}</span>
+                    <span>•</span>
+                    <span>{act.category}</span>
                   </div>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
                 {act.xp && (
-                  <span 
+                  <span
                     style={{
-                      background: 'rgba(16, 185, 129, 0.15)',
-                      border: '1px solid rgba(16, 185, 129, 0.35)',
+                      background: 'rgba(16, 185, 129, 0.14)',
+                      border: '1px solid rgba(16, 185, 129, 0.34)',
                       color: '#34D399',
-                      fontSize: '0.82rem',
+                      fontSize: '0.74rem',
                       fontWeight: 800,
-                      padding: '3px 8px',
-                      borderRadius: '10px'
+                      padding: '3px 7px',
+                      borderRadius: '8px',
+                      whiteSpace: 'nowrap'
                     }}
                   >
                     {act.xp}
@@ -210,82 +243,78 @@ export const XPActivity = ({
                 )}
 
                 {act.ves && (
-                  <span 
+                  <span
                     style={{
-                      background: 'rgba(245, 158, 11, 0.15)',
-                      border: '1px solid rgba(245, 158, 11, 0.35)',
+                      background: 'rgba(245, 158, 11, 0.14)',
+                      border: '1px solid rgba(245, 158, 11, 0.34)',
                       color: '#FBBF24',
-                      fontSize: '0.82rem',
+                      fontSize: '0.74rem',
                       fontWeight: 800,
-                      padding: '3px 8px',
-                      borderRadius: '10px'
+                      padding: '3px 7px',
+                      borderRadius: '8px',
+                      whiteSpace: 'nowrap'
                     }}
                   >
                     {act.ves}
                   </span>
                 )}
-
-                <ChevronRight size={14} color="#64748B" />
               </div>
             </div>
           ))}
         </div>
       )}
 
-      {/* Today's Summary Card */}
-      <div 
+      {/* Today's Aggregated Gains Footer */}
+      <div
         style={{
-          background: 'linear-gradient(135deg, rgba(20, 25, 46, 0.85) 0%, rgba(14, 18, 34, 0.95) 100%)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          borderRadius: '20px',
-          padding: '16px 20px',
-          boxShadow: '0 8px 24px rgba(0,0,0,0.35)'
+          background: 'rgba(15, 17, 29, 0.65)',
+          border: '1px solid rgba(255, 255, 255, 0.08)',
+          borderRadius: '16px',
+          padding: '12px 14px'
         }}
       >
-        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '12px' }}>
-          Today's Aggregated Gains
+        <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '9px' }}>
+          Today's Summary
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-          {/* Total XP Earned */}
-          <div 
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+          <div
             style={{
               background: 'rgba(168, 85, 247, 0.12)',
-              border: '1px solid rgba(168, 85, 247, 0.3)',
-              borderRadius: '16px',
-              padding: '12px 14px',
+              border: '1px solid rgba(168, 85, 247, 0.28)',
+              borderRadius: '13px',
+              padding: '10px 12px',
               display: 'flex',
               alignItems: 'center',
-              gap: '12px'
+              gap: '9px'
             }}
           >
-            <XPOrb size={28} />
+            <XPOrb size={24} glow={false} />
             <div>
-              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF' }}>
+              <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#FFFFFF' }}>
                 {todayXP} XP
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#C084FC', fontWeight: 700 }}>Total XP Today</div>
+              <div style={{ fontSize: '0.68rem', color: '#C084FC', fontWeight: 700 }}>Earned Today</div>
             </div>
           </div>
 
-          {/* Total VEs Earned */}
-          <div 
+          <div
             style={{
               background: 'rgba(245, 158, 11, 0.12)',
-              border: '1px solid rgba(245, 158, 11, 0.3)',
-              borderRadius: '16px',
-              padding: '12px 14px',
+              border: '1px solid rgba(245, 158, 11, 0.28)',
+              borderRadius: '13px',
+              padding: '10px 12px',
               display: 'flex',
               alignItems: 'center',
-              gap: '12px'
+              gap: '9px'
             }}
           >
-            <VECoin size={28} />
+            <VECoin size={24} glow={false} />
             <div>
-              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.25rem', fontWeight: 900, color: '#FFFFFF' }}>
+              <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#FFFFFF' }}>
                 {todayVEs} VEs
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#FDE68A', fontWeight: 700 }}>Total VEs Today</div>
+              <div style={{ fontSize: '0.68rem', color: '#FDE68A', fontWeight: 700 }}>Earned Today</div>
             </div>
           </div>
         </div>
@@ -293,4 +322,5 @@ export const XPActivity = ({
     </div>
   );
 };
+
 export default XPActivity;

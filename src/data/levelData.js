@@ -353,3 +353,17 @@ export const initialRecentActivities = [
     icon: "flame"
   }
 ];
+
+export const initialDailyChecklist = [
+  { id: "dc-1", title: "Verify Daily Attendance Check-in", xp: 15, ves: 5, completed: true },
+  { id: "dc-2", title: "Play 1 Round of XP Catcher Arcade", xp: 30, ves: 10, completed: false },
+  { id: "dc-3", title: "Watch a VELOOP Partner Spotlight", xp: 25, ves: 10, completed: false },
+  { id: "dc-4", title: "Inspect Level 06 Diamond Vault Rewards", xp: 20, ves: 5, completed: false }
+];
+
+export const spotlightClips = [
+  { id: "clip-1", sponsor: "VELOOP Pay Card", title: "Zero-Fee Reward Card Walkthrough", durationSec: 4, xp: 50, ves: 10 },
+  { id: "clip-2", sponsor: "Veloop Staking Vault", title: "How Tier Multipliers Boost Your VEs", durationSec: 4, xp: 50, ves: 10 },
+  { id: "clip-3", sponsor: "Diamond League Cup", title: "Weekly Tournament Rewards Preview", durationSec: 4, xp: 50, ves: 10 }
+];
+
