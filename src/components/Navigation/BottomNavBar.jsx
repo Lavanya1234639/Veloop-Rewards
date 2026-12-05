@@ -1,17 +1,17 @@
 import React from 'react';
-import { Home, DollarSign, Gift, Gamepad2, History } from 'lucide-react';
+import { Home, Award, Gift, Trophy, User } from 'lucide-react';
 
-export const BottomNavBar = ({ activeTab = 'home', onTabChange, isInsideMockup = false }) => {
+export const BottomNavBar = ({ activeTab = 'dashboard', onTabChange, isInsideMockup = false }) => {
   const navItems = [
-    { id: 'overview', label: 'Home', icon: Home },
-    { id: 'progression', label: 'Roadmap', icon: Gift },
-    { id: 'arcade', label: 'Arcade', icon: Gamepad2 },
-    { id: 'earning', label: 'Earn', icon: DollarSign },
-    { id: 'activity', label: 'Activity', icon: History }
+    { id: 'dashboard', label: 'Home', icon: Home },
+    { id: 'badges', label: 'Badges', icon: Award },
+    { id: 'rewards', label: 'Rewards', icon: Gift },
+    { id: 'leaderboard', label: 'Ranks', icon: Trophy },
+    { id: 'profile', label: 'Profile', icon: User }
   ];
 
   return (
-    <nav 
+    <nav
       className={`bottom-nav-bar ${isInsideMockup ? 'mockup-bottom-nav' : 'mobile-only-nav'}`}
       style={{
         position: isInsideMockup ? 'absolute' : 'fixed',
@@ -27,7 +27,7 @@ export const BottomNavBar = ({ activeTab = 'home', onTabChange, isInsideMockup =
       }}
       aria-label="Mobile Bottom Navigation"
     >
-      <div 
+      <div
         style={{
           width: '100%',
           maxWidth: '520px',
@@ -62,7 +62,7 @@ export const BottomNavBar = ({ activeTab = 'home', onTabChange, isInsideMockup =
               }}
             >
               {isActive && (
-                <div 
+                <div
                   style={{
                     position: 'absolute',
                     top: '-6px',
@@ -85,4 +85,5 @@ export const BottomNavBar = ({ activeTab = 'home', onTabChange, isInsideMockup =
     </nav>
   );
 };
+
 export default BottomNavBar;

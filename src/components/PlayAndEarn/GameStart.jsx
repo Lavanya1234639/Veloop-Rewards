@@ -5,6 +5,45 @@ import { VECoin } from '../Badges/VECoin';
 import { GemCrystal } from '../Badges/GemCrystal';
 import { Play, Clock, ShieldCheck, Zap, Trophy, Info, Target } from 'lucide-react';
 
+const MODE_META = {
+  catcher: {
+    title: 'XP CATCHER',
+    desc: 'Slide or tap the quantum collector net to catch falling XP orbs, VE coins, and 2X stars in a fast 20-second sprint.',
+    duration: '20s Round',
+    cta: 'Start XP Catcher',
+    fourthRuleLabel: '2X Star:',
+    fourthRuleValue: '2X Boost',
+    conversionNote: 'Conversion: ~40% of score to XP, ~18% to VEs + Gems bonus (80+ pts = 5 Gems).'
+  },
+  memory: {
+    title: 'MEMORY MATCH',
+    desc: 'Flip VELOOP vault tiles and match all 6 asset pairs in minimal moves and fastest time for high XP yields.',
+    duration: '6 Pairs',
+    cta: 'Start Memory Match',
+    fourthRuleLabel: 'Efficiency:',
+    fourthRuleValue: '≤14 Moves Bonus',
+    conversionNote: 'Base + Speed + Move Efficiency score converts to up to +65 XP, +30 VEs & +6 Gems.'
+  },
+  reaction: {
+    title: 'REACTION SPEED',
+    desc: 'Lock onto the emerald telemetry pulse across 5 rounds. Sub-230ms average clocks maximum precision rewards.',
+    duration: '5 Rounds',
+    cta: 'Start Reaction Test',
+    fourthRuleLabel: 'Sub-230ms:',
+    fourthRuleValue: '+6 Gems Bonus',
+    conversionNote: 'Faster average millisecond response yields higher score, XP, VEs, and Reflex Titan badge.'
+  },
+  sprint: {
+    title: 'VE REFLEX SPRINT',
+    desc: 'Tap appearing XP orbs, VE coins, and emerald gems across the 3x3 vault grid before they vanish in 15 seconds.',
+    duration: '15s Sprint',
+    cta: 'Start Reflex Sprint',
+    fourthRuleLabel: 'Combo:',
+    fourthRuleValue: '2X Boost',
+    conversionNote: 'Consecutive grid hits build 1.5x to 2x multiplier with instant XP & VE credit.'
+  }
+};
+
 export const GameStart = ({
   gameMode = 'catcher',
   onStart,
@@ -12,7 +51,7 @@ export const GameStart = ({
   highScore = 92,
   roundsPlayed = 0
 }) => {
-  const isCatcher = gameMode === 'catcher';
+  const meta = MODE_META[gameMode] || MODE_META.catcher;
 
   return (
     <div className={styles.startScreen}>
@@ -59,14 +98,8 @@ export const GameStart = ({
           <GemCrystal size={40} variant="emerald" />
         </div>
 
-        <h2 className={styles.startTitle}>
-          {isCatcher ? 'XP CATCHER' : 'VE REFLEX SPRINT'}
-        </h2>
-        <p className={styles.startDesc}>
-          {isCatcher
-            ? 'Slide or tap the quantum collector net to catch falling XP orbs, VE coins, and 2X stars in a fast 20-second sprint.'
-            : 'Tap appearing XP orbs, VE coins, and emerald gems across the 3x3 vault grid before they vanish in 15 seconds.'}
-        </p>
+        <h2 className={styles.startTitle}>{meta.title}</h2>
+        <p className={styles.startDesc}>{meta.desc}</p>
       </div>
 
       {/* Transparent Rules & Reward Conversion Card */}
@@ -76,7 +109,7 @@ export const GameStart = ({
             OBJECTIVE & POINT VALUES
           </span>
           <span style={{ fontSize: '0.72rem', color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <Clock size={12} /> {isCatcher ? '20s Round' : '15s Sprint'}
+            <Clock size={12} /> {meta.duration}
           </span>
         </div>
 
@@ -95,7 +128,7 @@ export const GameStart = ({
           </div>
           <div className={styles.ruleItem}>
             <Zap size={16} color="#FBBF24" />
-            <span><strong>{isCatcher ? '2X Star:' : 'Combo:'}</strong> 2X Boost</span>
+            <span><strong>{meta.fourthRuleLabel}</strong> {meta.fourthRuleValue}</span>
           </div>
         </div>
 
@@ -113,7 +146,7 @@ export const GameStart = ({
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <Target size={13} color="#38BDF8" />
-            <span>Conversion: ~40% of score to XP, ~18% to VEs + Gems bonus (80+ pts = 5 Gems).</span>
+            <span>{meta.conversionNote}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <ShieldCheck size={13} color="#10B981" />
@@ -137,7 +170,7 @@ export const GameStart = ({
 
         <button className={styles.btnPrimaryGold} onClick={onStart}>
           <Play size={17} fill="#161827" />
-          <span>{isCatcher ? 'Start XP Catcher' : 'Start Reflex Sprint'}</span>
+          <span>{meta.cta}</span>
         </button>
       </div>
     </div>

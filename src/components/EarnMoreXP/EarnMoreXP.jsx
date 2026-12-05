@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { VECoin } from '../Badges/VECoin';
 import { XPOrb } from '../Badges/XPOrb';
+import { WalletCoinFlowIllustration } from '../Badges/DashboardIllustrations';
 import { spotlightClips } from '../../data/levelData';
 import {
   Play,
@@ -113,22 +114,8 @@ export const EarnMoreXP = ({
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div
-            style={{
-              width: '30px',
-              height: '30px',
-              borderRadius: '9px',
-              background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#161827',
-              fontWeight: 900,
-              fontSize: '0.9rem',
-              boxShadow: '0 4px 12px rgba(245, 158, 11, 0.32)'
-            }}
-          >
-            ⚡
+          <div className="hide-on-xs" style={{ flexShrink: 0 }}>
+            <WalletCoinFlowIllustration size={52} />
           </div>
           <div>
             <h2
@@ -147,6 +134,19 @@ export const EarnMoreXP = ({
               Actionable channels to accelerate progress toward Level {String(userData?.nextLevel || 6).padStart(2, '0')}.
             </p>
           </div>
+        </div>
+        <div
+          style={{
+            background: 'rgba(245, 158, 11, 0.1)',
+            border: '1px solid rgba(245, 158, 11, 0.25)',
+            borderRadius: '12px',
+            padding: '6px 12px',
+            fontSize: '0.74rem',
+            fontWeight: 800,
+            color: '#FDE68A'
+          }}
+        >
+          Keep going! You&apos;re doing great!
         </div>
       </div>
 

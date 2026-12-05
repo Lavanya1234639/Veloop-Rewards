@@ -5,6 +5,7 @@ import { Info, ShieldCheck, ArrowUpRight, Flame, Zap } from 'lucide-react';
 export const LevelHero = ({
   userData,
   currentTierInfo,
+  activeBooster,
   onOpenLevelInfo,
   onTriggerLevelUp
 }) => {
@@ -227,7 +228,7 @@ export const LevelHero = ({
               }}
             >
               <Zap size={11} color="#C084FC" />
-              <span>1.25x Boost</span>
+              <span>{activeBooster ? `${activeBooster.multiplier}x Booster (${activeBooster.remainingUses})` : '1.25x Streak'}</span>
             </div>
 
             <div

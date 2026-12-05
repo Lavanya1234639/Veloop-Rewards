@@ -273,8 +273,28 @@ export const XPActivity = ({
           padding: '12px 14px'
         }}
       >
-        <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '9px' }}>
-          Today's Summary
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '9px' }}>
+          <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+            Today&apos;s Summary
+          </div>
+          <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
+            {['Tasks', 'Referrals', 'Games', 'Streaks', 'Bonuses', 'Challenges'].map((src) => (
+              <span
+                key={src}
+                style={{
+                  fontSize: '0.6rem',
+                  fontWeight: 700,
+                  color: '#94A3B8',
+                  background: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  padding: '2px 6px',
+                  borderRadius: '6px'
+                }}
+              >
+                {src}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>

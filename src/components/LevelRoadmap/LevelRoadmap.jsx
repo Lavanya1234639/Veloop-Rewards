@@ -2,12 +2,12 @@ import React, { useState, useRef, useEffect } from 'react';
 import { LevelBadge } from '../Badges/LevelBadge';
 import { VECoin } from '../Badges/VECoin';
 import { GemCrystal } from '../Badges/GemCrystal';
+import { RewardTowerIllustration } from '../Badges/DashboardIllustrations';
 import {
   Check,
   Lock,
   Sparkles,
   MapPin,
-  Compass,
   X,
   CheckCircle2,
   ChevronLeft,
@@ -36,7 +36,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
 
   const displayedLevels =
     filterMode === 'focus'
-      ? levels.filter((l) => l.level >= Math.max(1, currentLevel - 1) && l.level <= Math.min(8, currentLevel + 2))
+      ? levels.filter((l) => l.level >= Math.max(1, currentLevel - 1) && l.level <= Math.min(levels.length || 15, currentLevel + 3))
       : levels;
 
   const centerOnActive = () => {
@@ -87,21 +87,8 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div
-            style={{
-              width: '30px',
-              height: '30px',
-              borderRadius: '9px',
-              background: 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#161827',
-              flexShrink: 0,
-              boxShadow: '0 4px 12px rgba(245, 158, 11, 0.35)'
-            }}
-          >
-            <Compass size={17} />
+          <div className="hide-on-xs" style={{ flexShrink: 0 }}>
+            <RewardTowerIllustration size={52} />
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -176,7 +163,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
                 transition: 'all 0.2s ease'
               }}
             >
-              All 8 Tiers
+              All {totalCount} Tiers
             </button>
             <button
               onClick={() => setFilterMode('focus')}

@@ -7,25 +7,19 @@ A high-end, gamified level progression and rewards engagement dashboard built fo
 
 ## 🌟 Key Visual & Functional Upgrades
 
-- **Exclusive Hand-Crafted Badge System (Levels 1–8)**: Completely redesigned from scratch. Each tier has its own unique silhouette, metal finish, gemstone core, and heraldic accents:
-  - **Level 1: Rookie Loop**: Steel & Cyan Volt gear-shield with dual armored wings.
-  - **Level 2: Bronze Scout**: Antique Bronze & Amber compass cross shield with citrine core.
-  - **Level 3: Silver Striker**: Sterling Silver & Frost Ice apex chevron shield with silver laurel wreath.
-  - **Level 4: Gold Achiever**: 24K Sun Gold & Crimson Ruby heraldic crest with triple crown peaks.
-  - **Level 5: Platinum Champion (Current Rank)**: Mirror Platinum & Royal Amethyst star-hexagon with tiered champion wings and triad stars.
-  - **Level 6: Diamond Master (Next Milestone)**: Prismatic Diamond & Sapphire octagonal shield with 8-point hyper-starburst.
-  - **Level 7: Elite Vanguard**: Obsidian Titanium & Cyber Emerald stealth tactical shield with mecha-angel wings.
-  - **Level 8: Apex Legend (Pinnacle)**: Mythic Celestial Gold crowned solar sunburst with blazing phoenix wings and orbiting spheres.
-- **Illuminated Progression Roadmap**: An interactive quest journey track with connected neon paths, tier unlock statuses, milestone rewards, and interactive 3D inspection modals.
+- **Exclusive Hand-Crafted Badge System (15 Unlockable Tiers: Levels 01–15)**: Completely redesigned from scratch with bespoke metallic bevels, gemstone cores, and heraldic accents—from **Level 01: Rookie Loop** and **Level 05: Platinum Champion (Active Rank)** through **Level 06: Diamond Master** all the way to **Level 15: VELOOP Immortal**.
+- **16 Collectible Achievement Badges**: Unique visual crests across `Common`, `Rare`, `Epic`, and `Legendary` rarities (`First Victory`, `XP Hunter`, `Daily Warrior`, `Streak Guardian`, `Mission Master`, `Memory Maestro`, `Reflex Titan`, `Combo Ace`, `Gold Champion`, `Gem Collector`, `Vault Explorer`, `Diamond Horizon`, `Wealth Architect`, `Legendary Player`, `Sovereign Collector`, `Social Catalyst`) with live unlock progress and animated unlock toast notifications.
+- **Illuminated Progression Roadmap**: An interactive 15-tier quest journey track with connected neon paths, tier unlock statuses, milestone rewards, and interactive 3D inspection modals.
 - **Dynamic Holographic XP Progress Bar**: Real-time laser gleam effect, milestone markers, and automatically calculated remaining XP (**1,580 XP Needed to Level 06**).
-- **Playable Mini-Games Hub ("XP Catcher" & "VE Reflex Sprint")**:
+- **4 Playable Skill Mini-Games ("Play & Earn Arcade")**:
   - **XP Catcher (20s Round)**: Smooth 60fps delta-time physics with drag/pointer, keyboard (`A`/`D` or `←`/`→`), continuous mobile hold controls, Pause/Resume, combo streak multiplier, spark particle bursts, and 2X star boosts.
+  - **Memory Match Challenge**: 4x3 VELOOP asset pair matching with move/time efficiency scoring and streak combos.
+  - **Reaction Speed Test**: 5-round millisecond telemetry reflex challenge with false-start protection and average ms scoring.
   - **VE Reflex Sprint (15s Round)**: Fast-paced 3x3 vault target challenge with consecutive hit combos and instant XP/VE/Gem credits.
-- **Laurel Trophy Challenge Complete State**: Golden laurel medal badge, itemized catch statistics, `[New Best!]` persistence in `localStorage`, clipboard share toast, and live XP progression bar.
-- **Level-Up Celebration Modal**: 3D golden pedestal stage, custom hex badge reveal, light beams, subtle confetti, and real progression tier advancement (`useLevelProgress`).
-- **Interactive Earning Hub**: Spotlight stream verification (`Watch & Earn`), interactive task checklist (`Daily Missions`), copyable invite link (`Refer & Earn`), arcade launchers, and clearly tagged `Coming Soon` cards.
-- **Recent XP Activity & Daily Summary**: Real-time logging of XP and VE rewards with working category filters (`All`, `Games`, `Tasks`, `Referrals`) and empty state handling.
-- **Universal Responsiveness**: Seamless across mobile (320px+), tablet (768px+), laptop (1280px+), and large displays (1920px+) with sticky desktop navigation, scroll-spy, and thumb-friendly mobile bottom nav.
+- **Rewards Center & XP Boosters**: Daily Login Bonus scaled by active streak multiplier (`1.25x`), gem-activated XP Boosters (`1.5x Focus Surge`, `2.0x Apex Overdrive`), transparent claim-once Supply Vaults with animated opening reveal, and collectible perks.
+- **Live Leaderboard & Player Profile**: Global, Weekly, and Monthly rankings highlighting your live XP position, plus customizable avatar crest, username, and lifetime gaming telemetry.
+- **Framer Motion & Audio Polish**: Smooth view transitions via `framer-motion`, Web Audio API sound effects with mute toggle, and full UI State Previews (`Live`, `Loading`, `Empty`, `Error`, `No Game`).
+- **Universal Responsiveness**: Seamless across mobile (320px+), tablet (768px+), laptop (1280px+), and large displays (1920px+) with sticky desktop navigation and thumb-friendly mobile bottom nav.
 
 ---
 
