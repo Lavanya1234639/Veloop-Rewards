@@ -157,12 +157,13 @@ export const LevelDashboard = () => {
         overflowX: 'hidden'
       }}
     >
-      {/* Subtle Fintech Atmospheric Glows */}
+      {/* Subtle Fintech Atmospheric Glows & Tactical Micro-Grid */}
       <div className="ambient-glow-layer" aria-hidden="true">
         <div className="ambient-orb ambient-orb-gold" />
         <div className="ambient-orb ambient-orb-purple" />
         <div className="ambient-orb ambient-orb-cyan" />
       </div>
+      <div className="tactical-grid-overlay" aria-hidden="true" />
 
       {/* ========================================================
           1. RESPONSIVE TOP NAVBAR (Zero Clipping 320px to 4K)
@@ -455,16 +456,16 @@ export const LevelDashboard = () => {
               </div>
             </div>
 
-            {/* Executive 4-Card Telemetry Strip */}
+            {/* Executive 4-Card Tactical HUD Telemetry Strip */}
             <div className="telemetry-strip" aria-label="Daily Boost Telemetry">
-              <div className="telemetry-card">
+              <div className="telemetry-card telemetry-card-accent" style={{ '--accent-color': '#F59E0B' }}>
                 <div
                   style={{
                     width: '36px',
                     height: '36px',
                     borderRadius: '10px',
-                    background: 'rgba(245, 158, 11, 0.15)',
-                    border: '1px solid rgba(245, 158, 11, 0.34)',
+                    background: 'rgba(245, 158, 11, 0.16)',
+                    border: '1px solid rgba(245, 158, 11, 0.36)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -475,23 +476,23 @@ export const LevelDashboard = () => {
                   <Zap size={17} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 800 }}>
                     Today's XP
                   </div>
-                  <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.05rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
+                  <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
                     +{userData.todayXPEarned} <span style={{ fontSize: '0.7rem', color: '#FBBF24' }}>XP</span>
                   </div>
                 </div>
               </div>
 
-              <div className="telemetry-card">
+              <div className="telemetry-card telemetry-card-accent" style={{ '--accent-color': '#FBBF24' }}>
                 <div
                   style={{
                     width: '36px',
                     height: '36px',
                     borderRadius: '10px',
-                    background: 'rgba(245, 158, 11, 0.15)',
-                    border: '1px solid rgba(245, 158, 11, 0.34)',
+                    background: 'rgba(245, 158, 11, 0.16)',
+                    border: '1px solid rgba(245, 158, 11, 0.36)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -501,23 +502,23 @@ export const LevelDashboard = () => {
                   <VECoin size={20} glow={false} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 800 }}>
                     Today's VEs
                   </div>
-                  <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.05rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
+                  <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
                     +{userData.todayVEsEarned} <span style={{ fontSize: '0.7rem', color: '#FDE68A' }}>VEs</span>
                   </div>
                 </div>
               </div>
 
-              <div className="telemetry-card">
+              <div className="telemetry-card telemetry-card-accent" style={{ '--accent-color': '#38BDF8' }}>
                 <div
                   style={{
                     width: '36px',
                     height: '36px',
                     borderRadius: '10px',
-                    background: 'rgba(56, 189, 248, 0.15)',
-                    border: '1px solid rgba(56, 189, 248, 0.34)',
+                    background: 'rgba(56, 189, 248, 0.16)',
+                    border: '1px solid rgba(56, 189, 248, 0.36)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -528,24 +529,24 @@ export const LevelDashboard = () => {
                   <CheckCircle2 size={17} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700 }}>
-                    Daily Missions
+                  <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 800 }}>
+                    Daily Quests
                   </div>
-                  <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.05rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
+                  <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
                     {userData.dailyTasksCompleted} / {userData.dailyTasksTotal}{' '}
                     <span style={{ fontSize: '0.68rem', color: '#38BDF8', fontWeight: 700 }}>Done</span>
                   </div>
                 </div>
               </div>
 
-              <div className="telemetry-card">
+              <div className="telemetry-card telemetry-card-accent" style={{ '--accent-color': '#F97316' }}>
                 <div
                   style={{
                     width: '36px',
                     height: '36px',
                     borderRadius: '10px',
-                    background: 'rgba(249, 115, 22, 0.15)',
-                    border: '1px solid rgba(249, 115, 22, 0.34)',
+                    background: 'rgba(249, 115, 22, 0.16)',
+                    border: '1px solid rgba(249, 115, 22, 0.36)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -556,10 +557,10 @@ export const LevelDashboard = () => {
                   <Flame size={17} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700 }}>
-                    Active Streak
+                  <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 800 }}>
+                    Combo Streak
                   </div>
-                  <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.05rem', fontWeight: 900, color: '#F97316', lineHeight: 1.15 }}>
+                  <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#F97316', lineHeight: 1.15 }}>
                     {userData.streakDays} Days{' '}
                     <span style={{ fontSize: '0.66rem', color: '#FDE68A', background: 'rgba(249, 115, 22, 0.2)', padding: '1px 5px', borderRadius: '4px' }}>
                       1.25x
@@ -708,19 +709,39 @@ export const LevelDashboard = () => {
                   >
                     <Gamepad2 size={17} />
                   </div>
-                  <div>
-                    <h2
-                      style={{
-                        fontFamily: "'Outfit', sans-serif",
-                        fontSize: 'clamp(1.12rem, 3.5vw, 1.32rem)',
-                        fontWeight: 900,
-                        color: '#FFFFFF',
-                        margin: 0,
-                        letterSpacing: '-0.2px'
-                      }}
-                    >
-                      Play & Earn Arcade
-                    </h2>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <h2
+                        style={{
+                          fontFamily: "'Outfit', sans-serif",
+                          fontSize: 'clamp(1.12rem, 3.5vw, 1.32rem)',
+                          fontWeight: 900,
+                          color: '#FFFFFF',
+                          margin: 0,
+                          letterSpacing: '-0.2px'
+                        }}
+                      >
+                        Play & Earn Arcade
+                      </h2>
+                      <span
+                        style={{
+                          fontSize: '0.62rem',
+                          fontWeight: 900,
+                          color: '#7DD3FC',
+                          background: 'rgba(56, 189, 248, 0.14)',
+                          border: '1px solid rgba(56, 189, 248, 0.35)',
+                          padding: '2px 7px',
+                          borderRadius: '6px',
+                          letterSpacing: '0.6px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px'
+                        }}
+                      >
+                        <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#38BDF8', boxShadow: '0 0 6px #38BDF8' }} />
+                        LIVE ARENA
+                      </span>
+                    </div>
                     <p style={{ color: '#94A3B8', fontSize: '0.76rem', margin: '2px 0 0' }}>
                       Skill-based mini-games with instant XP, VE Coins, and Gem rewards.
                     </p>

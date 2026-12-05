@@ -345,18 +345,18 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
                 key={lvl.level}
                 data-active-rank={isCurrent ? 'true' : 'false'}
                 onClick={() => setSelectedLevel(lvl)}
-                className="interactive-hover-card"
+                className="hud-frame-card"
                 style={{
-                  flex: '0 0 156px',
+                  flex: '0 0 158px',
                   scrollSnapAlign: 'center',
                   background: isCurrent
-                    ? 'linear-gradient(155deg, rgba(42, 36, 68, 0.98) 0%, rgba(22, 24, 42, 0.98) 100%)'
+                    ? 'linear-gradient(155deg, rgba(48, 38, 78, 0.98) 0%, rgba(20, 22, 42, 0.98) 100%)'
                     : isNext
-                      ? 'linear-gradient(155deg, rgba(24, 34, 62, 0.85) 0%, rgba(17, 20, 36, 0.95) 100%)'
-                      : 'rgba(22, 26, 45, 0.78)',
+                      ? 'linear-gradient(155deg, rgba(24, 36, 68, 0.88) 0%, rgba(16, 19, 36, 0.95) 100%)'
+                      : 'rgba(20, 23, 41, 0.82)',
                   border: cardBorder,
                   borderRadius: '18px',
-                  padding: '12px 10px',
+                  padding: '13px 10px',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -364,13 +364,21 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
                   position: 'relative',
                   cursor: 'pointer',
                   boxShadow: isCurrent
-                    ? '0 8px 24px rgba(245, 158, 11, 0.28)'
+                    ? '0 10px 28px rgba(245, 158, 11, 0.34), inset 0 1px 0 rgba(255,255,255,0.16)'
                     : isNext
-                      ? '0 6px 18px rgba(56, 189, 248, 0.14)'
+                      ? '0 6px 18px rgba(56, 189, 248, 0.16)'
                       : 'none',
-                  opacity: isLocked ? 0.72 : 1
+                  opacity: isLocked ? 0.78 : 1
                 }}
               >
+                {isCurrent && (
+                  <>
+                    <span className="hud-corner-tl" aria-hidden="true" />
+                    <span className="hud-corner-tr" aria-hidden="true" />
+                    <span className="hud-corner-bl" aria-hidden="true" />
+                    <span className="hud-corner-br" aria-hidden="true" />
+                  </>
+                )}
                 {/* Status Badge */}
                 <div style={{ marginBottom: '6px' }}>
                   {isCurrent && (

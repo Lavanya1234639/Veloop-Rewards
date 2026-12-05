@@ -1,6 +1,6 @@
 import React from 'react';
 import { LevelBadge } from '../Badges/LevelBadge';
-import { Info, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { Info, ShieldCheck, ArrowUpRight, Flame, Zap } from 'lucide-react';
 
 export const LevelHero = ({
   userData,
@@ -19,22 +19,26 @@ export const LevelHero = ({
 
   return (
     <div
-      className="responsive-card"
+      className="responsive-card hud-frame-card"
       style={{
-        position: 'relative',
-        background: 'linear-gradient(145deg, rgba(32, 37, 68, 0.88) 0%, rgba(19, 22, 41, 0.96) 100%)',
-        border: '1px solid rgba(245, 158, 11, 0.34)',
+        background: 'linear-gradient(150deg, rgba(31, 36, 68, 0.92) 0%, rgba(18, 21, 38, 0.98) 100%)',
+        border: '1px solid rgba(245, 158, 11, 0.4)',
         borderRadius: '22px',
-        boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+        boxShadow: '0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         height: '100%',
-        boxSizing: 'border-box',
-        overflow: 'hidden'
+        boxSizing: 'border-box'
       }}
     >
-      {/* Top Header Row: Status Tag + Target Pill */}
+      {/* Tactical HUD Corner Reticles */}
+      <span className="hud-corner-tl" aria-hidden="true" />
+      <span className="hud-corner-tr" aria-hidden="true" />
+      <span className="hud-corner-bl" aria-hidden="true" />
+      <span className="hud-corner-br" aria-hidden="true" />
+
+      {/* Top HUD Header Row */}
       <div
         style={{
           display: 'flex',
@@ -42,33 +46,41 @@ export const LevelHero = ({
           alignItems: 'center',
           gap: '8px',
           flexWrap: 'wrap',
-          marginBottom: '16px'
+          marginBottom: '14px',
+          position: 'relative',
+          zIndex: 2
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
           <span
             style={{
-              background: 'rgba(245, 158, 11, 0.16)',
-              border: '1px solid rgba(245, 158, 11, 0.42)',
-              color: '#FBBF24',
-              fontSize: '0.66rem',
-              fontWeight: 800,
+              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.25) 100%)',
+              border: '1px solid rgba(245, 158, 11, 0.5)',
+              color: '#FDE68A',
+              fontSize: '0.64rem',
+              fontWeight: 900,
               padding: '3px 8px',
-              borderRadius: '7px',
-              letterSpacing: '0.5px',
+              borderRadius: '6px',
+              letterSpacing: '0.6px',
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
               flexShrink: 0
             }}
           >
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10B981', boxShadow: '0 0 8px #10B981' }} />
             ACTIVE RANK
           </span>
+
           <span
             style={{
               fontFamily: "'Outfit', sans-serif",
-              fontSize: '0.94rem',
-              fontWeight: 800,
+              fontSize: '0.96rem',
+              fontWeight: 900,
               color: '#FFFFFF',
+              letterSpacing: '0.2px',
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis'
@@ -76,11 +88,12 @@ export const LevelHero = ({
           >
             {tierName}
           </span>
+
           <button
             onClick={onOpenLevelInfo}
             style={{
               background: 'rgba(255, 255, 255, 0.06)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
               borderRadius: '50%',
               color: '#94A3B8',
               cursor: 'pointer',
@@ -101,100 +114,153 @@ export const LevelHero = ({
         <button
           onClick={onTriggerLevelUp}
           style={{
-            fontSize: '0.72rem',
+            fontSize: '0.7rem',
             color: '#7DD3FC',
             fontWeight: 800,
             background: 'rgba(56, 189, 248, 0.12)',
             padding: '4px 9px',
             borderRadius: '8px',
-            border: '1px solid rgba(56, 189, 248, 0.28)',
+            border: '1px solid rgba(56, 189, 248, 0.34)',
             whiteSpace: 'nowrap',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '4px',
-            cursor: 'pointer'
+            cursor: 'pointer',
+            letterSpacing: '0.3px'
           }}
           title="Preview Level-Up Celebration"
         >
-          <span>{isMaxTier ? 'Max Tier Reached' : `Next: Level ${String(nextLevel).padStart(2, '0')}`}</span>
+          <span>{isMaxTier ? 'MAX TIER' : `TARGET: LVL ${String(nextLevel).padStart(2, '0')}`}</span>
           <ArrowUpRight size={12} />
         </button>
       </div>
 
-      {/* Center Display: Badge + Primary XP Stat */}
+      {/* Center Display: Orbital Stage Badge + Primary HUD XP Telemetry */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '16px',
-          marginBottom: '18px'
+          gap: '14px',
+          marginBottom: '16px',
+          position: 'relative',
+          zIndex: 2
         }}
       >
         <div
           onClick={onTriggerLevelUp}
           title="Click badge to preview celebration"
+          className="badge-orbital-stage"
           style={{ cursor: 'pointer', flexShrink: 0 }}
         >
+          <div className="badge-orbital-ring" aria-hidden="true" />
+          <div className="badge-orbital-ring-inner" aria-hidden="true" />
           <LevelBadge level={currentLevel} size="default" animated={true} />
         </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: '0.72rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '2px' }}>
-            Current Experience
+          <div
+            style={{
+              fontSize: '0.68rem',
+              color: '#94A3B8',
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              letterSpacing: '0.8px',
+              marginBottom: '2px'
+            }}
+          >
+            Combat / Reward XP
           </div>
+
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
             <span
               className="tabular-nums"
               style={{
                 fontFamily: "'Outfit', sans-serif",
-                fontSize: 'clamp(1.75rem, 4.8vw, 2.35rem)',
+                fontSize: 'clamp(1.75rem, 4.8vw, 2.4rem)',
                 fontWeight: 900,
                 color: '#FFFFFF',
                 lineHeight: 1,
-                letterSpacing: '-0.5px'
+                letterSpacing: '-0.5px',
+                textShadow: '0 0 20px rgba(245, 158, 11, 0.25)'
               }}
             >
               {currentXP.toLocaleString()}
             </span>
-            <span className="tabular-nums" style={{ fontSize: '0.88rem', color: '#94A3B8', fontWeight: 700, whiteSpace: 'nowrap' }}>
+            <span className="tabular-nums" style={{ fontSize: '0.86rem', color: '#94A3B8', fontWeight: 700, whiteSpace: 'nowrap' }}>
               / {requiredXP.toLocaleString()} XP
             </span>
           </div>
 
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              marginTop: '8px',
-              padding: '4px 10px',
-              borderRadius: '8px',
-              background: 'rgba(245, 158, 11, 0.1)',
-              border: '1px solid rgba(245, 158, 11, 0.24)',
-              fontSize: '0.76rem'
-            }}
-          >
-            <ShieldCheck size={13} color="#FBBF24" />
-            <span className="tabular-nums" style={{ color: '#FDE68A', fontWeight: 800, whiteSpace: 'nowrap' }}>
-              {isMaxTier ? 'Apex Pinnacle Reached' : `${xpNeeded.toLocaleString()} XP needed`}
-            </span>
-            {!isMaxTier && (
-              <span className="hide-on-xs" style={{ color: '#94A3B8', whiteSpace: 'nowrap' }}>
-                to Level {String(nextLevel).padStart(2, '0')}
+          {/* Mini Tactical Power Chips */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginTop: '9px' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '4px 9px',
+                borderRadius: '7px',
+                background: 'rgba(245, 158, 11, 0.13)',
+                border: '1px solid rgba(245, 158, 11, 0.3)',
+                fontSize: '0.73rem'
+              }}
+            >
+              <ShieldCheck size={13} color="#FBBF24" />
+              <span className="tabular-nums" style={{ color: '#FDE68A', fontWeight: 800, whiteSpace: 'nowrap' }}>
+                {isMaxTier ? 'Apex Pinnacle' : `${xpNeeded.toLocaleString()} XP needed`}
               </span>
-            )}
+            </div>
+
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '4px 8px',
+                borderRadius: '7px',
+                background: 'rgba(168, 85, 247, 0.14)',
+                border: '1px solid rgba(168, 85, 247, 0.32)',
+                fontSize: '0.7rem',
+                fontWeight: 800,
+                color: '#E9D5FF',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              <Zap size={11} color="#C084FC" />
+              <span>1.25x Boost</span>
+            </div>
+
+            <div
+              className="hide-on-xs"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '4px 8px',
+                borderRadius: '7px',
+                background: 'rgba(249, 115, 22, 0.12)',
+                border: '1px solid rgba(249, 115, 22, 0.3)',
+                fontSize: '0.7rem',
+                fontWeight: 800,
+                color: '#FDBA74',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              <Flame size={11} color="#F97316" />
+              <span>{userData?.streakDays || 7}D Streak</span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Visual XP Bar with Milestone Ticks */}
-      <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '7px', fontSize: '0.76rem' }}>
-          <span style={{ color: '#CBD5E1', fontWeight: 700 }}>
-            Level {String(currentLevel).padStart(2, '0')} Progress
+      {/* Bottom Segmented Tactical Energy Gauge */}
+      <div style={{ position: 'relative', zIndex: 2 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '7px', fontSize: '0.74rem' }}>
+          <span style={{ color: '#CBD5E1', fontWeight: 800, letterSpacing: '0.4px', textTransform: 'uppercase' }}>
+            Tier Energy Gauge • Lvl {String(currentLevel).padStart(2, '0')}
           </span>
           <span className="tabular-nums" style={{ color: '#FBBF24', fontWeight: 900 }}>
-            {progressPercent}% Complete
+            {progressPercent}% CHARGED
           </span>
         </div>
 
@@ -202,37 +268,25 @@ export const LevelHero = ({
           style={{
             position: 'relative',
             width: '100%',
-            height: '10px',
-            backgroundColor: 'rgba(255, 255, 255, 0.08)',
+            height: '12px',
+            backgroundColor: 'rgba(12, 14, 24, 0.85)',
             borderRadius: '9999px',
             overflow: 'hidden',
-            border: '1px solid rgba(255, 255, 255, 0.06)'
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            boxShadow: 'inset 0 2px 6px rgba(0, 0, 0, 0.65)'
           }}
         >
-          {/* Milestone Guides */}
-          {[25, 50, 75].map((mark) => (
-            <div
-              key={mark}
-              style={{
-                position: 'absolute',
-                left: `${mark}%`,
-                top: 0,
-                bottom: 0,
-                width: '1px',
-                backgroundColor: 'rgba(255, 255, 255, 0.14)',
-                zIndex: 2
-              }}
-            />
-          ))}
+          {/* 10-cell tactical gauge dividers */}
+          <div className="energy-segment-mask" aria-hidden="true" />
 
-          {/* Animated Fill */}
+          {/* Glowing Plasma Fill */}
           <div
             style={{
               width: `${progressPercent}%`,
               height: '100%',
-              background: 'linear-gradient(90deg, #D97706 0%, #F59E0B 55%, #FEF08A 100%)',
+              background: 'linear-gradient(90deg, #D97706 0%, #F59E0B 45%, #FDE047 85%, #FFFFFF 100%)',
               borderRadius: '9999px',
-              boxShadow: '0 0 14px rgba(245, 158, 11, 0.7)',
+              boxShadow: '0 0 16px rgba(245, 158, 11, 0.78)',
               transition: 'width 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
               animation: 'progressFill 0.9s ease-out',
               position: 'relative',

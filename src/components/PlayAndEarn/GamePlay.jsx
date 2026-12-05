@@ -369,7 +369,7 @@ export const GamePlay = ({ onGameOver, onQuit, onOpenInfo }) => {
 
       {/* Playfield Canvas */}
       <div
-        className={styles.canvasArea}
+        className={`${styles.canvasArea} ${multiplier > 1 || combo >= 4 ? styles.canvasOverdrive : ''}`}
         ref={containerRef}
         onPointerDown={updateTargetFromPointer}
         onPointerMove={updateTargetFromPointer}
@@ -377,6 +377,7 @@ export const GamePlay = ({ onGameOver, onQuit, onOpenInfo }) => {
       >
         <div className={styles.canvasGridLines} />
         <div className={styles.canvasBgStars} />
+        <div className={styles.captureRailLine} />
 
         {/* Falling Objects */}
         {items.map((item) => (

@@ -61,6 +61,8 @@ export const GameContainer = ({
   return (
     <div style={{ width: '100%' }}>
       <div className={styles.gameWrapper}>
+        <span className="hud-corner-bl" aria-hidden="true" />
+        <span className="hud-corner-br" aria-hidden="true" />
         {/* Game Mode Selector Tabs (Always crisp & interactive) */}
         <div className={styles.modeTabsBar} role="tablist" aria-label="Mini-Game Mode Selector">
           <button

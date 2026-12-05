@@ -493,3 +493,131 @@ html, body {
     gap: 12px;
   }
 }
+
+/* =========================================
+   GAMING HUD & TACTICAL LUXURY ENHANCEMENTS
+   ========================================= */
+.tactical-grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 24, 39, 0.15) 0%, rgba(12, 14, 24, 0.72) 100%);
+  background-size: 26px 26px, 100% 100%;
+  opacity: 0.75;
+}
+
+.hud-frame-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hud-frame-card:hover {
+  transform: translateY(-2px);
+}
+
+.hud-corner-tl,
+.hud-corner-tr,
+.hud-corner-bl,
+.hud-corner-br {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hud-corner-tl {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid rgba(251, 191, 36, 0.65);
+  border-left: 2px solid rgba(251, 191, 36, 0.65);
+  border-top-left-radius: 3px;
+}
+
+.hud-corner-tr {
+  top: 8px;
+  right: 8px;
+  border-top: 2px solid rgba(56, 189, 248, 0.55);
+  border-right: 2px solid rgba(56, 189, 248, 0.55);
+  border-top-right-radius: 3px;
+}
+
+.hud-corner-bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 2px solid rgba(56, 189, 248, 0.45);
+  border-left: 2px solid rgba(56, 189, 248, 0.45);
+  border-bottom-left-radius: 3px;
+}
+
+.hud-corner-br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid rgba(251, 191, 36, 0.55);
+  border-right: 2px solid rgba(251, 191, 36, 0.55);
+  border-bottom-right-radius: 3px;
+}
+
+/* Orbital Energy Ring around Active Badge */
+.badge-orbital-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.badge-orbital-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(245, 158, 11, 0.45);
+  animation: spinSlow 24s linear infinite;
+  pointer-events: none;
+}
+
+.badge-orbital-ring-inner {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.16), inset 0 0 18px rgba(168, 85, 247, 0.16);
+  pointer-events: none;
+}
+
+/* Tactical Energy Segment Overlay on XP Bar */
+.energy-segment-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent calc(10% - 2px),
+    rgba(15, 17, 29, 0.85) calc(10% - 2px),
+    rgba(15, 17, 29, 0.85) 10%
+  );
+}
+
+.telemetry-card-accent {
+  position: relative;
+  overflow: hidden;
+}
+
+.telemetry-card-accent::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent-color, #f59e0b);
+  box-shadow: 0 0 10px var(--accent-color, #f59e0b);
+}
+

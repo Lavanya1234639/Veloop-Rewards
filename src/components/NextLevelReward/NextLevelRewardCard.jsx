@@ -29,21 +29,23 @@ export const NextLevelRewardCard = ({
   return (
     <>
       <div
-        className="responsive-card interactive-hover-card"
+        className="responsive-card hud-frame-card"
         style={{
-          position: 'relative',
-          background: 'linear-gradient(145deg, rgba(35, 29, 68, 0.88) 0%, rgba(19, 21, 41, 0.96) 100%)',
-          border: '1px solid rgba(168, 85, 247, 0.38)',
+          background: 'linear-gradient(150deg, rgba(38, 28, 72, 0.9) 0%, rgba(18, 20, 39, 0.98) 100%)',
+          border: '1px solid rgba(168, 85, 247, 0.42)',
           borderRadius: '22px',
-          boxShadow: '0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           height: '100%',
-          boxSizing: 'border-box',
-          overflow: 'hidden'
+          boxSizing: 'border-box'
         }}
       >
+        <span className="hud-corner-tl" aria-hidden="true" />
+        <span className="hud-corner-tr" aria-hidden="true" />
+        <span className="hud-corner-bl" aria-hidden="true" />
+        <span className="hud-corner-br" aria-hidden="true" />
         {/* Top Row: Locked Tag + Threshold */}
         <div
           style={{
@@ -196,16 +198,40 @@ export const NextLevelRewardCard = ({
             </div>
           </div>
 
-          <div onClick={() => setShowDrawer(true)} style={{ cursor: 'pointer', flexShrink: 0 }} title="Click to inspect vault">
-            <RewardChest size={82} animated={true} />
+          <div
+            onClick={() => setShowDrawer(true)}
+            style={{
+              cursor: 'pointer',
+              flexShrink: 0,
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '6px'
+            }}
+            title="Click to inspect vault"
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                inset: '-4px',
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, rgba(245, 158, 11, 0.14) 55%, transparent 72%)',
+                filter: 'blur(8px)',
+                animation: 'pulseHalo 3.5s ease-in-out infinite',
+                pointerEvents: 'none'
+              }}
+            />
+            <RewardChest size={86} animated={true} />
           </div>
         </div>
 
         {/* Bottom Unlock Progress & Inspect CTA */}
-        <div style={{ paddingTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+        <div style={{ paddingTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', position: 'relative', zIndex: 2 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px' }}>
-            <span className="tabular-nums" style={{ fontSize: '0.72rem', color: '#94A3B8', fontWeight: 600 }}>
-              Vault Lock: <strong style={{ color: '#E9D5FF' }}>{progressPercent}% Ready</strong> ({xpRemaining.toLocaleString()} XP left)
+            <span className="tabular-nums" style={{ fontSize: '0.71rem', color: '#94A3B8', fontWeight: 700, letterSpacing: '0.3px' }}>
+              VAULT DECRYPTION: <strong style={{ color: '#E9D5FF' }}>{progressPercent}%</strong> ({xpRemaining.toLocaleString()} XP left)
             </span>
             <button
               onClick={() => setShowDrawer(true)}
