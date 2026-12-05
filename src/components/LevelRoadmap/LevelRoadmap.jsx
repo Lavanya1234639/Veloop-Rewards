@@ -185,8 +185,8 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
         </div>
       </div>
 
-      {/* 8-Step Mastery Progress Segment Bar */}
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${totalCount}, 1fr)`, gap: '5px', marginBottom: '12px' }}>
+      {/* 15-Step Mastery Progress Segment Bar */}
+      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${totalCount}, minmax(0, 1fr))`, gap: '3px', marginBottom: '12px' }}>
         {levels.map((lvl) => {
           const done = lvl.level < currentLevel;
           const active = lvl.level === currentLevel;
@@ -334,7 +334,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
                 onClick={() => setSelectedLevel(lvl)}
                 className="hud-frame-card"
                 style={{
-                  flex: '0 0 158px',
+                  flex: '0 0 144px',
                   scrollSnapAlign: 'center',
                   background: isCurrent
                     ? 'linear-gradient(155deg, rgba(48, 38, 78, 0.98) 0%, rgba(20, 22, 42, 0.98) 100%)'

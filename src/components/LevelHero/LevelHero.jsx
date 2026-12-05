@@ -137,20 +137,11 @@ export const LevelHero = ({
       </div>
 
       {/* Center Display: Orbital Stage Badge + Primary HUD XP Telemetry */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '14px',
-          marginBottom: '16px',
-          position: 'relative',
-          zIndex: 2
-        }}
-      >
+      <div className="hero-center-row">
         <div
           onClick={onTriggerLevelUp}
           title="Click badge to preview celebration"
-          className="badge-orbital-stage"
+          className="badge-orbital-stage hero-badge-wrap"
           style={{ cursor: 'pointer', flexShrink: 0 }}
         >
           <div className="badge-orbital-ring" aria-hidden="true" />
@@ -158,7 +149,7 @@ export const LevelHero = ({
           <LevelBadge level={currentLevel} size="default" animated={true} />
         </div>
 
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: 1, minWidth: 0, width: '100%' }}>
           <div
             style={{
               fontSize: '0.68rem',
@@ -172,7 +163,7 @@ export const LevelHero = ({
             Combat / Reward XP
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
+          <div className="hero-chips-row" style={{ marginTop: 0, alignItems: 'baseline', gap: '6px' }}>
             <span
               className="tabular-nums"
               style={{
@@ -193,7 +184,7 @@ export const LevelHero = ({
           </div>
 
           {/* Mini Tactical Power Chips */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginTop: '9px' }}>
+          <div className="hero-chips-row">
             <div
               style={{
                 display: 'inline-flex',

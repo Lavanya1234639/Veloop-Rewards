@@ -150,37 +150,31 @@ export const EarnMoreXP = ({
         </div>
       </div>
 
-      {/* Quick Action Bar */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '12px',
-          overflowX: 'auto',
-          paddingBottom: '10px',
-          marginBottom: '14px',
-          WebkitOverflowScrolling: 'touch'
-        }}
-      >
+      {/* Quick Action Grid (3x2 on Mobile like Page 33, 6-Col on Desktop) */}
+      <div className="quick-action-grid">
         {activities.slice(0, 6).map((act) => (
           <button
             key={act.id}
             onClick={() => handleCardClick(act)}
             style={{
-              background: 'none',
-              border: 'none',
-              flex: '0 0 82px',
+              background: 'rgba(255, 255, 255, 0.03)',
+              border: '1px solid rgba(255, 255, 255, 0.07)',
+              borderRadius: '16px',
+              padding: '10px 6px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              cursor: 'pointer'
+              justifyContent: 'center',
+              cursor: 'pointer',
+              minWidth: 0
             }}
           >
             <div
               className="interactive-hover-card"
               style={{
-                width: '50px',
-                height: '50px',
-                borderRadius: '16px',
+                width: '44px',
+                height: '44px',
+                borderRadius: '14px',
                 background: act.iconBg,
                 display: 'flex',
                 alignItems: 'center',
@@ -192,7 +186,7 @@ export const EarnMoreXP = ({
             >
               {getIcon(act.iconType)}
             </div>
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#CBD5E1', textAlign: 'center', lineHeight: 1.2 }}>
+            <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#CBD5E1', textAlign: 'center', lineHeight: 1.2, wordBreak: 'break-word' }}>
               {act.title}
             </span>
           </button>
@@ -277,7 +271,7 @@ export const EarnMoreXP = ({
                     )}
                   </div>
 
-                  <p style={{ fontSize: '0.74rem', color: '#94A3B8', margin: '2px 0 4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <p style={{ fontSize: '0.74rem', color: '#94A3B8', margin: '2px 0 4px', lineHeight: 1.35 }}>
                     {act.subtitle}
                   </p>
 

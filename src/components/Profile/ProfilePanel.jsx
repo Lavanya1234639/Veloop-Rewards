@@ -84,7 +84,7 @@ export const ProfilePanel = ({
           padding: '22px',
           marginBottom: '18px',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
           gap: '20px',
           alignItems: 'center'
         }}
@@ -195,7 +195,7 @@ export const ProfilePanel = ({
       </div>
 
       {/* Lifetime Gaming & Financial Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))', gap: '12px', marginBottom: '18px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 155px), 1fr))', gap: '10px', marginBottom: '18px' }}>
         {[
           { label: 'Total Career XP', value: `${userData.currentXP.toLocaleString()} XP`, icon: <Trophy size={17} color="#FBBF24" /> },
           { label: 'VE Wallet Balance', value: `${userData.veBalance.toLocaleString()} VEs`, icon: <VECoin size={18} glow={false} /> },

@@ -119,21 +119,149 @@ html, body {
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 16px 12px 104px;
+  padding: 12px 10px 94px;
   box-sizing: border-box;
   position: relative;
   z-index: 10;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 480px) {
   .dashboard-main-container {
-    padding: 24px 20px 104px;
+    padding: 18px 16px 98px;
   }
 }
 
 @media (min-width: 768px) {
   .dashboard-main-container {
-    padding: 32px 28px 64px;
+    padding: 26px 24px 98px;
+  }
+}
+
+@media (min-width: 960px) {
+  .dashboard-main-container {
+    padding: 30px 28px 64px;
+  }
+}
+
+/* Responsive Hero Inner Layouts (Compact Horizontal on 320px+ matching Page 33) */
+.hero-center-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge-wrap {
+  transform: scale(0.76);
+  transform-origin: left center;
+  margin-right: -18px;
+  flex-shrink: 0;
+}
+
+.hero-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+@media (min-width: 440px) {
+  .hero-center-row {
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .hero-badge-wrap {
+    transform: scale(1);
+    margin-right: 0;
+  }
+
+  .hero-chips-row {
+    gap: 6px;
+    margin-top: 9px;
+  }
+}
+
+.reward-center-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 10px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.reward-chest-wrap {
+  transform: scale(0.76);
+  transform-origin: right center;
+  margin-left: -14px;
+  flex-shrink: 0;
+}
+
+.reward-pills-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 460px) {
+  .reward-center-row {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .reward-chest-wrap {
+    transform: scale(1);
+    margin-left: 0;
+  }
+
+  .reward-pills-row {
+    gap: 6px;
+  }
+}
+
+/* Earn More Quick Action Grid (3x2 on Mobile like Page 33, Row on Tablet/Desktop) */
+.quick-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+  .quick-action-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* Responsive Achievement Toast */
+.achievement-toast {
+  position: fixed;
+  top: 72px;
+  left: 12px;
+  right: 12px;
+  z-index: 10000;
+  margin: 0 auto;
+  max-width: 360px;
+}
+
+@media (min-width: 520px) {
+  .achievement-toast {
+    left: auto;
+    right: 18px;
+    margin: 0;
   }
 }
 
@@ -234,14 +362,14 @@ html, body {
 /* Luxury Telemetry Strip */
 .telemetry-strip {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 @media (min-width: 768px) {
   .telemetry-strip {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     margin-bottom: 24px;
   }
@@ -250,13 +378,56 @@ html, body {
 .telemetry-card {
   background: linear-gradient(145deg, rgba(29, 34, 58, 0.82) 0%, rgba(20, 23, 41, 0.92) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 12px 14px;
+  border-radius: 14px;
+  padding: 9px 9px;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
+  min-width: 0;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media (min-width: 480px) {
+  .telemetry-card {
+    border-radius: 16px;
+    padding: 12px 14px;
+    gap: 11px;
+  }
+}
+
+.telemetry-icon-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 480px) {
+  .telemetry-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+}
+
+.telemetry-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 480px) {
+  .telemetry-value {
+    font-size: 1.08rem;
+  }
 }
 
 .telemetry-card:hover {
@@ -265,7 +436,7 @@ html, body {
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
 }
 
-/* Mobile Bottom Nav */
+/* Mobile & Tablet Bottom Nav (matches desktop-nav-links breakpoint at 960px) */
 .bottom-nav-bar {
   display: flex;
   position: fixed;
@@ -281,7 +452,7 @@ html, body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .bottom-nav-bar {
     display: none !important;
   }

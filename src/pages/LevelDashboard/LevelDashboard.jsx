@@ -191,11 +191,8 @@ export const LevelDashboard = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16, scale: 0.94 }}
             onClick={() => setAchievementToast(null)}
+            className="achievement-toast"
             style={{
-              position: 'fixed',
-              top: '76px',
-              right: '16px',
-              zIndex: 10000,
               background: 'linear-gradient(135deg, #1E2442 0%, #111426 100%)',
               border: '1px solid rgba(245, 158, 11, 0.6)',
               borderRadius: '16px',
@@ -204,7 +201,6 @@ export const LevelDashboard = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '12px',
-              maxWidth: '330px',
               cursor: 'pointer'
             }}
           >
@@ -486,7 +482,7 @@ export const LevelDashboard = () => {
                     gap: '12px'
                   }}
                 >
-                  <div style={{ flex: 1, minWidth: '230px' }}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
                     <div
                       style={{
                         display: 'inline-flex',
@@ -575,109 +571,85 @@ export const LevelDashboard = () => {
                 <div className="telemetry-strip" aria-label="Daily Boost Telemetry">
                   <div className="telemetry-card telemetry-card-accent" style={{ '--accent-color': '#F59E0B' }}>
                     <div
+                      className="telemetry-icon-box"
                       style={{
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '10px',
                         background: 'rgba(245, 158, 11, 0.16)',
                         border: '1px solid rgba(245, 158, 11, 0.36)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#FBBF24',
-                        flexShrink: 0
+                        color: '#FBBF24'
                       }}
                     >
-                      <Zap size={17} />
+                      <Zap size={16} />
                     </div>
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 800 }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ fontSize: '0.6rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 800 }}>
                         Today&apos;s XP
                       </div>
-                      <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
-                        +{userData.todayXPEarned} <span style={{ fontSize: '0.7rem', color: '#FBBF24' }}>XP</span>
+                      <div className="tabular-nums telemetry-value" style={{ color: '#FFFFFF' }}>
+                        +{userData.todayXPEarned} <span style={{ fontSize: '0.68rem', color: '#FBBF24' }}>XP</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="telemetry-card telemetry-card-accent" style={{ '--accent-color': '#FBBF24' }}>
                     <div
+                      className="telemetry-icon-box"
                       style={{
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '10px',
                         background: 'rgba(245, 158, 11, 0.16)',
-                        border: '1px solid rgba(245, 158, 11, 0.36)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0
+                        border: '1px solid rgba(245, 158, 11, 0.36)'
                       }}
                     >
-                      <VECoin size={20} glow={false} />
+                      <VECoin size={18} glow={false} />
                     </div>
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 800 }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ fontSize: '0.6rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 800 }}>
                         Today&apos;s VEs
                       </div>
-                      <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
-                        +{userData.todayVEsEarned} <span style={{ fontSize: '0.7rem', color: '#FDE68A' }}>VEs</span>
+                      <div className="tabular-nums telemetry-value" style={{ color: '#FFFFFF' }}>
+                        +{userData.todayVEsEarned} <span style={{ fontSize: '0.68rem', color: '#FDE68A' }}>VEs</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="telemetry-card telemetry-card-accent" style={{ '--accent-color': '#38BDF8' }}>
                     <div
+                      className="telemetry-icon-box"
                       style={{
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '10px',
                         background: 'rgba(56, 189, 248, 0.16)',
                         border: '1px solid rgba(56, 189, 248, 0.36)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#38BDF8',
-                        flexShrink: 0
+                        color: '#38BDF8'
                       }}
                     >
-                      <CheckCircle2 size={17} />
+                      <CheckCircle2 size={16} />
                     </div>
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 800 }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ fontSize: '0.6rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 800 }}>
                         Daily Quests
                       </div>
-                      <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#FFFFFF', lineHeight: 1.15 }}>
-                        {userData.dailyTasksCompleted} / {userData.dailyTasksTotal}{' '}
-                        <span style={{ fontSize: '0.68rem', color: '#38BDF8', fontWeight: 700 }}>Done</span>
+                      <div className="tabular-nums telemetry-value" style={{ color: '#FFFFFF' }}>
+                        {userData.dailyTasksCompleted}/{userData.dailyTasksTotal}{' '}
+                        <span style={{ fontSize: '0.64rem', color: '#38BDF8', fontWeight: 700 }}>Done</span>
                       </div>
                     </div>
                   </div>
 
                   <div className="telemetry-card telemetry-card-accent" style={{ '--accent-color': '#F97316' }}>
                     <div
+                      className="telemetry-icon-box"
                       style={{
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '10px',
                         background: 'rgba(249, 115, 22, 0.16)',
                         border: '1px solid rgba(249, 115, 22, 0.36)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#F97316',
-                        flexShrink: 0
+                        color: '#F97316'
                       }}
                     >
-                      <Flame size={17} />
+                      <Flame size={16} />
                     </div>
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.64rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.6px', fontWeight: 800 }}>
-                        Combo Streak
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ fontSize: '0.6rem', color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 800 }}>
+                        Streak
                       </div>
-                      <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.08rem', fontWeight: 900, color: '#F97316', lineHeight: 1.15 }}>
-                        {userData.streakDays} Days{' '}
-                        <span style={{ fontSize: '0.66rem', color: '#FDE68A', background: 'rgba(249, 115, 22, 0.2)', padding: '1px 5px', borderRadius: '4px' }}>
+                      <div className="tabular-nums telemetry-value" style={{ color: '#F97316' }}>
+                        {userData.streakDays}D{' '}
+                        <span style={{ fontSize: '0.62rem', color: '#FDE68A', background: 'rgba(249, 115, 22, 0.2)', padding: '1px 5px', borderRadius: '4px' }}>
                           {userData.streakMultiplier || 1.25}x
                         </span>
                       </div>
@@ -691,12 +663,12 @@ export const LevelDashboard = () => {
                 <section aria-label="Level Status and Next Reward Vault" className="progression-deck-wrapper">
                   <div className="progression-conduit-bar">
                     <div className="progression-conduit-line" />
-                    <Sparkles size={13} color="#FBBF24" style={{ zIndex: 1, flexShrink: 0 }} />
-                    <span className="tabular-nums" style={{ fontSize: '0.72rem', fontWeight: 800, color: '#FDE68A', zIndex: 1, letterSpacing: '0.35px' }}>
-                      PROGRESSION CONDUIT • {progressPercent}% COMPLETE • {xpRemaining.toLocaleString()} XP TO LEVEL{' '}
+                    <Sparkles size={12} color="#FBBF24" style={{ zIndex: 1, flexShrink: 0 }} />
+                    <span className="tabular-nums" style={{ fontSize: '0.68rem', fontWeight: 800, color: '#FDE68A', zIndex: 1, letterSpacing: '0.25px' }}>
+                      {progressPercent}% COMPLETE • {xpRemaining.toLocaleString()} XP TO LVL{' '}
                       {String(userData.nextLevel).padStart(2, '0')} VAULT
                     </span>
-                    <ArrowRight size={13} color="#C084FC" style={{ zIndex: 1, flexShrink: 0 }} />
+                    <ArrowRight size={12} color="#C084FC" style={{ zIndex: 1, flexShrink: 0 }} />
                   </div>
 
                   <div className="responsive-hero-grid">
@@ -722,7 +694,7 @@ export const LevelDashboard = () => {
 
                   {/* Recommended Next Action Accelerator Strip */}
                   <div className="accelerator-banner">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: '220px', flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: '1 1 220px' }}>
                       <div
                         style={{
                           width: '32px',

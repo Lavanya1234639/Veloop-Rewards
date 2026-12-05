@@ -29,7 +29,7 @@ export const StagePedestal = ({ children }) => {
       </div>
 
       {/* 3D Tiered Golden Pedestal Stage */}
-      <svg width="260" height="100" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ zIndex: 1 }}>
+      <svg width="260" height="100" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ zIndex: 1, maxWidth: '100%', height: 'auto' }}>
         <defs>
           <linearGradient id="pedestalGoldTop" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#FFFBEB" />

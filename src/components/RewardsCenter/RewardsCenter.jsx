@@ -90,7 +90,7 @@ export const RewardsCenter = ({
       </div>
 
       {/* Top Row: Daily Login Streak Bonus + Active XP Boosters */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', marginBottom: '22px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 275px), 1fr))', gap: '14px', marginBottom: '20px' }}>
         {/* Daily Bonus Card */}
         <div
           className="hud-frame-card"
@@ -236,7 +236,7 @@ export const RewardsCenter = ({
       </div>
 
       {/* Vaults & Collectibles Redemption Grid (Claimable Once) */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '14px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '12px' }}>
         {rewardCatalog.map((item, idx) => {
           const isClaimed = claimedRewardIds.includes(item.id);
           const lockedByLevel = item.minLevelRequired && userData.currentLevel < item.minLevelRequired;

@@ -3,15 +3,22 @@
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  min-height: 580px;
+  min-height: 465px;
   background: radial-gradient(circle at 50% 10%, #232846 0%, #161827 58%, #0f111d 100%);
-  border-radius: 24px;
+  border-radius: 22px;
   border: 1px solid rgba(245, 158, 11, 0.34);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   user-select: none;
+}
+
+@media (min-width: 768px) {
+  .gameWrapper {
+    min-height: 580px;
+    border-radius: 24px;
+  }
 }
 
 .modeTabsBar {
@@ -141,12 +148,18 @@
   position: relative;
   flex: 1;
   width: 100%;
-  min-height: 355px;
+  min-height: 285px;
   overflow: hidden;
   touch-action: none;
   cursor: crosshair;
   background: radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.1) 0%, rgba(15, 17, 29, 0.4) 68%);
   transition: box-shadow 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .canvasArea {
+    min-height: 355px;
+  }
 }
 
 .canvasOverdrive {
@@ -311,17 +324,23 @@
 
 .scoreValue {
   font-family: var(--font-heading);
-  font-size: 1.85rem;
+  font-size: 1.4rem;
   font-weight: 900;
   color: #ffffff;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
+@media (min-width: 440px) {
+  .scoreValue {
+    font-size: 1.85rem;
+  }
+}
+
 .badgeRow {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 
@@ -329,14 +348,22 @@
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.74rem;
+  padding: 3px 8px;
+  font-size: 0.68rem;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   color: #e2e8f0;
   white-space: nowrap;
+}
+
+@media (min-width: 440px) {
+  .miniPill {
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    gap: 5px;
+  }
 }
 
 .multiplierActive {
@@ -461,9 +488,16 @@
 
 .rulesGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 8px;
   margin-top: 8px;
+}
+
+@media (min-width: 360px) {
+  .rulesGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
 }
 
 .ruleItem {
@@ -636,17 +670,24 @@
 /* Memory Match 4x3 Grid */
 .memoryGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  padding: 14px 16px;
+  padding: 12px 12px;
   width: 100%;
   flex: 1;
   align-content: center;
 }
 
+@media (min-width: 440px) {
+  .memoryGrid {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 14px 16px;
+  }
+}
+
 .memoryCard {
-  aspect-ratio: 1 / 1.05;
-  min-height: 70px;
+  aspect-ratio: 1 / 1;
+  min-height: 64px;
   background: linear-gradient(145deg, rgba(29, 34, 58, 0.9) 0%, rgba(18, 21, 38, 0.96) 100%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;

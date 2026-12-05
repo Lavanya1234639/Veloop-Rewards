@@ -116,8 +116,8 @@ export const NextLevelRewardCard = ({
         </div>
 
         {/* Center Content: Title + Reward Chips + Animated Chest */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '14px' }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
+        <div className="reward-center-row">
+          <div style={{ flex: 1, minWidth: 0, width: '100%' }}>
             <h3
               style={{
                 fontFamily: "'Outfit', sans-serif",
@@ -136,7 +136,7 @@ export const NextLevelRewardCard = ({
             </p>
 
             {/* Reward Pills */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+            <div className="reward-pills-row">
               <div
                 style={{
                   background: 'rgba(245, 158, 11, 0.13)',
@@ -200,6 +200,7 @@ export const NextLevelRewardCard = ({
 
           <div
             onClick={() => setShowDrawer(true)}
+            className="reward-chest-wrap"
             style={{
               cursor: 'pointer',
               flexShrink: 0,

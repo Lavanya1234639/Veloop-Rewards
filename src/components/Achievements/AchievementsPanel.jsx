@@ -173,7 +173,7 @@ export const AchievementsPanel = ({ userData, unlockedBadgeIds = [], claimedRewa
       </div>
 
       {/* Responsive Badge Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '14px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '12px' }}>
         {filtered.map((badge, idx) => {
           const isUnlocked = unlockedBadgeIds.includes(badge.id);
           const style = RARITY_STYLES[badge.rarity] || RARITY_STYLES.Common;
