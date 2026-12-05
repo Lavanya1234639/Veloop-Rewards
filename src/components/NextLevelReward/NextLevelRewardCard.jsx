@@ -141,18 +141,18 @@ export const NextLevelRewardCard = ({
                 style={{
                   background: 'rgba(245, 158, 11, 0.13)',
                   border: '1px solid rgba(245, 158, 11, 0.36)',
-                  borderRadius: '9px',
-                  padding: '4px 9px',
-                  fontSize: '0.74rem',
+                  borderRadius: '8px',
+                  padding: '3px 7px',
+                  fontSize: '0.69rem',
                   fontWeight: 800,
                   color: '#FDE68A',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '5px',
+                  gap: '4px',
                   whiteSpace: 'nowrap'
                 }}
               >
-                <VECoin size={14} glow={false} />
+                <VECoin size={12} glow={false} />
                 <span>+{veAmount.toLocaleString()} VEs</span>
               </div>
 
@@ -160,18 +160,18 @@ export const NextLevelRewardCard = ({
                 style={{
                   background: 'rgba(168, 85, 247, 0.13)',
                   border: '1px solid rgba(168, 85, 247, 0.36)',
-                  borderRadius: '9px',
-                  padding: '4px 9px',
-                  fontSize: '0.74rem',
+                  borderRadius: '8px',
+                  padding: '3px 7px',
+                  fontSize: '0.69rem',
                   fontWeight: 800,
                   color: '#E9D5FF',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '5px',
+                  gap: '4px',
                   whiteSpace: 'nowrap'
                 }}
               >
-                <GemCrystal size={13} variant="amethyst" glow={false} />
+                <GemCrystal size={12} variant="amethyst" glow={false} />
                 <span>+{gemsAmount} Gems</span>
               </div>
 
@@ -180,9 +180,9 @@ export const NextLevelRewardCard = ({
                   style={{
                     background: 'rgba(56, 189, 248, 0.12)',
                     border: '1px solid rgba(56, 189, 248, 0.34)',
-                    borderRadius: '9px',
-                    padding: '4px 9px',
-                    fontSize: '0.74rem',
+                    borderRadius: '8px',
+                    padding: '3px 7px',
+                    fontSize: '0.69rem',
                     fontWeight: 800,
                     color: '#BAE6FD',
                     display: 'inline-flex',
@@ -191,7 +191,7 @@ export const NextLevelRewardCard = ({
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  <Sparkles size={11} />
+                  <Sparkles size={10} />
                   <span>{spinsAmount} Spins</span>
                 </div>
               )}

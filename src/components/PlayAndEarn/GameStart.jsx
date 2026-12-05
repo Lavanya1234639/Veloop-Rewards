@@ -56,7 +56,7 @@ export const GameStart = ({
   return (
     <div className={styles.startScreen}>
       {/* Visual Hero Icon Cluster */}
-      <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+      <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '6px' }}>
         <span
           style={{
             fontSize: '0.68rem',

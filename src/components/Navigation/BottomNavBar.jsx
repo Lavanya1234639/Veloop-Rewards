@@ -1,13 +1,13 @@
 import React from 'react';
-import { Home, Award, Gift, Trophy, User } from 'lucide-react';
+import { Home, Gamepad2, Zap, Award, Gift } from 'lucide-react';
 
-export const BottomNavBar = ({ activeTab = 'dashboard', onTabChange, isInsideMockup = false }) => {
+export const BottomNavBar = ({ activeTab = 'overview', onTabChange, isInsideMockup = false }) => {
   const navItems = [
-    { id: 'dashboard', label: 'Home', icon: Home },
+    { id: 'overview', label: 'Home', icon: Home },
+    { id: 'games', label: 'Games', icon: Gamepad2 },
+    { id: 'earn', label: 'Earn', icon: Zap },
     { id: 'badges', label: 'Badges', icon: Award },
-    { id: 'rewards', label: 'Rewards', icon: Gift },
-    { id: 'leaderboard', label: 'Ranks', icon: Trophy },
-    { id: 'profile', label: 'Profile', icon: User }
+    { id: 'rewards', label: 'Rewards', icon: Gift }
   ];
 
   return (
@@ -34,7 +34,7 @@ export const BottomNavBar = ({ activeTab = 'dashboard', onTabChange, isInsideMoc
           display: 'flex',
           justifyContent: 'space-around',
           alignItems: 'center',
-          padding: '6px 6px calc(6px + env(safe-area-inset-bottom, 0px))'
+          padding: '6px 4px calc(6px + env(safe-area-inset-bottom, 0px))'
         }}
       >
         {navItems.map((item) => {
@@ -55,7 +55,7 @@ export const BottomNavBar = ({ activeTab = 'dashboard', onTabChange, isInsideMoc
                 color: isActive ? '#FBBF24' : '#64748B',
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
-                padding: '4px 6px',
+                padding: '4px 4px',
                 position: 'relative',
                 flex: 1,
                 minWidth: '48px'
@@ -75,7 +75,7 @@ export const BottomNavBar = ({ activeTab = 'dashboard', onTabChange, isInsideMoc
                 />
               )}
               <Icon size={18} color={isActive ? '#FBBF24' : '#94A3B8'} />
-              <span style={{ fontSize: '0.67rem', fontWeight: isActive ? 800 : 500, letterSpacing: '0.1px' }}>
+              <span style={{ fontSize: '0.66rem', fontWeight: isActive ? 800 : 500, letterSpacing: '0.1px' }}>
                 {item.label}
               </span>
             </button>
