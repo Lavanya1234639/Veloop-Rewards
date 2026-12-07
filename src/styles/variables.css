@@ -374,44 +374,51 @@ html, body {
   }
 }
 
-/* 3-Column Single-Row Today's Boost Strip (Matching Page 33) */
-.boost-row-3 {
+/* Unified Sleek Gaming HUD Strip (Replaces 3 separate text boxes) */
+.hud-telemetry-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 16px;
-  width: 100%;
-}
-
-@media (min-width: 640px) {
-  .boost-row-3 {
-    gap: 14px;
-    margin-bottom: 22px;
-  }
-}
-
-.boost-tile {
-  background: linear-gradient(155deg, rgba(29, 34, 58, 0.86) 0%, rgba(18, 21, 38, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 16px;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(28, 32, 56, 0.72) 0%, rgba(20, 23, 41, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
   padding: 10px 6px;
+  margin-bottom: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.hud-telemetry-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 5px;
+  gap: 3px;
+  padding: 2px 6px;
+  position: relative;
   min-width: 0;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hud-telemetry-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 @media (min-width: 640px) {
-  .boost-tile {
-    padding: 14px 12px;
+  .hud-telemetry-strip {
+    padding: 12px 18px;
+    margin-bottom: 22px;
+  }
+
+  .hud-telemetry-item {
     flex-direction: row;
     text-align: left;
-    justify-content: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
 }
 
@@ -725,6 +732,21 @@ html, body {
 
 .interactive-hover-card:hover {
   transform: translateY(-2px);
+}
+
+/* Earn More XP Symmetrical Grid (2x4 Mobile, 4x2 Tablet/Desktop — zero orphan tile) */
+.earn-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .earn-tiles-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
 }
 
 /* Earning Cards Responsive Grid on Desktop */

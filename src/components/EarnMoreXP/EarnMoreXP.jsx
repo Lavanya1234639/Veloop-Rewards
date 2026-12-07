@@ -12,18 +12,17 @@ import {
   Flame,
   HelpCircle,
   Search,
-  ChevronRight,
   Sparkles,
   CheckCircle2,
   Copy,
   Check,
   X,
-  Clock
+  Clock,
+  Lock
 } from 'lucide-react';
 
 export const EarnMoreXP = ({
   activities = [],
-  userData,
   dailyChecklist = [],
   onLaunchGame,
   onClaimActivityReward,
@@ -40,7 +39,6 @@ export const EarnMoreXP = ({
     setTimeout(() => setToastMessage(null), 3200);
   };
 
-  // Spotlight watch countdown when watch-earn modal is open
   useEffect(() => {
     if (!activeModal || activeModal.id !== 'watch-earn' || watchReady) return;
     if (watchTimer <= 0) {
@@ -57,7 +55,7 @@ export const EarnMoreXP = ({
       return;
     }
     if (activity.id === 'mini-games') {
-      onLaunchGame('sprint');
+      onLaunchGame('memory');
       return;
     }
     if (activity.id === 'watch-earn') {
@@ -69,15 +67,15 @@ export const EarnMoreXP = ({
 
   const getIcon = (type) => {
     switch (type) {
-      case 'video': return <Play size={18} fill="#FFFFFF" />;
-      case 'tasks': return <CheckSquare size={18} />;
-      case 'refer': return <Users size={18} />;
-      case 'magnet': return <Magnet size={18} />;
-      case 'gamepad': return <Gamepad2 size={18} />;
-      case 'streak': return <Flame size={18} />;
-      case 'quiz': return <HelpCircle size={18} />;
-      case 'hunt': return <Search size={18} />;
-      default: return <Sparkles size={18} />;
+      case 'video': return <Play size={22} fill="#FFFFFF" />;
+      case 'tasks': return <CheckSquare size={22} />;
+      case 'refer': return <Users size={22} />;
+      case 'magnet': return <Magnet size={22} />;
+      case 'gamepad': return <Gamepad2 size={22} />;
+      case 'streak': return <Flame size={22} />;
+      case 'quiz': return <HelpCircle size={22} />;
+      case 'hunt': return <Search size={22} />;
+      default: return <Sparkles size={22} />;
     }
   };
 
@@ -85,7 +83,6 @@ export const EarnMoreXP = ({
 
   return (
     <div style={{ width: '100%' }}>
-      {/* Toast Notification */}
       {toastMessage && (
         <div
           style={{
@@ -93,7 +90,7 @@ export const EarnMoreXP = ({
             top: '76px',
             left: '50%',
             transform: 'translateX(-50%)',
-            background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
+            background: '#1E293B',
             border: '1px solid #F59E0B',
             color: '#FDE68A',
             padding: '9px 18px',
@@ -102,7 +99,6 @@ export const EarnMoreXP = ({
             fontWeight: 800,
             boxShadow: '0 12px 30px rgba(0,0,0,0.75)',
             zIndex: 10000,
-            animation: 'fadeIn 0.2s ease-out',
             textAlign: 'center',
             maxWidth: '92vw'
           }}
@@ -111,195 +107,101 @@ export const EarnMoreXP = ({
         </div>
       )}
 
-      {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div className="hide-on-xs" style={{ flexShrink: 0 }}>
-            <WalletCoinFlowIllustration size={46} />
-          </div>
-          <h2
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontSize: 'clamp(1.12rem, 3.5vw, 1.32rem)',
-              fontWeight: 900,
-              color: '#FFFFFF',
-              margin: 0,
-              letterSpacing: '-0.2px'
-            }}
-          >
-            Earn More XP
-          </h2>
-        </div>
+      {/* Clean Header with Wallet Illustration */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+        <WalletCoinFlowIllustration size={46} />
+        <h2
+          style={{
+            fontFamily: "'Outfit', sans-serif",
+            fontSize: 'clamp(1.12rem, 3.5vw, 1.32rem)',
+            fontWeight: 900,
+            color: '#FFFFFF',
+            margin: 0,
+            letterSpacing: '-0.2px'
+          }}
+        >
+          Earn More XP
+        </h2>
       </div>
 
-      {/* Quick Action Grid (3x2 on Mobile like Page 33, 6-Col on Desktop) */}
-      <div className="quick-action-grid">
-        {activities.slice(0, 6).map((act) => (
-          <button
-            key={act.id}
-            onClick={() => handleCardClick(act)}
-            style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid rgba(255, 255, 255, 0.07)',
-              borderRadius: '16px',
-              padding: '10px 6px',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              minWidth: 0
-            }}
-          >
-            <div
-              className="interactive-hover-card"
-              style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '14px',
-                background: act.iconBg,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#FFFFFF',
-                boxShadow: '0 6px 16px rgba(0,0,0,0.35)',
-                marginBottom: '6px'
-              }}
-            >
-              {getIcon(act.iconType)}
-            </div>
-            <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#CBD5E1', textAlign: 'center', lineHeight: 1.2, wordBreak: 'break-word' }}>
-              {act.title}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {/* Responsive 2-Column Earning Cards Grid */}
-      <div className="earning-cards-grid">
+      {/* Symmetrical Visual Quest Tile Grid (4x2 Desktop, 2x4 Mobile — zero orphan tile) */}
+      <div className="earn-tiles-grid">
         {activities.map((act) => {
-          const isPlayable = act.id === 'xp-catcher' || act.id === 'mini-games';
           const isComingSoon = act.status === 'coming-soon';
+          const isPlayable = act.id === 'xp-catcher' || act.id === 'mini-games';
 
           return (
-            <div
+            <button
               key={act.id}
+              type="button"
               onClick={() => handleCardClick(act)}
               className="interactive-hover-card"
               style={{
-                background: 'linear-gradient(145deg, rgba(27, 31, 51, 0.85) 0%, rgba(19, 22, 39, 0.94) 100%)',
+                background: 'linear-gradient(155deg, rgba(28, 32, 58, 0.86) 0%, rgba(18, 21, 38, 0.96) 100%)',
                 border: isPlayable
-                  ? '1px solid rgba(56, 189, 248, 0.38)'
-                  : isComingSoon
-                    ? '1px solid rgba(255, 255, 255, 0.06)'
-                    : '1px solid rgba(255, 255, 255, 0.1)',
-                borderRadius: '18px',
-                padding: '14px 16px',
+                  ? '1px solid rgba(56, 189, 248, 0.32)'
+                  : '1px solid rgba(255, 255, 255, 0.08)',
+                borderRadius: '20px',
+                padding: '16px 10px',
                 display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
-                justifyContent: 'space-between',
+                justifyContent: 'center',
+                textAlign: 'center',
+                gap: '8px',
                 cursor: 'pointer',
-                gap: '12px',
-                opacity: isComingSoon ? 0.8 : 1
+                position: 'relative',
+                opacity: isComingSoon ? 0.65 : 1
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0 }}>
-                <div
+              {isComingSoon && (
+                <span
                   style={{
-                    width: '44px',
-                    height: '44px',
-                    borderRadius: '13px',
-                    background: act.iconBg,
-                    display: 'flex',
+                    position: 'absolute',
+                    top: '8px',
+                    right: '8px',
+                    color: '#94A3B8',
+                    display: 'inline-flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#FFFFFF',
-                    flexShrink: 0,
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.35)'
+                    gap: '2px',
+                    fontSize: '0.6rem',
+                    fontWeight: 800
                   }}
                 >
-                  {getIcon(act.iconType)}
-                </div>
-
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                    <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: '0.92rem', color: '#FFFFFF' }}>
-                      {act.title}
-                    </span>
-
-                    {act.badge && (
-                      <span
-                        style={{
-                          background: isComingSoon
-                            ? 'rgba(148, 163, 184, 0.15)'
-                            : isPlayable
-                              ? 'rgba(56, 189, 248, 0.18)'
-                              : 'rgba(245, 158, 11, 0.18)',
-                          border: isComingSoon
-                            ? '1px solid rgba(148, 163, 184, 0.3)'
-                            : isPlayable
-                              ? '1px solid rgba(56, 189, 248, 0.4)'
-                              : '1px solid rgba(245, 158, 11, 0.4)',
-                          color: isComingSoon ? '#CBD5E1' : isPlayable ? '#7DD3FC' : '#FDE68A',
-                          fontSize: '0.62rem',
-                          fontWeight: 800,
-                          padding: '1px 6px',
-                          borderRadius: '6px',
-                          whiteSpace: 'nowrap'
-                        }}
-                      >
-                        {isComingSoon ? 'Coming Soon' : act.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  <p style={{ fontSize: '0.74rem', color: '#94A3B8', margin: '2px 0 4px', lineHeight: 1.35 }}>
-                    {act.subtitle}
-                  </p>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ color: '#C084FC', fontWeight: 800, fontSize: '0.74rem' }}>
-                      +{act.xpReward} XP
-                    </span>
-                    {act.veReward && (
-                      <>
-                        <span style={{ color: '#475569' }}>•</span>
-                        <span style={{ color: '#FDE68A', fontWeight: 800, fontSize: '0.74rem' }}>
-                          +{act.veReward} VEs
-                        </span>
-                      </>
-                    )}
-                    {act.cooldown && (
-                      <span style={{ fontSize: '0.68rem', color: '#64748B' }}>({act.cooldown})</span>
-                    )}
-                  </div>
-                </div>
-              </div>
+                  <Lock size={10} /> Soon
+                </span>
+              )}
 
               <div
                 style={{
-                  display: 'inline-flex',
+                  width: '50px',
+                  height: '50px',
+                  borderRadius: '16px',
+                  background: act.iconBg,
+                  display: 'flex',
                   alignItems: 'center',
-                  gap: '3px',
-                  fontSize: '0.72rem',
-                  fontWeight: 800,
-                  color: isComingSoon ? '#94A3B8' : isPlayable ? '#38BDF8' : '#FBBF24',
-                  background: isComingSoon ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.06)',
-                  padding: '6px 10px',
-                  borderRadius: '10px',
-                  flexShrink: 0,
-                  whiteSpace: 'nowrap'
+                  justifyContent: 'center',
+                  color: '#FFFFFF',
+                  boxShadow: '0 8px 18px rgba(0,0,0,0.38)'
                 }}
               >
-                <span className="hide-on-xs">{act.actionLabel || 'Open'}</span>
-                <ChevronRight size={14} />
+                {getIcon(act.iconType)}
               </div>
-            </div>
+
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: '0.86rem', color: '#FFFFFF', lineHeight: 1.2 }}>
+                {act.title}
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', fontWeight: 800 }}>
+                <span style={{ color: '#C084FC' }}>+{act.xpReward} XP</span>
+                {act.veReward ? <span style={{ color: '#FDE68A' }}>• +{act.veReward} VEs</span> : null}
+              </div>
+            </button>
           );
         })}
       </div>
 
-      {/* Specialized Interactive Modal for Each Earning Feature */}
+      {/* Specialized Interactive Modals */}
       {activeModal && (
         <div
           style={{
@@ -377,7 +279,7 @@ export const EarnMoreXP = ({
               {activeModal.subtitle}
             </p>
 
-            {/* Case 1: Watch & Earn Interactive Spotlight */}
+            {/* Watch & Earn */}
             {activeModal.id === 'watch-earn' && (
               <div>
                 <div style={{ background: 'rgba(15, 17, 29, 0.9)', border: '1px solid rgba(168, 85, 247, 0.35)', borderRadius: '16px', padding: '16px', marginBottom: '16px', textAlign: 'left' }}>
@@ -386,7 +288,7 @@ export const EarnMoreXP = ({
                       Partner Spotlight
                     </span>
                     <span style={{ fontSize: '0.72rem', color: watchReady ? '#34D399' : '#FBBF24', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <Clock size={12} /> {watchReady ? 'Verified!' : `${watchTimer}s remaining`}
+                      <Clock size={12} /> {watchReady ? 'Verified!' : `${watchTimer}s`}
                     </span>
                   </div>
                   <div style={{ fontWeight: 800, color: '#FFFFFF', fontSize: '0.92rem', marginBottom: '8px' }}>
@@ -409,7 +311,7 @@ export const EarnMoreXP = ({
                   onClick={() => {
                     onClaimActivityReward(activeModal, 'Watched Spotlight Clip');
                     setActiveModal(null);
-                    showToast(`Spotlight verified! +${activeModal.xpReward} XP & +${activeModal.veReward} VEs credited.`);
+                    showToast(`+${activeModal.xpReward} XP & +${activeModal.veReward} VEs credited!`);
                   }}
                   style={{
                     width: '100%',
@@ -424,24 +326,23 @@ export const EarnMoreXP = ({
                     cursor: watchReady ? 'pointer' : 'not-allowed'
                   }}
                 >
-                  {watchReady ? `Claim +${activeModal.xpReward} XP & +${activeModal.veReward} VEs` : `Verifying Stream (${watchTimer}s)...`}
+                  {watchReady ? `Claim +${activeModal.xpReward} XP & +${activeModal.veReward} VEs` : `Verifying (${watchTimer}s)...`}
                 </button>
               </div>
             )}
 
-            {/* Case 2: Interactive Daily Missions Checklist */}
+            {/* Daily Missions */}
             {activeModal.id === 'daily-tasks' && (
               <div>
                 <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#34D399' }}>
-                    {completedChecklistCount} / {dailyChecklist.length} Checklist Tasks Completed
+                    {completedChecklistCount} / {dailyChecklist.length} Completed
                   </div>
                   {dailyChecklist.map((item) => (
                     <div
                       key={item.id}
                       style={{
                         background: item.completed ? 'rgba(16, 185, 129, 0.08)' : 'rgba(255,255,255,0.04)',
-                        border: item.completed ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(255,255,255,0.08)',
                         borderRadius: '12px',
                         padding: '10px 12px',
                         display: 'flex',
@@ -466,7 +367,7 @@ export const EarnMoreXP = ({
                         disabled={item.completed}
                         onClick={() => {
                           onCompleteMissionItem(item.id);
-                          showToast(`Mission completed! +${item.xp} XP & +${item.ves} VEs`);
+                          showToast(`+${item.xp} XP & +${item.ves} VEs`);
                         }}
                         style={{
                           background: item.completed ? 'rgba(16,185,129,0.16)' : 'var(--gold-sheen)',
@@ -480,7 +381,7 @@ export const EarnMoreXP = ({
                           flexShrink: 0
                         }}
                       >
-                        {item.completed ? 'Done' : 'Verify'}
+                        {item.completed ? 'Done' : 'Claim'}
                       </button>
                     </div>
                   ))}
@@ -495,24 +396,21 @@ export const EarnMoreXP = ({
                     fontFamily: "'Outfit', sans-serif",
                     fontSize: '0.9rem',
                     fontWeight: 800,
-                    border: '1px solid rgba(255,255,255,0.14)',
+                    border: 'none',
                     borderRadius: '9999px',
                     padding: '11px',
                     cursor: 'pointer'
                   }}
                 >
-                  Close Checklist
+                  Done
                 </button>
               </div>
             )}
 
-            {/* Case 3: Refer & Earn Invite Copy */}
+            {/* Refer & Earn */}
             {activeModal.id === 'refer-earn' && (
               <div>
-                <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: '14px', padding: '12px', marginBottom: '14px' }}>
-                  <div style={{ fontSize: '0.68rem', color: '#94A3B8', textTransform: 'uppercase', marginBottom: '6px' }}>
-                    Your Personal Invite Link
-                  </div>
+                <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: '14px', padding: '12px', marginBottom: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', background: '#0F111D', padding: '8px 10px', borderRadius: '10px' }}>
                     <code style={{ fontSize: '0.76rem', color: '#FDE68A', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       https://veloop.app/ref/VELOOPER05
@@ -547,7 +445,7 @@ export const EarnMoreXP = ({
                   onClick={() => {
                     onClaimActivityReward(activeModal, 'Referral Invite Bonus');
                     setActiveModal(null);
-                    showToast(`Demo referral credited! +${activeModal.xpReward} XP & +${activeModal.veReward} VEs`);
+                    showToast(`+${activeModal.xpReward} XP & +${activeModal.veReward} VEs`);
                   }}
                   style={{
                     width: '100%',
@@ -562,28 +460,23 @@ export const EarnMoreXP = ({
                     cursor: 'pointer'
                   }}
                 >
-                  Simulate Referral Bonus (+{activeModal.xpReward} XP)
+                  Simulate Referral (+{activeModal.xpReward} XP)
                 </button>
               </div>
             )}
 
-            {/* Case 4: Streak Bonus / Coming Soon / Generic */}
+            {/* Streak / Coming Soon */}
             {activeModal.id !== 'watch-earn' && activeModal.id !== 'daily-tasks' && activeModal.id !== 'refer-earn' && (
               <div>
-                <div style={{ background: 'rgba(255, 255, 255, 0.04)', padding: '12px', borderRadius: '14px', marginBottom: '16px' }}>
-                  <div style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '5px', textTransform: 'uppercase' }}>
-                    {activeModal.status === 'coming-soon' ? 'Upcoming Feature Preview' : 'Eligible Reward'}
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 900, color: '#C084FC', fontSize: '0.98rem' }}>
-                      <XPOrb size={18} glow={false} /> +{activeModal.xpReward} XP
+                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 900, color: '#C084FC', fontSize: '0.98rem' }}>
+                    <XPOrb size={18} glow={false} /> +{activeModal.xpReward} XP
+                  </span>
+                  {activeModal.veReward && (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 900, color: '#FDE68A', fontSize: '0.98rem' }}>
+                      <VECoin size={18} glow={false} /> +{activeModal.veReward} VEs
                     </span>
-                    {activeModal.veReward && (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 900, color: '#FDE68A', fontSize: '0.98rem' }}>
-                        <VECoin size={18} glow={false} /> +{activeModal.veReward} VEs
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
 
                 {activeModal.status === 'coming-soon' ? (
@@ -596,20 +489,20 @@ export const EarnMoreXP = ({
                       fontFamily: "'Outfit', sans-serif",
                       fontSize: '0.92rem',
                       fontWeight: 800,
-                      border: '1px solid rgba(255, 255, 255, 0.16)',
+                      border: 'none',
                       borderRadius: '9999px',
                       padding: '12px',
                       cursor: 'pointer'
                     }}
                   >
-                    Coming Soon — Notify Me
+                    Coming Soon
                   </button>
                 ) : (
                   <button
                     onClick={() => {
                       onClaimActivityReward(activeModal);
                       setActiveModal(null);
-                      showToast(`Streak reward verified! +${activeModal.xpReward} XP`);
+                      showToast(`+${activeModal.xpReward} XP credited!`);
                     }}
                     style={{
                       width: '100%',
@@ -624,7 +517,7 @@ export const EarnMoreXP = ({
                       cursor: 'pointer'
                     }}
                   >
-                    {activeModal.status === 'claimed' ? 'Claim Bonus Streak Check-in' : 'Complete & Claim Reward'}
+                    Claim Streak Check-in
                   </button>
                 )}
               </div>

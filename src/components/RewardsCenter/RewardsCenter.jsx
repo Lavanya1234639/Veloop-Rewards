@@ -259,39 +259,34 @@ export const RewardsCenter = ({
                 gap: '12px'
               }}
             >
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '0.64rem', fontWeight: 900, color: item.accent, background: 'rgba(255,255,255,0.06)', padding: '3px 8px', borderRadius: '7px', textTransform: 'uppercase' }}>
-                    {item.category} • {item.rarity}
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+                  <span style={{ fontSize: '0.64rem', fontWeight: 900, color: item.accent, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    {item.rarity}
                   </span>
-                  <span style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700 }}>
-                    Claim Once
+                  <span style={{ fontSize: '0.66rem', color: '#64748B', fontWeight: 700 }}>
+                    {item.category}
                   </span>
                 </div>
 
-                <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.02rem', fontWeight: 800, color: '#FFFFFF', margin: '0 0 5px' }}>
+                <div style={{ margin: '4px 0' }}>
+                  {item.category === 'Mystery Vault' ? (
+                    <RewardChest size={68} animated={!isClaimed} />
+                  ) : item.costType === 'Gems' ? (
+                    <GemCrystal size={54} variant="diamond" glow={!isClaimed} />
+                  ) : (
+                    <VECoin size={54} glow={!isClaimed} />
+                  )}
+                </div>
+
+                <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.02rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
                   {item.title}
                 </h3>
-                <p style={{ fontSize: '0.76rem', color: '#94A3B8', margin: '0 0 12px', lineHeight: 1.45 }}>
-                  {item.description}
-                </p>
 
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                  {item.guaranteedReward.xp > 0 && (
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#C084FC', background: 'rgba(168,85,247,0.14)', padding: '3px 8px', borderRadius: '7px' }}>
-                      +{item.guaranteedReward.xp} XP
-                    </span>
-                  )}
-                  {item.guaranteedReward.gems > 0 && (
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#38BDF8', background: 'rgba(56,189,248,0.14)', padding: '3px 8px', borderRadius: '7px' }}>
-                      +{item.guaranteedReward.gems} Gems
-                    </span>
-                  )}
-                  {item.guaranteedReward.ves > 0 && (
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#FDE68A', background: 'rgba(245,158,11,0.14)', padding: '3px 8px', borderRadius: '7px' }}>
-                      +{item.guaranteedReward.ves} VEs
-                    </span>
-                  )}
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.74rem', fontWeight: 800 }}>
+                  {item.guaranteedReward.xp > 0 && <span style={{ color: '#C084FC' }}>+{item.guaranteedReward.xp} XP</span>}
+                  {item.guaranteedReward.gems > 0 && <span style={{ color: '#38BDF8' }}>+{item.guaranteedReward.gems} Gems</span>}
+                  {item.guaranteedReward.ves > 0 && <span style={{ color: '#FDE68A' }}>+{item.guaranteedReward.ves} VEs</span>}
                 </div>
               </div>
 

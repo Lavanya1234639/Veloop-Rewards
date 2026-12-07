@@ -19,6 +19,7 @@ import LeaderboardPanel from '../../components/Leaderboard/LeaderboardPanel';
 import ProfilePanel from '../../components/Profile/ProfilePanel';
 import { VECoin } from '../../components/Badges/VECoin';
 import { GemCrystal } from '../../components/Badges/GemCrystal';
+import { ArcadeArenaIllustration } from '../../components/Badges/DashboardIllustrations';
 import { soundEffects } from '../../utils/audio';
 
 import {
@@ -477,82 +478,40 @@ export const LevelDashboard = () => {
                   </p>
                 </div>
 
-                {/* Clean 3-Tile Today's Boost */}
-                <div className="boost-row-3" aria-label="Today's Boost">
-                  <div className="boost-tile">
-                    <div
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '10px',
-                        background: 'rgba(168, 85, 247, 0.16)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#C084FC',
-                        flexShrink: 0
-                      }}
-                    >
-                      <Zap size={16} />
-                    </div>
+                {/* Unified Sleek Gaming HUD Strip */}
+                <div className="hud-telemetry-strip" aria-label="Today's Boost">
+                  <div className="hud-telemetry-item">
+                    <Zap size={18} color="#C084FC" style={{ flexShrink: 0 }} />
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.62rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>
-                        XP Earned
+                      <div style={{ fontSize: '0.6rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>
+                        XP Today
                       </div>
                       <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.96rem', fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
-                        +{userData.todayXPEarned} XP
+                        +{userData.todayXPEarned}
                       </div>
                     </div>
                   </div>
 
-                  <div className="boost-tile">
-                    <div
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '10px',
-                        background: 'rgba(56, 189, 248, 0.16)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#38BDF8',
-                        flexShrink: 0
-                      }}
-                    >
-                      <CheckCircle2 size={16} />
-                    </div>
+                  <div className="hud-telemetry-item">
+                    <CheckCircle2 size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.62rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Tasks Done
+                      <div style={{ fontSize: '0.6rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>
+                        Missions
                       </div>
                       <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.96rem', fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
-                        {userData.dailyTasksCompleted} / {userData.dailyTasksTotal}
+                        {userData.dailyTasksCompleted}/{userData.dailyTasksTotal}
                       </div>
                     </div>
                   </div>
 
-                  <div className="boost-tile">
-                    <div
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '10px',
-                        background: 'rgba(249, 115, 22, 0.16)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#F97316',
-                        flexShrink: 0
-                      }}
-                    >
-                      <Flame size={16} />
-                    </div>
+                  <div className="hud-telemetry-item">
+                    <Flame size={18} color="#F97316" style={{ flexShrink: 0 }} />
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.62rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>
+                      <div style={{ fontSize: '0.6rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>
                         Streak
                       </div>
                       <div className="tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: '0.96rem', fontWeight: 900, color: '#F97316', whiteSpace: 'nowrap' }}>
-                        {userData.streakDays} Days
+                        {userData.streakDays}D
                       </div>
                     </div>
                   </div>
@@ -596,21 +555,8 @@ export const LevelDashboard = () => {
                   className="responsive-arcade-grid section-spacer"
                 >
                   <div>
-                    <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <div
-                        style={{
-                          width: '30px',
-                          height: '30px',
-                          borderRadius: '9px',
-                          background: 'linear-gradient(135deg, #38BDF8 0%, #0284C7 100%)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: '#0F172A'
-                        }}
-                      >
-                        <Gamepad2 size={17} />
-                      </div>
+                    <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <ArcadeArenaIllustration size={42} />
                       <h2
                         style={{
                           fontFamily: "'Outfit', sans-serif",

@@ -1,5 +1,6 @@
 import React from 'react';
 import { LevelBadge } from '../Badges/LevelBadge';
+import { RewardTowerIllustration } from '../Badges/DashboardIllustrations';
 import { Info, ChevronRight, Zap } from 'lucide-react';
 
 export const LevelHero = ({
@@ -22,10 +23,12 @@ export const LevelHero = ({
     <div
       className="responsive-card"
       style={{
-        background: 'linear-gradient(155deg, rgba(30, 35, 66, 0.9) 0%, rgba(18, 21, 38, 0.98) 100%)',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
-        borderRadius: '22px',
-        boxShadow: '0 16px 38px rgba(0, 0, 0, 0.45)',
+        position: 'relative',
+        overflow: 'hidden',
+        background: 'radial-gradient(circle at 22% 38%, rgba(168, 85, 247, 0.16) 0%, rgba(24, 28, 52, 0.94) 55%, rgba(16, 18, 34, 0.98) 100%)',
+        border: '1px solid rgba(245, 158, 11, 0.24)',
+        borderRadius: '24px',
+        boxShadow: '0 20px 48px rgba(0, 0, 0, 0.5)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -33,6 +36,20 @@ export const LevelHero = ({
         boxSizing: 'border-box'
       }}
     >
+      {/* Subtle Tower Illustration Accent in Top-Right */}
+      <div
+        className="hide-on-xs"
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          right: '14px',
+          top: '44px',
+          opacity: 0.24,
+          pointerEvents: 'none'
+        }}
+      >
+        <RewardTowerIllustration size={84} />
+      </div>
       {/* Clean Header Row */}
       <div
         style={{
