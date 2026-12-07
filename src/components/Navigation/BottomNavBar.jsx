@@ -1,13 +1,13 @@
 import React from 'react';
-import { Home, Gamepad2, Zap, Award, Gift } from 'lucide-react';
+import { Home, Gamepad2, Award, Gift, Trophy } from 'lucide-react';
 
 export const BottomNavBar = ({ activeTab = 'overview', onTabChange, isInsideMockup = false }) => {
   const navItems = [
     { id: 'overview', label: 'Home', icon: Home },
     { id: 'games', label: 'Games', icon: Gamepad2 },
-    { id: 'earn', label: 'Earn', icon: Zap },
     { id: 'badges', label: 'Badges', icon: Award },
-    { id: 'rewards', label: 'Rewards', icon: Gift }
+    { id: 'rewards', label: 'Rewards', icon: Gift },
+    { id: 'ranks', label: 'Ranks', icon: Trophy }
   ];
 
   return (

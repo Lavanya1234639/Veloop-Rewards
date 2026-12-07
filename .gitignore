@@ -13,3 +13,6 @@ dist-ssr
 .vercel
 *.zip
 
+
+# Local Netlify folder
+.netlify

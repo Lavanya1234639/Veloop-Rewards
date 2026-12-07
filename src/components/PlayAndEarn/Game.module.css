@@ -505,11 +505,42 @@
   margin-top: 8px;
 }
 
-@media (min-width: 360px) {
-  .rulesGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+.visualPointsStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.visualPointTile {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.visualPointVal {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.visualPointSub {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .ruleItem {

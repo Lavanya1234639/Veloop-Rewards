@@ -1,9 +1,9 @@
 import React, { useId } from 'react';
 
 /**
- * VELOOP Rewards - Sculpted Fintech-Luxury Level Badges (Tiers 01 - 15)
- * Balanced heraldic silhouettes, multi-stop metallic bevels, recessed dark enamel cores,
- * and centered optical typography with isolated SVG gradient IDs.
+ * VELOOP Rewards - 3D Metallic Gaming Rank Emblems (Levels 01 - 15)
+ * Multi-layered 3D extruded bevels, brushed platinum/gold/diamond surfaces,
+ * recessed dark enamel cores, faceted crown jewels, and embossed metallic typography.
  */
 export const LevelBadge = ({
   level = 5,
@@ -18,37 +18,228 @@ export const LevelBadge = ({
   const numStr = String(levelNum).padStart(2, '0');
 
   const sizeMap = {
-    xs: { w: 46, h: 52 },
-    small: { w: 66, h: 75 },
-    default: { w: 94, h: 108 },
-    large: { w: 132, h: 150 },
-    hero: { w: 168, h: 192 }
+    xs: { w: 48, h: 54 },
+    small: { w: 72, h: 80 },
+    default: { w: 102, h: 114 },
+    large: { w: 138, h: 154 },
+    hero: { w: 176, h: 196 }
   };
   const dim = sizeMap[size] || sizeMap.default;
 
-  const tierPalette = {
-    1: { glow: 'rgba(56, 189, 248, 0.38)', rim1: '#E2E8F0', rim2: '#64748B', rim3: '#1E293B', accent: '#38BDF8', core1: '#1E293B', core2: '#0B1120', labelColor: '#7DD3FC', numColor: '#F8FAFC' },
-    2: { glow: 'rgba(217, 119, 6, 0.45)', rim1: '#FED7AA', rim2: '#D97706', rim3: '#451A03', accent: '#F59E0B', core1: '#291509', core2: '#120804', labelColor: '#FDBA74', numColor: '#FEF3C7' },
-    3: { glow: 'rgba(148, 163, 184, 0.48)', rim1: '#FFFFFF', rim2: '#CBD5E1', rim3: '#334155', accent: '#38BDF8', core1: '#1E293B', core2: '#090F1D', labelColor: '#BAE6FD', numColor: '#FFFFFF' },
-    4: { glow: 'rgba(245, 158, 11, 0.55)', rim1: '#FEF9C3', rim2: '#F59E0B', rim3: '#78350F', accent: '#FBBF24', core1: '#291D09', core2: '#130D05', labelColor: '#FDE047', numColor: '#FFFFFF' },
-    5: { glow: 'rgba(245, 158, 11, 0.62)', rim1: '#FFFBEB', rim2: '#FBBF24', rim3: '#92400E', accent: '#C084FC', core1: '#1F1638', core2: '#0D0B1A', labelColor: '#FDE68A', numColor: '#FFFFFF' },
-    6: { glow: 'rgba(56, 189, 248, 0.65)', rim1: '#F0F9FF', rim2: '#38BDF8', rim3: '#075985', accent: '#67E8F9', core1: '#0B2342', core2: '#050F20', labelColor: '#A5F3FC', numColor: '#FFFFFF' },
-    7: { glow: 'rgba(16, 185, 129, 0.6)', rim1: '#D1FAE5', rim2: '#10B981', rim3: '#064E3B', accent: '#34D399', core1: '#092B22', core2: '#041410', labelColor: '#6EE7B7', numColor: '#FFFFFF' },
-    8: { glow: 'rgba(251, 191, 36, 0.8)', rim1: '#FFFBEB', rim2: '#F59E0B', rim3: '#7C2D12', accent: '#F472B6', core1: '#2A103D', core2: '#11061D', labelColor: '#FDE047', numColor: '#FFFFFF' },
-    9: { glow: 'rgba(99, 102, 241, 0.68)', rim1: '#E0E7FF', rim2: '#818CF8', rim3: '#312E81', accent: '#38BDF8', core1: '#171C42', core2: '#0A0D24', labelColor: '#C7D2FE', numColor: '#FFFFFF' },
-    10: { glow: 'rgba(168, 85, 247, 0.72)', rim1: '#F3E8FF', rim2: '#C084FC', rim3: '#581C87', accent: '#FBBF24', core1: '#25103B', core2: '#10071C', labelColor: '#E9D5FF', numColor: '#FFFFFF' },
-    11: { glow: 'rgba(20, 184, 166, 0.68)', rim1: '#CCFBF1', rim2: '#2DD4BF', rim3: '#134E4A', accent: '#A7F3D0', core1: '#0B2928', core2: '#051414', labelColor: '#99F6E4', numColor: '#FFFFFF' },
-    12: { glow: 'rgba(244, 63, 94, 0.66)', rim1: '#FFE4E6', rim2: '#FB7185', rim3: '#881337', accent: '#FDE047', core1: '#2D0F1E', core2: '#15060E', labelColor: '#FECDD3', numColor: '#FFFFFF' },
-    13: { glow: 'rgba(56, 189, 248, 0.75)', rim1: '#E0F2FE', rim2: '#7DD3FC', rim3: '#0C4A6E', accent: '#C084FC', core1: '#102542', core2: '#071121', labelColor: '#BAE6FD', numColor: '#FFFFFF' },
-    14: { glow: 'rgba(234, 179, 8, 0.75)', rim1: '#FEF9C3', rim2: '#FACC15', rim3: '#713F12', accent: '#38BDF8', core1: '#281F09', core2: '#120E04', labelColor: '#FEF08A', numColor: '#FFFFFF' },
-    15: { glow: 'rgba(251, 191, 36, 0.88)', rim1: '#FFFFFF', rim2: '#FBBF24', rim3: '#92400E', accent: '#C084FC', core1: '#2B1347', core2: '#0E071B', labelColor: '#FEF08A', numColor: '#FFFFFF' }
-  }[levelNum];
+  const palettes = {
+    1: {
+      name: 'Rookie Loop',
+      glow: 'rgba(56, 189, 248, 0.42)',
+      rim: ['#F1F5F9', '#94A3B8', '#475569', '#1E293B'],
+      depth: '#0F172A',
+      wing: ['#CBD5E1', '#64748B', '#334155'],
+      core: ['#1E293B', '#090E1A'],
+      gem: ['#E0F2FE', '#38BDF8', '#0284C7'],
+      numGrad: ['#FFFFFF', '#BAE6FD', '#7DD3FC'],
+      label: '#7DD3FC',
+      stars: 1
+    },
+    2: {
+      name: 'Bronze Scout',
+      glow: 'rgba(217, 119, 6, 0.48)',
+      rim: ['#FFEDD5', '#F59E0B', '#B45309', '#451A03'],
+      depth: '#271002',
+      wing: ['#FDBA74', '#C2410C', '#7C2D12'],
+      core: ['#2A160B', '#110804'],
+      gem: ['#FEF3C7', '#F59E0B', '#92400E'],
+      numGrad: ['#FFFBEB', '#FED7AA', '#F59E0B'],
+      label: '#FDBA74',
+      stars: 2
+    },
+    3: {
+      name: 'Silver Striker',
+      glow: 'rgba(148, 163, 184, 0.5)',
+      rim: ['#FFFFFF', '#E2E8F0', '#94A3B8', '#334155'],
+      depth: '#1E293B',
+      wing: ['#FFFFFF', '#CBD5E1', '#475569'],
+      core: ['#1E293B', '#0B1120'],
+      gem: ['#E0F2FE', '#7DD3FC', '#0369A1'],
+      numGrad: ['#FFFFFF', '#F1F5F9', '#CBD5E1'],
+      label: '#BAE6FD',
+      stars: 2
+    },
+    4: {
+      name: 'Gold Achiever',
+      glow: 'rgba(245, 158, 11, 0.6)',
+      rim: ['#FEF9C3', '#FBBF24', '#D97706', '#78350F'],
+      depth: '#451A03',
+      wing: ['#FEF08A', '#F59E0B', '#B45309'],
+      core: ['#2C1D08', '#120C03'],
+      gem: ['#FFE4E6', '#FB7185', '#BE123C'],
+      numGrad: ['#FFFFFF', '#FEF08A', '#F59E0B'],
+      label: '#FDE047',
+      stars: 3
+    },
+    5: {
+      name: 'Platinum Champion',
+      glow: 'rgba(192, 132, 252, 0.58)',
+      rim: ['#FFFFFF', '#E2E8F0', '#FDE68A', '#94A3B8'],
+      depth: '#2E1A47',
+      wing: ['#FFFFFF', '#CBD5E1', '#F59E0B'],
+      core: ['#261945', '#0D091C'],
+      gem: ['#F5D0FE', '#C084FC', '#7E22CE'],
+      numGrad: ['#FFFFFF', '#F8FAFC', '#FDE68A'],
+      label: '#FDE68A',
+      stars: 3
+    },
+    6: {
+      name: 'Diamond Master',
+      glow: 'rgba(56, 189, 248, 0.68)',
+      rim: ['#F0F9FF', '#7DD3FC', '#0EA5E9', '#075985'],
+      depth: '#082F49',
+      wing: ['#E0F2FE', '#38BDF8', '#0369A1'],
+      core: ['#0C2748', '#051022'],
+      gem: ['#FFFFFF', '#67E8F9', '#0284C7'],
+      numGrad: ['#FFFFFF', '#E0F2FE', '#38BDF8'],
+      label: '#A5F3FC',
+      stars: 4
+    },
+    7: {
+      name: 'Elite Vanguard',
+      glow: 'rgba(16, 185, 129, 0.62)',
+      rim: ['#D1FAE5', '#34D399', '#059669', '#064E3B'],
+      depth: '#022C22',
+      wing: ['#A7F3D0', '#10B981', '#065F46'],
+      core: ['#092C23', '#041410'],
+      gem: ['#ECFDF5', '#34D399', '#047857'],
+      numGrad: ['#FFFFFF', '#D1FAE5', '#34D399'],
+      label: '#6EE7B7',
+      stars: 4
+    },
+    8: {
+      name: 'Apex Legend',
+      glow: 'rgba(251, 191, 36, 0.75)',
+      rim: ['#FFFBEB', '#FBBF24', '#F472B6', '#7C2D12'],
+      depth: '#431407',
+      wing: ['#FEF08A', '#F59E0B', '#DB2777'],
+      core: ['#2F1242', '#12061D'],
+      gem: ['#FCE7F3', '#F472B6', '#BE185D'],
+      numGrad: ['#FFFFFF', '#FEF08A', '#FBBF24'],
+      label: '#FDE047',
+      stars: 5
+    },
+    9: {
+      name: 'Nova Architect',
+      glow: 'rgba(129, 140, 248, 0.65)',
+      rim: ['#EEF2FF', '#A5B4FC', '#6366F1', '#312E81'],
+      depth: '#1E1B4B',
+      wing: ['#E0E7FF', '#818CF8', '#4338CA'],
+      core: ['#171C42', '#0A0D24'],
+      gem: ['#E0F2FE', '#38BDF8', '#4F46E5'],
+      numGrad: ['#FFFFFF', '#E0E7FF', '#A5B4FC'],
+      label: '#C7D2FE',
+      stars: 4
+    },
+    10: {
+      name: 'Quantum Sentinel',
+      glow: 'rgba(192, 132, 252, 0.72)',
+      rim: ['#FAF5FF', '#D8B4FE', '#9333EA', '#581C87'],
+      depth: '#3B0764',
+      wing: ['#F3E8FF', '#C084FC', '#7E22CE'],
+      core: ['#25103B', '#10071C'],
+      gem: ['#FEF9C3', '#FBBF24', '#D97706'],
+      numGrad: ['#FFFFFF', '#F3E8FF', '#D8B4FE'],
+      label: '#E9D5FF',
+      stars: 5
+    },
+    11: {
+      name: 'Obsidian Paragon',
+      glow: 'rgba(45, 212, 191, 0.68)',
+      rim: ['#CCFBF1', '#5EEAD4', '#0D9488', '#134E4A'],
+      depth: '#042F2E',
+      wing: ['#99F6E4', '#14B8A6', '#0F766E'],
+      core: ['#0B2928', '#051414'],
+      gem: ['#F0FDFA', '#2DD4BF', '#0F766E'],
+      numGrad: ['#FFFFFF', '#CCFBF1', '#5EEAD4'],
+      label: '#99F6E4',
+      stars: 4
+    },
+    12: {
+      name: 'Aether Monarch',
+      glow: 'rgba(251, 113, 133, 0.68)',
+      rim: ['#FFF1F2', '#FDA4AF', '#E11D48', '#881337'],
+      depth: '#4C0519',
+      wing: ['#FFE4E6', '#FB7185', '#BE123C'],
+      core: ['#2D0F1E', '#15060E'],
+      gem: ['#FEF9C3', '#FDE047', '#D97706'],
+      numGrad: ['#FFFFFF', '#FFE4E6', '#FDA4AF'],
+      label: '#FECDD3',
+      stars: 5
+    },
+    13: {
+      name: 'Astral Luminary',
+      glow: 'rgba(56, 189, 248, 0.74)',
+      rim: ['#F0F9FF', '#BAE6FD', '#0284C7', '#0C4A6E'],
+      depth: '#082F49',
+      wing: ['#E0F2FE', '#7DD3FC', '#0369A1'],
+      core: ['#102542', '#071121'],
+      gem: ['#F5D0FE', '#E879F9', '#A21CAF'],
+      numGrad: ['#FFFFFF', '#E0F2FE', '#7DD3FC'],
+      label: '#BAE6FD',
+      stars: 5
+    },
+    14: {
+      name: 'Chronos Guardian',
+      glow: 'rgba(250, 204, 21, 0.75)',
+      rim: ['#FEFCE8', '#FDE047', '#CA8A04', '#713F12'],
+      depth: '#422006',
+      wing: ['#FEF9C3', '#FACC15', '#A16207'],
+      core: ['#281F09', '#120E04'],
+      gem: ['#E0F2FE', '#38BDF8', '#0284C7'],
+      numGrad: ['#FFFFFF', '#FEF08A', '#FACC15'],
+      label: '#FEF08A',
+      stars: 5
+    },
+    15: {
+      name: 'VELOOP Immortal',
+      glow: 'rgba(251, 191, 36, 0.88)',
+      rim: ['#FFFFFF', '#FEF08A', '#F59E0B', '#92400E'],
+      depth: '#3B0764',
+      wing: ['#FFFFFF', '#FDE047', '#C084FC'],
+      core: ['#2E104D', '#0E071B'],
+      gem: ['#FFFFFF', '#C084FC', '#F59E0B'],
+      numGrad: ['#FFFFFF', '#FEF9C3', '#FBBF24'],
+      label: '#FEF08A',
+      stars: 5
+    }
+  };
 
-  const rimGradId = `rim-${uid}`;
-  const coreGradId = `core-${uid}`;
-  const sheenGradId = `sheen-${uid}`;
-  const shapeTier = levelNum <= 8 ? levelNum : ((levelNum - 1) % 5) + 4; // Tiers 9-15 reuse sculpted prestige crests 4-8 with unique palettes
-  const starY = 98;
+  const p = palettes[levelNum];
+  const rimId = `rim3d-${uid}`;
+  const wingIdL = `wingL-${uid}`;
+  const wingIdR = `wingR-${uid}`;
+  const coreId = `core3d-${uid}`;
+  const gemId = `gem3d-${uid}`;
+  const numId = `num3d-${uid}`;
+  const glassId = `glass3d-${uid}`;
+
+  // Distinct shield silhouettes across tier groups
+  const variant =
+    levelNum === 5
+      ? 'platinum-hero'
+      : levelNum === 6
+        ? 'diamond'
+        : levelNum >= 8
+          ? 'sovereign'
+          : levelNum <= 2
+            ? 'shield'
+            : 'crest';
+
+  const starPositions =
+    p.stars === 1
+      ? [70]
+      : p.stars === 2
+        ? [62, 78]
+        : p.stars === 3
+          ? [56, 70, 84]
+          : p.stars === 4
+            ? [51, 63, 77, 89]
+            : [46, 58, 70, 82, 94];
 
   return (
     <div
@@ -60,7 +251,7 @@ export const LevelBadge = ({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        filter: showGlow ? `drop-shadow(0 6px 16px ${tierPalette.glow})` : 'none',
+        filter: showGlow ? `drop-shadow(0 8px 18px ${p.glow})` : 'none',
         cursor: onClick ? 'pointer' : 'default',
         transition: 'transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)',
         animation: animated ? 'badgeFloat 3.6s ease-in-out infinite' : 'none',
@@ -68,132 +259,201 @@ export const LevelBadge = ({
       }}
       className={`level-badge-container level-${levelNum} ${className}`}
     >
-      <svg
-        width={dim.w}
-        height={dim.h}
-        viewBox="0 0 120 136"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      <svg width={dim.w} height={dim.h} viewBox="0 0 140 156" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id={rimGradId} x1="15%" y1="5%" x2="85%" y2="95%">
-            <stop offset="0%" stopColor={tierPalette.rim1} />
-            <stop offset="42%" stopColor={tierPalette.rim2} />
-            <stop offset="100%" stopColor={tierPalette.rim3} />
+          {/* Multi-stop 3D Brushed Metal Rim */}
+          <linearGradient id={rimId} x1="12%" y1="4%" x2="88%" y2="96%">
+            <stop offset="0%" stopColor={p.rim[0]} />
+            <stop offset="28%" stopColor={p.rim[1]} />
+            <stop offset="68%" stopColor={p.rim[2]} />
+            <stop offset="100%" stopColor={p.rim[3]} />
           </linearGradient>
 
-          <radialGradient id={coreGradId} cx="50%" cy="35%" r="68%">
-            <stop offset="0%" stopColor={tierPalette.core1} />
-            <stop offset="100%" stopColor={tierPalette.core2} />
+          {/* Left & Right 3D Wing Gradients */}
+          <linearGradient id={wingIdL} x1="0%" y1="10%" x2="100%" y2="90%">
+            <stop offset="0%" stopColor={p.wing[0]} />
+            <stop offset="55%" stopColor={p.wing[1]} />
+            <stop offset="100%" stopColor={p.wing[2]} />
+          </linearGradient>
+          <linearGradient id={wingIdR} x1="100%" y1="10%" x2="0%" y2="90%">
+            <stop offset="0%" stopColor={p.wing[0]} />
+            <stop offset="55%" stopColor={p.wing[1]} />
+            <stop offset="100%" stopColor={p.wing[2]} />
+          </linearGradient>
+
+          {/* Deep Recessed Obsidian Enamel Core */}
+          <radialGradient id={coreId} cx="50%" cy="32%" r="72%">
+            <stop offset="0%" stopColor={p.core[0]} />
+            <stop offset="100%" stopColor={p.core[1]} />
           </radialGradient>
 
-          <linearGradient id={sheenGradId} x1="50%" y1="0%" x2="50%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.24" />
-            <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.04" />
+          {/* Faceted Gem Gradient */}
+          <linearGradient id={gemId} x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stopColor={p.gem[0]} />
+            <stop offset="50%" stopColor={p.gem[1]} />
+            <stop offset="100%" stopColor={p.gem[2]} />
+          </linearGradient>
+
+          {/* Embossed Number Metallic Fill */}
+          <linearGradient id={numId} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor={p.numGrad[0]} />
+            <stop offset="52%" stopColor={p.numGrad[1]} />
+            <stop offset="100%" stopColor={p.numGrad[2]} />
+          </linearGradient>
+
+          {/* Top Glass Specular Glare */}
+          <linearGradient id={glassId} x1="20%" y1="0%" x2="65%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.28" />
+            <stop offset="48%" stopColor="#FFFFFF" stopOpacity="0.06" />
             <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
         </defs>
 
-        {shapeTier === 1 && (
+        {/* ============ PLATINUM CHAMPION (LEVEL 05) HERO 3D CREST ============ */}
+        {variant === 'platinum-hero' && (
           <g>
-            <polygon points="60,12 96,28 106,68 96,108 60,124 24,108 14,68 24,28" fill={`url(#${coreGradId})`} stroke={`url(#${rimGradId})`} strokeWidth="4.5" strokeLinejoin="round" />
-            <polygon points="60,20 89,33 97,68 89,103 60,116 31,103 23,68 31,33" fill="none" stroke={tierPalette.accent} strokeWidth="1.2" strokeOpacity="0.55" />
-            <path d="M 31 33 L 60 20 L 89 33 L 94 56 Q 60 66 26 56 Z" fill={`url(#${sheenGradId})`} />
-            <circle cx="60" cy="20" r="2.5" fill={tierPalette.accent} />
+            {/* Layered 3D Swept Metallic Wings */}
+            <path d="M 28 50 L 4 38 L 14 58 L 6 68 L 18 76 L 12 86 L 28 95 Z" fill={p.depth} transform="translate(0,3)" opacity="0.7" />
+            <path d="M 112 50 L 136 38 L 126 58 L 134 68 L 122 76 L 128 86 L 112 95 Z" fill={p.depth} transform="translate(0,3)" opacity="0.7" />
+
+            <path d="M 28 50 L 4 38 L 14 58 L 6 68 L 18 76 L 12 86 L 28 95 Z" fill={`url(#${wingIdL})`} stroke="#FFFFFF" strokeWidth="0.9" strokeOpacity="0.6" strokeLinejoin="round" />
+            <path d="M 112 50 L 136 38 L 126 58 L 134 68 L 122 76 L 128 86 L 112 95 Z" fill={`url(#${wingIdR})`} stroke="#FFFFFF" strokeWidth="0.9" strokeOpacity="0.6" strokeLinejoin="round" />
+            {/* Gold Wing Accent Blades */}
+            <path d="M 25 58 L 10 52 L 22 66 Z" fill="#FDE68A" opacity="0.85" />
+            <path d="M 115 58 L 130 52 L 118 66 Z" fill="#FDE68A" opacity="0.85" />
+
+            {/* Sovereign Crown Points */}
+            <path d="M 48 26 L 56 10 L 70 18 L 84 10 L 92 26 Z" fill={`url(#${rimId})`} stroke="#FFFFFF" strokeWidth="1" strokeLinejoin="round" />
+
+            {/* 3D Extruded Bottom Depth Bevel */}
+            <polygon points="70,18 116,42 114,104 70,142 26,104 24,42" fill={p.depth} transform="translate(0,5)" />
+
+            {/* Outer Brushed Platinum & Gold Bevel Frame */}
+            <polygon
+              points="70,18 116,42 114,104 70,142 26,104 24,42"
+              fill={`url(#${rimId})`}
+              stroke="#FFFFFF"
+              strokeWidth="1.2"
+              strokeOpacity="0.75"
+              strokeLinejoin="round"
+            />
+
+            {/* Recessed Inner Bevel Shadow */}
+            <polygon points="70,25 109,46 107,100 70,134 33,100 31,46" fill="#080614" />
+
+            {/* Enamel Core Plate */}
+            <polygon
+              points="70,28 106,48 104,98 70,130 36,98 34,48"
+              fill={`url(#${coreId})`}
+              stroke="#FDE68A"
+              strokeWidth="1.4"
+              strokeOpacity="0.75"
+              strokeLinejoin="round"
+            />
+
+            {/* Subtle Etched Tactical Lines */}
+            <path d="M 40 60 L 100 60 M 42 102 L 98 102" stroke="#C084FC" strokeWidth="0.8" strokeOpacity="0.25" />
+
+            {/* Top Glass Specular */}
+            <polygon points="70,28 106,48 105,68 35,68 34,48" fill={`url(#${glassId})`} />
+
+            {/* Faceted Royal Amethyst Crown Jewel */}
+            <polygon points="70,15 78,24 70,34 62,24" fill={`url(#${gemId})`} stroke="#FFFFFF" strokeWidth="1" />
+            <polygon points="70,15 74,24 70,29 66,24" fill="#FFFFFF" opacity="0.45" />
           </g>
         )}
 
-        {shapeTier === 2 && (
+        {/* ============ DIAMOND MASTER (LEVEL 06) 3D FACETED OCTAGON ============ */}
+        {variant === 'diamond' && (
           <g>
-            <path d="M 60 12 L 100 28 C 101 66 92 98 60 124 C 28 98 19 66 20 28 Z" fill={`url(#${coreGradId})`} stroke={`url(#${rimGradId})`} strokeWidth="4.8" strokeLinejoin="round" />
-            <path d="M 60 21 L 91 34 C 92 64 84 91 60 113 C 36 91 28 64 29 34 Z" fill="none" stroke={tierPalette.rim1} strokeWidth="1.2" strokeOpacity="0.45" />
-            <path d="M 29 34 L 60 21 L 91 34 L 91 58 Q 60 68 29 58 Z" fill={`url(#${sheenGradId})`} />
-            <polygon points="60,16 64,23 56,23" fill={tierPalette.rim1} />
+            <path d="M 24 52 L 8 68 L 24 88 Z" fill={`url(#${wingIdL})`} />
+            <path d="M 116 52 L 132 68 L 116 88 Z" fill={`url(#${wingIdR})`} />
+            <polygon points="70,14 112,34 122,74 108,116 70,142 32,116 18,74 28,34" fill={p.depth} transform="translate(0,5)" />
+            <polygon points="70,14 112,34 122,74 108,116 70,142 32,116 18,74 28,34" fill={`url(#${rimId})`} stroke="#FFFFFF" strokeWidth="1.2" strokeOpacity="0.8" strokeLinejoin="round" />
+            <polygon points="70,22 105,39 113,74 101,110 70,133 39,110 27,74 35,39" fill="#040D1B" />
+            <polygon points="70,25 102,41 110,74 99,108 70,129 41,108 30,74 38,41" fill={`url(#${coreId})`} stroke="#67E8F9" strokeWidth="1.3" strokeOpacity="0.7" />
+            <polygon points="70,25 102,41 108,68 32,68 38,41" fill={`url(#${glassId})`} />
+            <polygon points="70,11 78,22 70,31 62,22" fill={`url(#${gemId})`} stroke="#FFFFFF" strokeWidth="1" />
           </g>
         )}
 
-        {shapeTier === 3 && (
+        {/* ============ SOVEREIGN CROWNED WINGED CREST (LEVELS 08–15) ============ */}
+        {variant === 'sovereign' && (
           <g>
-            <path d="M 15 54 L 7 68 L 15 82" stroke={`url(#${rimGradId})`} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 105 54 L 113 68 L 105 82" stroke={`url(#${rimGradId})`} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 60 12 L 99 30 L 94 92 L 60 124 L 26 92 L 21 30 Z" fill={`url(#${coreGradId})`} stroke={`url(#${rimGradId})`} strokeWidth="4.8" strokeLinejoin="round" />
-            <path d="M 60 21 L 90 36 L 86 87 L 60 113 L 34 87 L 30 36 Z" fill="none" stroke={tierPalette.accent} strokeWidth="1.3" strokeOpacity="0.6" />
-            <path d="M 30 36 L 60 21 L 90 36 L 88 58 Q 60 68 32 58 Z" fill={`url(#${sheenGradId})`} />
+            <path d="M 26 48 L 3 38 L 13 62 L 5 76 L 24 92 Z" fill={`url(#${wingIdL})`} stroke="#FFFFFF" strokeWidth="0.8" strokeOpacity="0.5" />
+            <path d="M 114 48 L 137 38 L 127 62 L 135 76 L 116 92 Z" fill={`url(#${wingIdR})`} stroke="#FFFFFF" strokeWidth="0.8" strokeOpacity="0.5" />
+            <path d="M 46 26 L 54 9 L 70 18 L 86 9 L 94 26 Z" fill={`url(#${rimId})`} stroke="#FFFFFF" strokeWidth="1" />
+            <polygon points="70,20 114,42 110,104 70,142 30,104 26,42" fill={p.depth} transform="translate(0,5)" />
+            <polygon points="70,20 114,42 110,104 70,142 30,104 26,42" fill={`url(#${rimId})`} stroke="#FFFFFF" strokeWidth="1.2" strokeOpacity="0.7" strokeLinejoin="round" />
+            <polygon points="70,28 106,47 102,99 70,132 38,99 34,47" fill={`url(#${coreId})`} stroke={p.label} strokeWidth="1.2" strokeOpacity="0.65" />
+            <polygon points="70,28 106,47 104,68 36,68 34,47" fill={`url(#${glassId})`} />
+            <polygon points="70,14 77,23 70,32 63,23" fill={`url(#${gemId})`} stroke="#FFFFFF" strokeWidth="1" />
           </g>
         )}
 
-        {shapeTier === 4 && (
+        {/* ============ 3D SHIELD (LEVELS 01–02) ============ */}
+        {variant === 'shield' && (
           <g>
-            <path d="M 42 22 L 48 10 L 60 17 L 72 10 L 78 22 Z" fill={`url(#${rimGradId})`} stroke="#FFFBEB" strokeWidth="0.9" strokeLinejoin="round" />
-            <path d="M 60 16 L 102 32 C 101 70 90 100 60 125 C 30 100 19 70 18 32 Z" fill={`url(#${coreGradId})`} stroke={`url(#${rimGradId})`} strokeWidth="5" strokeLinejoin="round" />
-            <path d="M 60 24 L 93 38 C 92 69 83 94 60 115 C 37 94 28 69 27 38 Z" fill="none" stroke={tierPalette.accent} strokeWidth="1.3" strokeOpacity="0.6" />
-            <path d="M 27 38 L 60 24 L 93 38 L 91 58 Q 60 68 29 58 Z" fill={`url(#${sheenGradId})`} />
+            <path d="M 70 16 L 114 34 C 115 76 105 112 70 142 C 35 112 25 76 26 34 Z" fill={p.depth} transform="translate(0,5)" />
+            <path d="M 70 16 L 114 34 C 115 76 105 112 70 142 C 35 112 25 76 26 34 Z" fill={`url(#${rimId})`} stroke="#FFFFFF" strokeWidth="1.1" strokeOpacity="0.65" strokeLinejoin="round" />
+            <path d="M 70 25 L 105 40 C 106 74 97 104 70 130 C 43 104 34 74 35 40 Z" fill={`url(#${coreId})`} stroke={p.label} strokeWidth="1.2" strokeOpacity="0.55" />
+            <path d="M 35 40 L 70 25 L 105 40 L 105 66 Q 70 76 35 66 Z" fill={`url(#${glassId})`} />
+            <polygon points="70,19 76,27 70,34 64,27" fill={`url(#${gemId})`} stroke="#FFFFFF" strokeWidth="0.9" />
           </g>
         )}
 
-        {shapeTier === 5 && (
+        {/* ============ 3D CREST (LEVELS 03, 04, 07) ============ */}
+        {variant === 'crest' && (
           <g>
-            <path d="M 18 48 L 4 42 L 10 58 L 2 66 L 14 78 L 20 84 Z" fill={`url(#${rimGradId})`} opacity="0.92" />
-            <path d="M 102 48 L 116 42 L 110 58 L 118 66 L 106 78 L 100 84 Z" fill={`url(#${rimGradId})`} opacity="0.92" />
-            <polygon points="60,11 102,35 102,94 60,124 18,94 18,35" fill={`url(#${coreGradId})`} stroke={`url(#${rimGradId})`} strokeWidth="5.2" strokeLinejoin="round" />
-            <polygon points="60,19 94,39 94,89 60,115 26,89 26,39" fill="none" stroke={tierPalette.labelColor} strokeWidth="1.4" strokeOpacity="0.7" strokeLinejoin="round" />
-            <polygon points="60,19 94,39 94,58 26,58 26,39" fill={`url(#${sheenGradId})`} />
-            <polygon points="60,16 65,23 60,29 55,23" fill={tierPalette.accent} stroke="#FFFBEB" strokeWidth="1" />
+            <path d="M 20 56 L 8 70 L 20 86" stroke={`url(#${wingIdL})`} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 120 56 L 132 70 L 120 86" stroke={`url(#${wingIdR})`} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <polygon points="70,16 114,36 108,104 70,142 32,104 26,36" fill={p.depth} transform="translate(0,5)" />
+            <polygon points="70,16 114,36 108,104 70,142 32,104 26,36" fill={`url(#${rimId})`} stroke="#FFFFFF" strokeWidth="1.1" strokeOpacity="0.7" strokeLinejoin="round" />
+            <polygon points="70,25 105,42 100,99 70,131 40,99 35,42" fill={`url(#${coreId})`} stroke={p.label} strokeWidth="1.2" strokeOpacity="0.6" />
+            <polygon points="70,25 105,42 103,66 37,66 35,42" fill={`url(#${glassId})`} />
+            <polygon points="70,18 76,26 70,33 64,26" fill={`url(#${gemId})`} stroke="#FFFFFF" strokeWidth="0.9" />
           </g>
         )}
 
-        {shapeTier === 6 && (
-          <g>
-            <polygon points="60,10 100,32 106,68 92,104 60,125 28,104 14,68 20,32" fill={`url(#${coreGradId})`} stroke={`url(#${rimGradId})`} strokeWidth="5" strokeLinejoin="round" />
-            <polygon points="60,19 92,37 97,68 85,97 60,115 35,97 23,68 28,37" fill="none" stroke={tierPalette.accent} strokeWidth="1.4" strokeOpacity="0.65" />
-            <polygon points="60,19 92,37 97,58 23,58 28,37" fill={`url(#${sheenGradId})`} />
-            <polygon points="60,16 66,23 60,28 54,23" fill={tierPalette.accent} stroke="#FFFFFF" strokeWidth="1" />
-          </g>
-        )}
-
-        {shapeTier === 7 && (
-          <g>
-            <path d="M 16 44 L 5 52 L 10 74 L 18 82" stroke={`url(#${rimGradId})`} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M 104 44 L 115 52 L 110 74 L 102 82" stroke={`url(#${rimGradId})`} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <polygon points="60,12 101,32 95,94 60,125 25,94 19,32" fill={`url(#${coreGradId})`} stroke={`url(#${rimGradId})`} strokeWidth="5" strokeLinejoin="round" />
-            <polygon points="60,20 92,37 87,89 60,115 33,89 28,37" fill="none" stroke={tierPalette.accent} strokeWidth="1.3" strokeOpacity="0.65" />
-            <polygon points="60,20 92,37 90,57 30,57 28,37" fill={`url(#${sheenGradId})`} />
-            <circle cx="60" cy="24" r="2.8" fill={tierPalette.accent} />
-          </g>
-        )}
-
-        {shapeTier === 8 && (
-          <g>
-            <path d="M 38 24 L 46 8 L 60 16 L 74 8 L 82 24 Z" fill={`url(#${rimGradId})`} stroke="#FFFBEB" strokeWidth="1.1" strokeLinejoin="round" />
-            <circle cx="60" cy="10" r="3" fill={tierPalette.accent} stroke="#FFFBEB" strokeWidth="1" />
-            <path d="M 17 48 L 3 40 L 9 60 L 2 70 L 16 84 Z" fill={`url(#${rimGradId})`} />
-            <path d="M 103 48 L 117 40 L 111 60 L 118 70 L 104 84 Z" fill={`url(#${rimGradId})`} />
-            <polygon points="60,18 100,38 96,95 60,125 24,95 20,38" fill={`url(#${coreGradId})`} stroke={`url(#${rimGradId})`} strokeWidth="5.2" strokeLinejoin="round" />
-            <polygon points="60,25 91,42 88,90 60,115 32,90 29,42" fill="none" stroke={tierPalette.labelColor} strokeWidth="1.4" strokeOpacity="0.7" />
-            <polygon points="60,25 91,42 90,60 30,60 29,42" fill={`url(#${sheenGradId})`} />
-          </g>
-        )}
-
+        {/* ============ 3D EMBOSSED TYPOGRAPHY ============ */}
         <text
-          x="60"
-          y="50"
-          fill={tierPalette.labelColor}
-          fontSize="8.5"
-          fontWeight="800"
-          letterSpacing="2.4"
+          x="70"
+          y="58"
+          fill={p.label}
+          fontSize="9"
+          fontWeight="900"
+          letterSpacing="2.8"
           textAnchor="middle"
           fontFamily="'Outfit', sans-serif"
         >
           LEVEL
         </text>
 
+        {/* Shadow layer for embossed depth */}
         <text
-          x="60"
-          y="83"
-          fill={tierPalette.numColor}
-          fontSize="35"
+          x="70"
+          y="99"
+          fill="#000000"
+          fillOpacity="0.65"
+          fontSize="41"
           fontWeight="900"
-          letterSpacing="-1"
+          letterSpacing="-1.5"
+          textAnchor="middle"
+          fontFamily="'Outfit', sans-serif"
+          transform="translate(0, 2.5)"
+          style={{ fontVariantNumeric: 'tabular-nums' }}
+        >
+          {numStr}
+        </text>
+
+        {/* Main metallic number face */}
+        <text
+          x="70"
+          y="99"
+          fill={`url(#${numId})`}
+          fontSize="41"
+          fontWeight="900"
+          letterSpacing="-1.5"
           textAnchor="middle"
           fontFamily="'Outfit', sans-serif"
           style={{ fontVariantNumeric: 'tabular-nums' }}
@@ -201,23 +461,16 @@ export const LevelBadge = ({
           {numStr}
         </text>
 
-        {levelNum >= 3 && (
-          <g opacity="0.9">
-            <circle cx="60" cy={starY} r="2.2" fill={tierPalette.rim1} />
-            {levelNum >= 5 && (
-              <>
-                <circle cx="51" cy={starY - 1} r="1.6" fill={tierPalette.accent} />
-                <circle cx="69" cy={starY - 1} r="1.6" fill={tierPalette.accent} />
-              </>
-            )}
-            {levelNum >= 7 && (
-              <>
-                <circle cx="43" cy={starY - 3} r="1.3" fill={tierPalette.rim1} opacity="0.7" />
-                <circle cx="77" cy={starY - 3} r="1.3" fill={tierPalette.rim1} opacity="0.7" />
-              </>
-            )}
-          </g>
-        )}
+        {/* Bottom 3D Star Pips */}
+        <g>
+          {starPositions.map((cx, i) => (
+            <polygon
+              key={i}
+              points={`${cx},111 ${cx + 2.2},114.5 ${cx},118 ${cx - 2.2},114.5`}
+              fill={i === Math.floor(starPositions.length / 2) ? p.rim[0] : p.gem[1]}
+            />
+          ))}
+        </g>
       </svg>
     </div>
   );

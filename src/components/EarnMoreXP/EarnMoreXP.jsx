@@ -115,38 +115,20 @@ export const EarnMoreXP = ({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div className="hide-on-xs" style={{ flexShrink: 0 }}>
-            <WalletCoinFlowIllustration size={52} />
+            <WalletCoinFlowIllustration size={46} />
           </div>
-          <div>
-            <h2
-              style={{
-                fontFamily: "'Outfit', sans-serif",
-                fontSize: 'clamp(1.12rem, 3.5vw, 1.32rem)',
-                fontWeight: 900,
-                color: '#FFFFFF',
-                margin: 0,
-                letterSpacing: '-0.2px'
-              }}
-            >
-              Earn More XP & Rewards
-            </h2>
-            <p style={{ color: '#94A3B8', fontSize: '0.76rem', margin: '2px 0 0' }}>
-              Actionable channels to accelerate progress toward Level {String(userData?.nextLevel || 6).padStart(2, '0')}.
-            </p>
-          </div>
-        </div>
-        <div
-          style={{
-            background: 'rgba(245, 158, 11, 0.1)',
-            border: '1px solid rgba(245, 158, 11, 0.25)',
-            borderRadius: '12px',
-            padding: '6px 12px',
-            fontSize: '0.74rem',
-            fontWeight: 800,
-            color: '#FDE68A'
-          }}
-        >
-          Keep going! You&apos;re doing great!
+          <h2
+            style={{
+              fontFamily: "'Outfit', sans-serif",
+              fontSize: 'clamp(1.12rem, 3.5vw, 1.32rem)',
+              fontWeight: 900,
+              color: '#FFFFFF',
+              margin: 0,
+              letterSpacing: '-0.2px'
+            }}
+          >
+            Earn More XP
+          </h2>
         </div>
       </div>
 

@@ -22,15 +22,12 @@ import { GemCrystal } from '../../components/Badges/GemCrystal';
 import { soundEffects } from '../../utils/audio';
 
 import {
-  Sparkles,
   Volume2,
   VolumeX,
   Gamepad2,
   Zap,
   CheckCircle2,
   Flame,
-  ArrowRight,
-  Compass,
   Award,
   Gift,
   Trophy,
@@ -158,8 +155,6 @@ export const LevelDashboard = () => {
 
   const currentTierInfo =
     levelRoadmap.find((l) => l.level === userData.currentLevel) || levelRoadmap[4];
-  const progressPercent = Math.min(100, Math.round((userData.currentXP / userData.requiredXP) * 100));
-  const xpRemaining = Math.max(0, userData.requiredXP - userData.currentXP);
   const activeAvatar = avatarOptions.find((a) => a.id === userData.avatarId) || avatarOptions[0];
 
   const desktopTabs = [
@@ -169,14 +164,6 @@ export const LevelDashboard = () => {
     { id: 'earn', label: 'Earn & Activity', icon: Zap },
     { id: 'badges', label: `Badges (${unlockedBadgeIds.length}/${achievementBadges.length})`, icon: Award },
     { id: 'rewards', label: 'Rewards', icon: Gift },
-    { id: 'ranks', label: 'Ranks', icon: Trophy }
-  ];
-
-  const mobileTabs = [
-    { id: 'overview', label: 'Overview', icon: Home },
-    { id: 'games', label: 'Games', icon: Gamepad2 },
-    { id: 'roadmap', label: 'Roadmap', icon: Map },
-    { id: 'earn', label: 'Earn', icon: Zap },
     { id: 'ranks', label: 'Ranks', icon: Trophy }
   ];
 
@@ -453,54 +440,15 @@ export const LevelDashboard = () => {
       </header>
 
       {/* ========================================================
-          2. MAIN SINGLE-FOCUS BODY
+          2. MAIN DASHBOARD BODY
           ======================================================== */}
       <main className="dashboard-main-container">
-        {/* Clean 1-Line Section Tabs on Mobile & Tablet */}
-        <div className="mobile-section-tabs" role="tablist" aria-label="Dashboard Sections">
-          {mobileTabs.map((tab) => {
-            const Icon = tab.icon;
-            const active = activeView === tab.id;
-            return (
-              <button
-                key={tab.id}
-                role="tab"
-                aria-selected={active}
-                onClick={() => switchView(tab.id)}
-                style={{
-                  background: active
-                    ? 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)'
-                    : 'rgba(255, 255, 255, 0.05)',
-                  border: active ? '1px solid #FBBF24' : '1px solid rgba(255, 255, 255, 0.1)',
-                  color: active ? '#161827' : '#CBD5E1',
-                  borderRadius: '999px',
-                  padding: '6px 12px',
-                  fontSize: '0.74rem',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  whiteSpace: 'nowrap',
-                  flexShrink: 0
-                }}
-              >
-                <Icon size={13} />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
         {isLoading ? (
           <LoadingSkeleton />
         ) : error ? (
           <ErrorState message={error} onRetry={retryLoad} />
         ) : (
           <AnimatePresence mode="wait">
-            {/* ====================================================
-                VIEW 1: CLEAN OVERVIEW (Page 33 Focused Dashboard)
-                ==================================================== */}
             {activeView === 'overview' && (
               <motion.div
                 key="overview-view"
@@ -509,42 +457,12 @@ export const LevelDashboard = () => {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
               >
-                {/* Clean Stacked Greeting (Zero Overlap on Any Screen Size) */}
+                {/* Clean Greeting */}
                 <div style={{ marginBottom: '16px' }}>
-                  <div
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      background: 'rgba(245, 158, 11, 0.12)',
-                      border: '1px solid rgba(245, 158, 11, 0.34)',
-                      padding: '3px 10px',
-                      borderRadius: '8px',
-                      marginBottom: '8px',
-                      maxWidth: '100%'
-                    }}
-                  >
-                    <Sparkles size={11} color="#FBBF24" style={{ flexShrink: 0 }} />
-                    <span
-                      style={{
-                        fontSize: '0.64rem',
-                        fontWeight: 800,
-                        color: '#FBBF24',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.45px',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis'
-                      }}
-                    >
-                      {currentTierInfo.name.toUpperCase()} • LEVEL {String(userData.currentLevel).padStart(2, '0')}
-                    </span>
-                  </div>
-
                   <h1
                     style={{
                       fontFamily: "'Outfit', sans-serif",
-                      fontSize: 'clamp(1.3rem, 4.5vw, 1.9rem)',
+                      fontSize: 'clamp(1.32rem, 4.5vw, 1.9rem)',
                       fontWeight: 900,
                       color: '#FFFFFF',
                       margin: 0,
@@ -554,13 +472,12 @@ export const LevelDashboard = () => {
                   >
                     {timeGreeting.text}, {userData.name}! {timeGreeting.icon}
                   </h1>
-
-                  <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '4px 0 0', lineHeight: 1.45 }}>
-                    {timeGreeting.subtitle}
+                  <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '4px 0 0', lineHeight: 1.4 }}>
+                    Level {String(userData.currentLevel).padStart(2, '0')} • {currentTierInfo.name}
                   </p>
                 </div>
 
-                {/* Page 33 Clean 3-Tile Single-Row Today's Boost */}
+                {/* Clean 3-Tile Today's Boost */}
                 <div className="boost-row-3" aria-label="Today's Boost">
                   <div className="boost-tile">
                     <div
@@ -569,7 +486,6 @@ export const LevelDashboard = () => {
                         height: '32px',
                         borderRadius: '10px',
                         background: 'rgba(168, 85, 247, 0.16)',
-                        border: '1px solid rgba(168, 85, 247, 0.36)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -596,7 +512,6 @@ export const LevelDashboard = () => {
                         height: '32px',
                         borderRadius: '10px',
                         background: 'rgba(56, 189, 248, 0.16)',
-                        border: '1px solid rgba(56, 189, 248, 0.36)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -623,7 +538,6 @@ export const LevelDashboard = () => {
                         height: '32px',
                         borderRadius: '10px',
                         background: 'rgba(249, 115, 22, 0.16)',
-                        border: '1px solid rgba(249, 115, 22, 0.36)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -644,129 +558,29 @@ export const LevelDashboard = () => {
                   </div>
                 </div>
 
-                {/* Master Progression Deck */}
-                <section aria-label="Level Status and Next Reward Vault" className="progression-deck-wrapper">
-                  <div className="progression-conduit-bar">
-                    <div className="progression-conduit-line" />
-                    <Sparkles size={12} color="#FBBF24" style={{ zIndex: 1, flexShrink: 0 }} />
-                    <span className="tabular-nums" style={{ fontSize: '0.68rem', fontWeight: 800, color: '#FDE68A', zIndex: 1, letterSpacing: '0.25px' }}>
-                      {progressPercent}% COMPLETE • {xpRemaining.toLocaleString()} XP TO LVL{' '}
-                      {String(userData.nextLevel).padStart(2, '0')} VAULT
-                    </span>
-                    <ArrowRight size={12} color="#C084FC" style={{ zIndex: 1, flexShrink: 0 }} />
-                  </div>
+                {/* Clean 2-Column Hero & Next Reward */}
+                <section aria-label="Level Status and Next Reward Vault" className="responsive-hero-grid section-spacer">
+                  <LevelHero
+                    userData={userData}
+                    currentTierInfo={currentTierInfo}
+                    activeBooster={activeBooster}
+                    onOpenLevelInfo={() => setLevelInfoModal({ isOpen: true, type: 'level' })}
+                    onTriggerLevelUp={() => {
+                      setPendingLevelUp(null);
+                      setIsLevelUpModalOpen(true);
+                    }}
+                  />
 
-                  <div className="responsive-hero-grid">
-                    <LevelHero
-                      userData={userData}
-                      currentTierInfo={currentTierInfo}
-                      activeBooster={activeBooster}
-                      onOpenLevelInfo={() => setLevelInfoModal({ isOpen: true, type: 'level' })}
-                      onTriggerLevelUp={() => {
-                        setPendingLevelUp(null);
-                        setIsLevelUpModalOpen(true);
-                      }}
-                    />
-
-                    <NextLevelRewardCard
-                      rewardData={userData.nextLevelReward}
-                      nextLevel={userData.nextLevel}
-                      requiredXP={userData.requiredXP}
-                      currentXP={userData.currentXP}
-                      onOpenRewardInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
-                    />
-                  </div>
-
-                  {/* Clean Next Action Accelerator */}
-                  <div className="accelerator-banner">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: '1 1 220px' }}>
-                      <div
-                        style={{
-                          width: '32px',
-                          height: '32px',
-                          borderRadius: '10px',
-                          background: 'rgba(245, 158, 11, 0.18)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: '#FBBF24',
-                          flexShrink: 0
-                        }}
-                      >
-                        <Compass size={17} />
-                      </div>
-                      <div style={{ fontSize: '0.78rem', lineHeight: 1.38 }}>
-                        <strong style={{ color: '#FFFFFF' }}>Recommended:</strong>{' '}
-                        <span style={{ color: '#CBD5E1' }}>
-                          {xpRemaining.toLocaleString()} XP left for {userData.nextLevelReward?.badgeName || `Level 0${userData.nextLevel}`}.
-                        </span>
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', width: '100%', maxWidth: 'fit-content' }}>
-                      <button
-                        onClick={() => launchArcadeGame('catcher')}
-                        style={{
-                          background: 'var(--gold-sheen)',
-                          color: '#161827',
-                          border: 'none',
-                          borderRadius: '999px',
-                          padding: '8px 14px',
-                          fontSize: '0.76rem',
-                          fontWeight: 900,
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px'
-                        }}
-                      >
-                        <Gamepad2 size={14} /> Open Games
-                      </button>
-                      <button
-                        onClick={() => switchView('roadmap')}
-                        style={{
-                          background: 'rgba(255,255,255,0.08)',
-                          color: '#FFFFFF',
-                          border: '1px solid rgba(255,255,255,0.16)',
-                          borderRadius: '999px',
-                          padding: '8px 14px',
-                          fontSize: '0.76rem',
-                          fontWeight: 800,
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px'
-                        }}
-                      >
-                        <span>15-Tier Roadmap</span>
-                        <ArrowRight size={13} />
-                      </button>
-                      <button
-                        onClick={() => {
-                          setPendingLevelUp(null);
-                          setIsLevelUpModalOpen(true);
-                        }}
-                        style={{
-                          background: 'rgba(168,85,247,0.18)',
-                          color: '#E9D5FF',
-                          border: '1px solid rgba(168,85,247,0.38)',
-                          borderRadius: '999px',
-                          padding: '8px 14px',
-                          fontSize: '0.76rem',
-                          fontWeight: 800,
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px'
-                        }}
-                      >
-                        <Sparkles size={13} /> Level-Up Preview
-                      </button>
-                    </div>
-                  </div>
+                  <NextLevelRewardCard
+                    rewardData={userData.nextLevelReward}
+                    nextLevel={userData.nextLevel}
+                    requiredXP={userData.requiredXP}
+                    currentXP={userData.currentXP}
+                    onOpenRewardInfo={() => setLevelInfoModal({ isOpen: true, type: 'reward' })}
+                  />
                 </section>
 
-                {/* Full Dashboard Composition on both Mobile & Desktop (Roadmap -> Arcade + Activity -> Earn More) */}
+                {/* 15-Tier Progression Roadmap */}
                 <section id="progression" aria-label="Progression Journey Roadmap" className="section-spacer">
                   <LevelRoadmap
                     levels={levelRoadmap}
@@ -775,6 +589,7 @@ export const LevelDashboard = () => {
                   />
                 </section>
 
+                {/* Play & Earn Arcade + Recent Activity */}
                 <section
                   id="arcade"
                   aria-label="Play and Earn Arcade and Recent Activity"
@@ -791,49 +606,23 @@ export const LevelDashboard = () => {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: '#0F172A',
-                          boxShadow: '0 4px 12px rgba(56, 189, 248, 0.35)'
+                          color: '#0F172A'
                         }}
                       >
                         <Gamepad2 size={17} />
                       </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                          <h2
-                            style={{
-                              fontFamily: "'Outfit', sans-serif",
-                              fontSize: 'clamp(1.12rem, 3.5vw, 1.32rem)',
-                              fontWeight: 900,
-                              color: '#FFFFFF',
-                              margin: 0,
-                              letterSpacing: '-0.2px'
-                            }}
-                          >
-                            Play & Earn Arcade
-                          </h2>
-                          <span
-                            style={{
-                              fontSize: '0.62rem',
-                              fontWeight: 900,
-                              color: '#7DD3FC',
-                              background: 'rgba(56, 189, 248, 0.14)',
-                              border: '1px solid rgba(56, 189, 248, 0.35)',
-                              padding: '2px 7px',
-                              borderRadius: '6px',
-                              letterSpacing: '0.6px',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px'
-                            }}
-                          >
-                            <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#38BDF8', boxShadow: '0 0 6px #38BDF8' }} />
-                            4 SKILL GAMES
-                          </span>
-                        </div>
-                        <p style={{ color: '#94A3B8', fontSize: '0.76rem', margin: '2px 0 0' }}>
-                          XP Catcher, Memory Match, Reaction Speed & Reflex Sprint.
-                        </p>
-                      </div>
+                      <h2
+                        style={{
+                          fontFamily: "'Outfit', sans-serif",
+                          fontSize: 'clamp(1.12rem, 3.5vw, 1.32rem)',
+                          fontWeight: 900,
+                          color: '#FFFFFF',
+                          margin: 0,
+                          letterSpacing: '-0.2px'
+                        }}
+                      >
+                        Play &amp; Earn Arcade
+                      </h2>
                     </div>
 
                     <GameContainer

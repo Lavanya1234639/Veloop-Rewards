@@ -868,3 +868,17 @@ html, body {
   box-shadow: 0 0 10px var(--accent-color, #f59e0b);
 }
 
+/* Hide Netlify injected floating drawer/badge so it never overlaps bottom navigation */
+[data-netlify-badge],
+#netlify-badge,
+.netlify-badge,
+#__netlify-drawer,
+[id*='netlify-drawer'],
+[class*='netlify-drawer'],
+a[href*='netlify.com'][style*='position: fixed'],
+div[style*='position: fixed'][style*='z-index'] iframe[src*='netlify'] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+

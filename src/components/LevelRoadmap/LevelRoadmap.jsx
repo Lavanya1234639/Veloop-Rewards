@@ -107,21 +107,14 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
               <span
                 className="tabular-nums"
                 style={{
-                  fontSize: '0.7rem',
+                  fontSize: '0.72rem',
                   fontWeight: 800,
-                  color: '#FDE68A',
-                  background: 'rgba(245, 158, 11, 0.14)',
-                  border: '1px solid rgba(245, 158, 11, 0.3)',
-                  padding: '2px 8px',
-                  borderRadius: '999px'
+                  color: '#FDE68A'
                 }}
               >
-                {unlockedCount} / {totalCount} Unlocked
+                {unlockedCount} / {totalCount}
               </span>
             </div>
-            <p style={{ color: '#94A3B8', fontSize: '0.76rem', margin: '2px 0 0' }}>
-              Click any rank card to inspect its tier perks and unlock rewards.
-            </p>
           </div>
         </div>
 
@@ -359,12 +352,7 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5, currentXP = 6420 }
                 }}
               >
                 {isCurrent && (
-                  <>
-                    <span className="hud-corner-tl" aria-hidden="true" />
-                    <span className="hud-corner-tr" aria-hidden="true" />
-                    <span className="hud-corner-bl" aria-hidden="true" />
-                    <span className="hud-corner-br" aria-hidden="true" />
-                  </>
+                  <span style={{ position: 'absolute', inset: 0, borderRadius: '18px', boxShadow: 'inset 0 0 24px rgba(245, 158, 11, 0.12)', pointerEvents: 'none' }} aria-hidden="true" />
                 )}
                 {/* Status Badge */}
                 <div style={{ marginBottom: '6px' }}>

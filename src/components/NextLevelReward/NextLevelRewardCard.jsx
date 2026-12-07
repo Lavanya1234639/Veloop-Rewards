@@ -16,7 +16,7 @@ export const NextLevelRewardCard = ({
   const veAmount = rewardData?.veAmount ?? 500;
   const gemsAmount = rewardData?.gemsAmount ?? 25;
   const spinsAmount = rewardData?.spins ?? 2;
-  const vaultTitle = rewardData?.title || `Level ${String(nextLevel).padStart(2, '0')} Diamond Vault`;
+  const vaultTitle = rewardData?.badgeName ? `${rewardData.badgeName} Vault` : (rewardData?.title || `Level ${String(nextLevel).padStart(2, '0')} Vault`);
   const perks = rewardData?.perks || [
     'Higher daily XP earning ceiling',
     'Exclusive weekly Diamond cup access',
@@ -24,17 +24,16 @@ export const NextLevelRewardCard = ({
   ];
 
   const progressPercent = Math.min(100, Math.round((currentXP / requiredXP) * 100));
-  const xpRemaining = Math.max(0, requiredXP - currentXP);
 
   return (
     <>
       <div
-        className="responsive-card hud-frame-card"
+        className="responsive-card"
         style={{
-          background: 'linear-gradient(150deg, rgba(38, 28, 72, 0.9) 0%, rgba(18, 20, 39, 0.98) 100%)',
-          border: '1px solid rgba(168, 85, 247, 0.42)',
+          background: 'linear-gradient(155deg, rgba(36, 28, 68, 0.88) 0%, rgba(18, 20, 39, 0.98) 100%)',
+          border: '1px solid rgba(168, 85, 247, 0.28)',
           borderRadius: '22px',
-          boxShadow: '0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+          boxShadow: '0 16px 38px rgba(0, 0, 0, 0.45)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -42,51 +41,31 @@ export const NextLevelRewardCard = ({
           boxSizing: 'border-box'
         }}
       >
-        <span className="hud-corner-tl" aria-hidden="true" />
-        <span className="hud-corner-tr" aria-hidden="true" />
-        <span className="hud-corner-bl" aria-hidden="true" />
-        <span className="hud-corner-br" aria-hidden="true" />
-        {/* Top Row: Locked Tag + Threshold */}
+        {/* Clean Header */}
         <div
           style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: '8px',
-            flexWrap: 'wrap',
             marginBottom: '12px'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span
-              style={{
-                background: 'rgba(168, 85, 247, 0.2)',
-                border: '1px solid rgba(168, 85, 247, 0.42)',
-                color: '#D8B4FE',
-                fontSize: '0.66rem',
-                fontWeight: 800,
-                letterSpacing: '0.5px',
-                padding: '3px 8px',
-                borderRadius: '7px',
-                textTransform: 'uppercase',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <Lock size={10} /> UPCOMING VAULT
+            <Lock size={13} color="#C084FC" />
+            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#D8B4FE' }}>
+              Next Level Reward
             </span>
             <button
               onClick={onOpenRewardInfo}
               style={{
                 background: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                border: 'none',
                 borderRadius: '50%',
                 color: '#94A3B8',
                 cursor: 'pointer',
-                width: '22px',
-                height: '22px',
+                width: '21px',
+                height: '21px',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -98,91 +77,72 @@ export const NextLevelRewardCard = ({
             </button>
           </div>
 
-          <span
-            className="tabular-nums"
-            style={{
-              fontSize: '0.72rem',
-              color: '#C084FC',
-              fontWeight: 800,
-              background: 'rgba(168, 85, 247, 0.12)',
-              padding: '3px 9px',
-              borderRadius: '8px',
-              border: '1px solid rgba(168, 85, 247, 0.28)',
-              whiteSpace: 'nowrap'
-            }}
-          >
-            Unlocks at {requiredXP.toLocaleString()} XP
+          <span className="tabular-nums" style={{ fontSize: '0.76rem', color: '#94A3B8', fontWeight: 700 }}>
+            Level {String(nextLevel).padStart(2, '0')}
           </span>
         </div>
 
-        {/* Center Content: Title + Reward Chips + Animated Chest */}
+        {/* Center Content: Title + Compact Reward Assets + 3D Chest */}
         <div className="reward-center-row">
-          <div style={{ flex: 1, minWidth: 0, width: '100%' }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <h3
               style={{
                 fontFamily: "'Outfit', sans-serif",
-                fontSize: 'clamp(1.12rem, 3.6vw, 1.32rem)',
+                fontSize: 'clamp(1.12rem, 3.6vw, 1.3rem)',
                 fontWeight: 900,
                 color: '#FFFFFF',
-                margin: '0 0 4px',
+                margin: '0 0 10px',
                 letterSpacing: '-0.2px'
               }}
             >
-              Level {String(nextLevel).padStart(2, '0')} {rewardData?.badgeName ? `${rewardData.badgeName} Vault` : vaultTitle}
+              {vaultTitle}
             </h3>
 
-            <p style={{ color: '#94A3B8', fontSize: '0.78rem', margin: '0 0 11px', lineHeight: 1.4 }}>
-              Guaranteed bundle credited upon reaching Level {String(nextLevel).padStart(2, '0')}.
-            </p>
-
-            {/* Reward Pills */}
+            {/* Clean Icon + Amount Chips */}
             <div className="reward-pills-row">
               <div
                 style={{
-                  background: 'rgba(245, 158, 11, 0.13)',
-                  border: '1px solid rgba(245, 158, 11, 0.36)',
-                  borderRadius: '8px',
-                  padding: '3px 7px',
-                  fontSize: '0.69rem',
+                  background: 'rgba(245, 158, 11, 0.12)',
+                  borderRadius: '10px',
+                  padding: '5px 9px',
+                  fontSize: '0.76rem',
                   fontWeight: 800,
                   color: '#FDE68A',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '4px',
+                  gap: '5px',
                   whiteSpace: 'nowrap'
                 }}
               >
-                <VECoin size={12} glow={false} />
-                <span>+{veAmount.toLocaleString()} VEs</span>
+                <VECoin size={14} glow={false} />
+                <span>+{veAmount.toLocaleString()}</span>
               </div>
 
               <div
                 style={{
-                  background: 'rgba(168, 85, 247, 0.13)',
-                  border: '1px solid rgba(168, 85, 247, 0.36)',
-                  borderRadius: '8px',
-                  padding: '3px 7px',
-                  fontSize: '0.69rem',
+                  background: 'rgba(168, 85, 247, 0.14)',
+                  borderRadius: '10px',
+                  padding: '5px 9px',
+                  fontSize: '0.76rem',
                   fontWeight: 800,
                   color: '#E9D5FF',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '4px',
+                  gap: '5px',
                   whiteSpace: 'nowrap'
                 }}
               >
-                <GemCrystal size={12} variant="amethyst" glow={false} />
-                <span>+{gemsAmount} Gems</span>
+                <GemCrystal size={13} variant="amethyst" glow={false} />
+                <span>+{gemsAmount}</span>
               </div>
 
               {spinsAmount > 0 && (
                 <div
                   style={{
                     background: 'rgba(56, 189, 248, 0.12)',
-                    border: '1px solid rgba(56, 189, 248, 0.34)',
-                    borderRadius: '8px',
-                    padding: '3px 7px',
-                    fontSize: '0.69rem',
+                    borderRadius: '10px',
+                    padding: '5px 9px',
+                    fontSize: '0.76rem',
                     fontWeight: 800,
                     color: '#BAE6FD',
                     display: 'inline-flex',
@@ -191,7 +151,7 @@ export const NextLevelRewardCard = ({
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  <Sparkles size={10} />
+                  <Sparkles size={11} />
                   <span>{spinsAmount} Spins</span>
                 </div>
               )}
@@ -208,31 +168,19 @@ export const NextLevelRewardCard = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '6px'
+              padding: '4px'
             }}
-            title="Click to inspect vault"
+            title="Inspect Vault"
           >
-            <div
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                inset: '-4px',
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, rgba(245, 158, 11, 0.14) 55%, transparent 72%)',
-                filter: 'blur(8px)',
-                animation: 'pulseHalo 3.5s ease-in-out infinite',
-                pointerEvents: 'none'
-              }}
-            />
-            <RewardChest size={86} animated={true} />
+            <RewardChest size={84} animated={true} />
           </div>
         </div>
 
-        {/* Bottom Unlock Progress & Inspect CTA */}
-        <div style={{ paddingTop: '10px', borderTop: '1px solid rgba(255, 255, 255, 0.08)', position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px' }}>
-            <span className="tabular-nums" style={{ fontSize: '0.71rem', color: '#94A3B8', fontWeight: 700, letterSpacing: '0.3px' }}>
-              VAULT DECRYPTION: <strong style={{ color: '#E9D5FF' }}>{progressPercent}%</strong> ({xpRemaining.toLocaleString()} XP left)
+        {/* Bottom Progress & Inspect CTA */}
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '7px', gap: '8px' }}>
+            <span className="tabular-nums" style={{ fontSize: '0.74rem', color: '#94A3B8', fontWeight: 700 }}>
+              {progressPercent}% Unlocked
             </span>
             <button
               onClick={() => setShowDrawer(true)}
@@ -240,7 +188,7 @@ export const NextLevelRewardCard = ({
                 background: 'none',
                 border: 'none',
                 color: '#FBBF24',
-                fontSize: '0.76rem',
+                fontSize: '0.78rem',
                 fontWeight: 800,
                 cursor: 'pointer',
                 padding: 0,
@@ -254,7 +202,7 @@ export const NextLevelRewardCard = ({
               <ChevronRight size={14} />
             </button>
           </div>
-          <div style={{ width: '100%', height: '5px', borderRadius: '999px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+          <div style={{ width: '100%', height: '6px', borderRadius: '999px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
             <div
               style={{
                 width: `${progressPercent}%`,
@@ -288,14 +236,14 @@ export const NextLevelRewardCard = ({
           <div
             style={{
               width: '100%',
-              maxWidth: '410px',
+              maxWidth: '400px',
               maxHeight: '90vh',
               overflowY: 'auto',
               backgroundColor: '#161827',
               border: '1px solid rgba(168, 85, 247, 0.45)',
               borderRadius: '24px',
               padding: '24px 20px',
-              boxShadow: '0 25px 60px rgba(0,0,0,0.85), 0 0 40px rgba(168, 85, 247, 0.24)',
+              boxShadow: '0 25px 60px rgba(0,0,0,0.85)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -334,42 +282,30 @@ export const NextLevelRewardCard = ({
               Level {String(nextLevel).padStart(2, '0')} Reward Vault
             </h3>
             <p style={{ color: '#94A3B8', fontSize: '0.82rem', margin: '0 0 18px', lineHeight: 1.45 }}>
-              Reach {requiredXP.toLocaleString()} XP to unlock and credit this reward bundle to your account.
+              Unlocks automatically at {requiredXP.toLocaleString()} XP.
             </p>
 
             <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px', textAlign: 'left' }}>
-              <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: '12px', padding: '10px 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <VECoin size={22} />
-                <div>
-                  <div style={{ fontWeight: 800, color: '#FDE68A', fontSize: '0.9rem' }}>+{veAmount.toLocaleString()} VEs</div>
-                  <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Redeemable across VELOOP vouchers and gift cards</div>
-                </div>
+                <div style={{ fontWeight: 800, color: '#FDE68A', fontSize: '0.9rem' }}>+{veAmount.toLocaleString()} VEs</div>
               </div>
 
-              <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: '12px', padding: '10px 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <GemCrystal size={20} variant="amethyst" />
-                <div>
-                  <div style={{ fontWeight: 800, color: '#E9D5FF', fontSize: '0.9rem' }}>+{gemsAmount} Premium Gems</div>
-                  <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Priority entry to weekly tournament prize pools</div>
-                </div>
+                <div style={{ fontWeight: 800, color: '#E9D5FF', fontSize: '0.9rem' }}>+{gemsAmount} Premium Gems</div>
               </div>
 
               {spinsAmount > 0 && (
-                <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', padding: '10px 12px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: '12px', padding: '10px 12px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Sparkles size={18} color="#38BDF8" />
-                  <div>
-                    <div style={{ fontWeight: 800, color: '#38BDF8', fontSize: '0.9rem' }}>{spinsAmount} Bonus Wheel Spins</div>
-                    <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Guaranteed XP or multiplier drop spins</div>
-                  </div>
+                  <div style={{ fontWeight: 800, color: '#38BDF8', fontSize: '0.9rem' }}>{spinsAmount} Bonus Wheel Spins</div>
                 </div>
               )}
             </div>
 
             {perks.length > 0 && (
-              <div style={{ width: '100%', background: 'rgba(16, 185, 129, 0.06)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: '14px', padding: '12px', marginBottom: '18px', textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ fontSize: '0.7rem', color: '#34D399', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  Tier Perks Included
-                </div>
+              <div style={{ width: '100%', background: 'rgba(16, 185, 129, 0.06)', borderRadius: '14px', padding: '12px', marginBottom: '18px', textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {perks.map((p, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '0.76rem', color: '#CBD5E1' }}>
                     <CheckCircle2 size={13} color="#10B981" style={{ marginTop: '2px', flexShrink: 0 }} />
