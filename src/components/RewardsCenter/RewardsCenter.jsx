@@ -236,50 +236,98 @@ export const RewardsCenter = ({
       </div>
 
       {/* Vaults & Collectibles Redemption Grid (Claimable Once) */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '12px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '14px' }}>
         {rewardCatalog.map((item, idx) => {
           const isClaimed = claimedRewardIds.includes(item.id);
           const lockedByLevel = item.minLevelRequired && userData.currentLevel < item.minLevelRequired;
+          const isVault = item.category === 'Mystery Vault';
+          const isGemItem = item.costType === 'Gems';
+
+          const statusMeta = isClaimed
+            ? { label: 'CLAIMED', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.4)', color: '#34D399' }
+            : lockedByLevel
+              ? { label: `LOCKED · LVL ${String(item.minLevelRequired).padStart(2, '0')}`, bg: 'rgba(148, 163, 184, 0.12)', border: 'rgba(148, 163, 184, 0.25)', color: '#94A3B8' }
+              : { label: 'AVAILABLE', bg: 'rgba(250, 204, 21, 0.14)', border: 'rgba(250, 204, 21, 0.35)', color: '#FDE68A' };
+
+          const cardBackground = isClaimed
+            ? 'linear-gradient(155deg, rgba(16, 40, 38, 0.85) 0%, rgba(15, 20, 34, 0.98) 100%)'
+            : lockedByLevel
+              ? 'linear-gradient(155deg, rgba(22, 25, 40, 0.78) 0%, rgba(14, 16, 28, 0.96) 100%)'
+              : isVault
+                ? 'radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 62%), linear-gradient(155deg, rgba(31, 34, 58, 0.94) 0%, rgba(16, 19, 34, 0.98) 100%)'
+                : isGemItem
+                  ? 'radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 62%), linear-gradient(155deg, rgba(25, 34, 58, 0.94) 0%, rgba(16, 19, 34, 0.98) 100%)'
+                  : 'radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.14) 0%, transparent 62%), linear-gradient(155deg, rgba(27, 31, 51, 0.94) 0%, rgba(16, 19, 34, 0.98) 100%)';
+
+          const cardBorder = isClaimed
+            ? 'rgba(16, 185, 129, 0.42)'
+            : lockedByLevel
+              ? 'rgba(255, 255, 255, 0.08)'
+              : `${item.accent}44`;
 
           return (
             <motion.div
               key={item.id}
+              data-reward-state={isClaimed ? 'claimed' : lockedByLevel ? 'locked' : 'available'}
               initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={{ opacity: lockedByLevel ? 0.78 : 1, y: 0 }}
               transition={{ duration: 0.25, delay: idx * 0.04 }}
-              whileHover={{ y: -3 }}
+              whileHover={!lockedByLevel ? { y: -4 } : undefined}
               style={{
-                background: 'linear-gradient(150deg, rgba(27, 31, 51, 0.9) 0%, rgba(16, 19, 34, 0.98) 100%)',
-                border: `1px solid ${isClaimed ? 'rgba(16,185,129,0.4)' : 'rgba(255,255,255,0.1)'}`,
+                position: 'relative',
+                overflow: 'hidden',
+                background: cardBackground,
+                border: `1px solid ${cardBorder}`,
+                borderTop: `2px solid ${isClaimed ? '#34D399' : lockedByLevel ? 'rgba(148,163,184,0.35)' : item.accent}`,
                 borderRadius: '20px',
                 padding: '18px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '12px'
+                gap: '12px',
+                boxShadow: !lockedByLevel && !isClaimed
+                  ? `0 14px 28px -18px ${item.accent}66, inset 0 1px 0 rgba(255,255,255,0.08)`
+                  : 'inset 0 1px 0 rgba(255,255,255,0.04)'
               }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '8px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-                  <span style={{ fontSize: '0.64rem', fontWeight: 900, color: item.accent, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    {item.rarity}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '6px' }}>
+                  <span style={{ fontSize: '0.64rem', fontWeight: 900, color: lockedByLevel ? '#94A3B8' : item.accent, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    {item.rarity} · {item.category}
                   </span>
-                  <span style={{ fontSize: '0.66rem', color: '#64748B', fontWeight: 700 }}>
-                    {item.category}
+                  <span
+                    style={{
+                      fontSize: '0.62rem',
+                      fontWeight: 900,
+                      color: statusMeta.color,
+                      background: statusMeta.bg,
+                      border: `1px solid ${statusMeta.border}`,
+                      borderRadius: '999px',
+                      padding: '2px 8px',
+                      letterSpacing: '0.4px',
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    {statusMeta.label}
                   </span>
                 </div>
 
-                <div style={{ margin: '4px 0' }}>
-                  {item.category === 'Mystery Vault' ? (
-                    <RewardChest size={68} animated={!isClaimed} />
-                  ) : item.costType === 'Gems' ? (
-                    <GemCrystal size={54} variant="diamond" glow={!isClaimed} />
+                <div
+                  style={{
+                    margin: '6px 0 2px',
+                    filter: lockedByLevel ? 'grayscale(0.75) brightness(0.75)' : isClaimed ? 'saturate(0.85)' : 'drop-shadow(0 8px 16px rgba(0,0,0,0.45))'
+                  }}
+                >
+                  {isVault ? (
+                    <RewardChest size={68} animated={!isClaimed && !lockedByLevel} />
+                  ) : isGemItem ? (
+                    <GemCrystal size={54} variant="diamond" glow={!isClaimed && !lockedByLevel} />
                   ) : (
-                    <VECoin size={54} glow={!isClaimed} />
+                    <VECoin size={54} glow={!isClaimed && !lockedByLevel} />
                   )}
                 </div>
 
-                <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.02rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
+                <h3 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '1.02rem', fontWeight: 800, color: lockedByLevel ? '#CBD5E1' : '#FFFFFF', margin: 0 }}>
                   {item.title}
                 </h3>
 
@@ -290,9 +338,12 @@ export const RewardsCenter = ({
                 </div>
               </div>
 
-              <button
+              <motion.button
+                type="button"
                 disabled={isClaimed || lockedByLevel}
+                whileTap={!isClaimed && !lockedByLevel ? { scale: 0.97 } : undefined}
                 onClick={() => {
+                  if (isClaimed || lockedByLevel) return;
                   const res = onClaimRewardItem(item);
                   if (!res.ok) showStatus(res.reason, true);
                 }}
@@ -304,7 +355,11 @@ export const RewardsCenter = ({
                       ? 'rgba(255, 255, 255, 0.06)'
                       : 'var(--gold-sheen)',
                   color: isClaimed ? '#34D399' : lockedByLevel ? '#94A3B8' : '#161827',
-                  border: isClaimed ? '1px solid rgba(16, 185, 129, 0.35)' : 'none',
+                  border: isClaimed
+                    ? '1px solid rgba(16, 185, 129, 0.35)'
+                    : lockedByLevel
+                      ? '1px solid rgba(255, 255, 255, 0.1)'
+                      : 'none',
                   borderRadius: '999px',
                   padding: '10px 14px',
                   fontFamily: "'Outfit', sans-serif",
@@ -314,7 +369,9 @@ export const RewardsCenter = ({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '6px'
+                  gap: '6px',
+                  minHeight: '42px',
+                  boxShadow: !isClaimed && !lockedByLevel ? '0 8px 18px -6px rgba(245, 158, 11, 0.5)' : 'none'
                 }}
               >
                 {isClaimed ? (
@@ -332,7 +389,7 @@ export const RewardsCenter = ({
                 ) : (
                   <>Redeem ({item.costAmount} {item.costType})</>
                 )}
-              </button>
+              </motion.button>
             </motion.div>
           );
         })}

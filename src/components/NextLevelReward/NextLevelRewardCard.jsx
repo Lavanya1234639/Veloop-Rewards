@@ -163,16 +163,23 @@ export const NextLevelRewardCard = ({
             className="reward-chest-wrap"
             style={{
               cursor: 'pointer',
-              flexShrink: 0,
-              position: 'relative',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
               padding: '4px'
             }}
             title="Inspect Vault"
           >
-            <RewardChest size={84} animated={true} />
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                inset: '-8px',
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(168, 85, 247, 0.34) 0%, rgba(245, 158, 11, 0.16) 55%, transparent 72%)',
+                filter: 'blur(10px)',
+                animation: 'pulseHalo 3.5s ease-in-out infinite',
+                pointerEvents: 'none'
+              }}
+            />
+            <RewardChest size={78} animated={true} />
           </div>
         </div>
 
@@ -202,16 +209,21 @@ export const NextLevelRewardCard = ({
               <ChevronRight size={14} />
             </button>
           </div>
-          <div style={{ width: '100%', height: '6px', borderRadius: '999px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+          <div style={{ width: '100%', height: '7px', borderRadius: '999px', background: 'rgba(12, 14, 24, 0.85)', border: '1px solid rgba(255,255,255,0.08)', overflow: 'hidden' }}>
             <div
               style={{
                 width: `${progressPercent}%`,
                 height: '100%',
                 background: 'linear-gradient(90deg, #9333EA 0%, #38BDF8 100%)',
                 borderRadius: '999px',
-                transition: 'width 0.6s ease'
+                transition: 'width 0.6s ease',
+                position: 'relative',
+                overflow: 'hidden',
+                boxShadow: '0 0 12px rgba(56, 189, 248, 0.55)'
               }}
-            />
+            >
+              <div className="xp-bar-gleam" aria-hidden="true" />
+            </div>
           </div>
         </div>
       </div>

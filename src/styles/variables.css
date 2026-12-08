@@ -143,22 +143,21 @@ html, body {
   }
 }
 
-/* Responsive Hero Inner Layouts (Compact Horizontal on 320px+ matching Page 33) */
+/* Responsive Hero Inner Layouts (Pixel-accurate across 320px+ with zero negative-margin hacks) */
 .hero-center-row {
   display: flex;
   flex-direction: row;
   align-items: center;
   text-align: left;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 16px;
   position: relative;
   z-index: 2;
 }
 
-.hero-badge-wrap {
-  transform: scale(0.76);
-  transform-origin: left center;
-  margin-right: -18px;
+.responsive-hero-badge {
+  width: 78px;
+  height: 88px;
   flex-shrink: 0;
 }
 
@@ -171,15 +170,15 @@ html, body {
   margin-top: 7px;
 }
 
-@media (min-width: 440px) {
+@media (min-width: 420px) {
   .hero-center-row {
-    gap: 14px;
-    margin-bottom: 16px;
+    gap: 16px;
+    margin-bottom: 18px;
   }
 
-  .hero-badge-wrap {
-    transform: scale(1);
-    margin-right: 0;
+  .responsive-hero-badge {
+    width: 102px;
+    height: 114px;
   }
 
   .hero-chips-row {
@@ -195,40 +194,48 @@ html, body {
   justify-content: space-between;
   text-align: left;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   position: relative;
   z-index: 2;
 }
 
 .reward-chest-wrap {
-  transform: scale(0.76);
-  transform-origin: right center;
-  margin-left: -14px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
 .reward-pills-row {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 5px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 @media (min-width: 460px) {
   .reward-center-row {
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 14px;
+    margin-bottom: 16px;
   }
+}
 
-  .reward-chest-wrap {
-    transform: scale(1);
-    margin-left: 0;
-  }
+/* Gaming XP Bar Light Sweep */
+@keyframes progressGleam {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
 
-  .reward-pills-row {
-    gap: 6px;
-  }
+.xp-bar-gleam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: progressGleam 2.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 /* Earn More Quick Action Grid (3x2 on Mobile like Page 33, Row on Tablet/Desktop) */
@@ -732,6 +739,10 @@ html, body {
 
 .interactive-hover-card:hover {
   transform: translateY(-2px);
+}
+
+.level-badge-container:hover {
+  transform: scale(1.06) translateY(-2px);
 }
 
 /* Earn More XP Symmetrical Grid (2x4 Mobile, 4x2 Tablet/Desktop — zero orphan tile) */

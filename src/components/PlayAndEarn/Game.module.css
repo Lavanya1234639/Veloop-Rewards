@@ -514,16 +514,23 @@
 }
 
 .visualPointTile {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 10px 4px;
+  background: linear-gradient(160deg, rgba(32, 37, 66, 0.78) 0%, rgba(16, 19, 34, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 11px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.visualPointTile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.38);
 }
 
 .visualPointVal {

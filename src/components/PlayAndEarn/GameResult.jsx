@@ -117,26 +117,26 @@ export const GameResult = ({
 
         {/* Reward Allocation Row */}
         <div className={styles.rewardCardsRow}>
-          <div className={styles.rewardCardItem}>
+          <div className={styles.rewardCardItem} style={{ borderColor: 'rgba(168, 85, 247, 0.35)', background: 'rgba(168, 85, 247, 0.08)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '2px' }}>
               <XPOrb size={20} glow={false} />
-              <span className={styles.rewardAmount}>+{result.xpEarned}</span>
+              <span className={styles.rewardAmount} style={{ color: '#E9D5FF' }}>+{result.xpEarned}</span>
             </div>
             <span className={styles.rewardTypeLabel}>XP Credited</span>
           </div>
 
-          <div className={styles.rewardCardItem}>
+          <div className={styles.rewardCardItem} style={{ borderColor: 'rgba(245, 158, 11, 0.35)', background: 'rgba(245, 158, 11, 0.08)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '2px' }}>
               <VECoin size={20} glow={false} />
-              <span className={styles.rewardAmount}>+{result.veEarned}</span>
+              <span className={styles.rewardAmount} style={{ color: '#FDE68A' }}>+{result.veEarned}</span>
             </div>
             <span className={styles.rewardTypeLabel}>VEs Earned</span>
           </div>
 
-          <div className={styles.rewardCardItem}>
+          <div className={styles.rewardCardItem} style={{ borderColor: 'rgba(16, 185, 129, 0.35)', background: 'rgba(16, 185, 129, 0.08)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '2px' }}>
               <GemCrystal size={19} variant="emerald" glow={false} />
-              <span className={styles.rewardAmount}>+{result.gemsEarned || 0}</span>
+              <span className={styles.rewardAmount} style={{ color: '#6EE7B7' }}>+{result.gemsEarned || 0}</span>
             </div>
             <span className={styles.rewardTypeLabel}>Bonus Gems</span>
           </div>

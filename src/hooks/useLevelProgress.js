@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import {
   initialUserData,
   levelRoadmap,
@@ -121,6 +121,27 @@ export const useLevelProgress = () => {
   const [pendingLevelUp, setPendingLevelUp] = useState(null);
   const [achievementToast, setAchievementToast] = useState(null);
   const [vaultReveal, setVaultReveal] = useState(null);
+  const prevLevelRef = useRef(userData.currentLevel);
+
+  // Detect automatic level-ups outside state updaters (React 19 StrictMode safe)
+  useEffect(() => {
+    if (userData.currentLevel > prevLevelRef.current) {
+      const sorted = [...levelRoadmap].sort((a, b) => a.level - b.level);
+      const reachedTier = sorted.find((t) => t.level === userData.currentLevel);
+      if (reachedTier) {
+        setPendingLevelUp({
+          level: reachedTier.level,
+          reward: {
+            veAmount: reachedTier.reward?.veAmount || 500,
+            gemsAmount: reachedTier.reward?.gemsAmount || 25,
+            spins: reachedTier.reward?.spins || 2,
+            perks: reachedTier.perks || []
+          }
+        });
+      }
+    }
+    prevLevelRef.current = userData.currentLevel;
+  }, [userData.currentLevel]);
 
   // Persist to localStorage
   useEffect(() => {
@@ -210,7 +231,6 @@ export const useLevelProgress = () => {
       setUserData((prev) => {
         const nextXP = prev.currentXP + finalXP;
         const { activeTier, nextTier } = resolveTierProgress(nextXP, prev.currentLevel);
-        const leveledUp = activeTier.level > prev.currentLevel;
 
         const updatedHighScore =
           typeof score === 'number'
@@ -223,18 +243,6 @@ export const useLevelProgress = () => {
           } catch {
             // Ignore storage errors
           }
-        }
-
-        if (leveledUp) {
-          setPendingLevelUp({
-            level: activeTier.level,
-            reward: {
-              veAmount: activeTier.reward?.veAmount || 500,
-              gemsAmount: activeTier.reward?.gemsAmount || 25,
-              spins: activeTier.reward?.spins || 2,
-              perks: activeTier.perks || []
-            }
-          });
         }
 
         const nextLevelReward = nextTier
@@ -318,35 +326,30 @@ export const useLevelProgress = () => {
 
   const handleCompleteMissionItem = useCallback(
     (missionId) => {
-      let targetMission = null;
+      const targetMission = dailyChecklist.find((m) => m.id === missionId && !m.completed);
+      if (!targetMission) return null;
+
       setDailyChecklist((prev) =>
-        prev.map((m) => {
-          if (m.id === missionId && !m.completed) {
-            targetMission = m;
-            return { ...m, completed: true };
-          }
-          return m;
-        })
+        prev.map((m) => (m.id === missionId ? { ...m, completed: true } : m))
       );
 
-      if (targetMission) {
-        setUserData((prev) => ({
-          ...prev,
-          dailyTasksCompleted: Math.min(prev.dailyTasksTotal, prev.dailyTasksCompleted + 1)
-        }));
-        const creditedXP = addRewards({ xp: targetMission.xp, ves: targetMission.ves });
-        pushRecentActivity({
-          type: 'task',
-          title: targetMission.title,
-          xp: `+${creditedXP} XP`,
-          ves: `+${targetMission.ves} VEs`,
-          category: 'Tasks',
-          icon: 'check-circle'
-        });
-      }
+      setUserData((prev) => ({
+        ...prev,
+        dailyTasksCompleted: Math.min(prev.dailyTasksTotal, prev.dailyTasksCompleted + 1)
+      }));
+
+      const creditedXP = addRewards({ xp: targetMission.xp, ves: targetMission.ves });
+      pushRecentActivity({
+        type: 'task',
+        title: targetMission.title,
+        xp: `+${creditedXP} XP`,
+        ves: `+${targetMission.ves} VEs`,
+        category: 'Tasks',
+        icon: 'check-circle'
+      });
       return targetMission;
     },
-    [addRewards, pushRecentActivity]
+    [addRewards, dailyChecklist, pushRecentActivity]
   );
 
   const handleClaimActivityReward = useCallback(

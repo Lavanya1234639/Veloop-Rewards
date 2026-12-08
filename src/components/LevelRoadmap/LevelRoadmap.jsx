@@ -297,7 +297,13 @@ export const LevelRoadmap = ({ levels = [], currentLevel = 5 }) => {
 
                 {/* 3D Emblem */}
                 <div style={{ marginBottom: '6px' }}>
-                  <LevelBadge level={lvl.level} size="small" animated={isCurrent} showGlow={!isLocked} />
+                  <LevelBadge
+                    level={lvl.level}
+                    size="small"
+                    state={isCurrent ? 'current' : isLocked ? 'locked' : 'unlocked'}
+                    animated={isCurrent}
+                    showGlow={!isLocked}
+                  />
                 </div>
 
                 {/* Minimal Rank Name + Reward */}

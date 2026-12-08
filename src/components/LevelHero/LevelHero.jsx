@@ -125,10 +125,21 @@ export const LevelHero = ({
         <div
           onClick={onTriggerLevelUp}
           title="Preview Level-Up Celebration"
-          className="hero-badge-wrap"
           style={{ cursor: 'pointer', flexShrink: 0, position: 'relative' }}
         >
-          <LevelBadge level={currentLevel} size="default" animated={true} />
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: '-6px',
+              borderRadius: '50%',
+              background: 'radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(168, 85, 247, 0.14) 55%, transparent 72%)',
+              filter: 'blur(8px)',
+              animation: 'pulseHalo 3.6s ease-in-out infinite',
+              pointerEvents: 'none'
+            }}
+          />
+          <LevelBadge level={currentLevel} size="default" state="current" animated={true} className="responsive-hero-badge" />
         </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -193,9 +204,13 @@ export const LevelHero = ({
               borderRadius: '9999px',
               boxShadow: '0 0 14px rgba(245, 158, 11, 0.65)',
               transition: 'width 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
-              animation: 'progressFill 0.9s ease-out'
+              animation: 'progressFill 0.9s ease-out',
+              position: 'relative',
+              overflow: 'hidden'
             }}
-          />
+          >
+            <div className="xp-bar-gleam" aria-hidden="true" />
+          </div>
         </div>
       </div>
     </div>

@@ -35,9 +35,10 @@ export const MemoryMatchPlay = ({ onGameOver, onQuit, onOpenInfo }) => {
   const [elapsedSec, setElapsedSec] = useState(0);
   const [streak, setStreak] = useState(0);
   const [maxStreak, setMaxStreak] = useState(0);
-  const [isLocked, setIsLocked] = useState(false);
 
   const finishedRef = useRef(false);
+  const flippedRef = useRef([]);
+  const lockedRef = useRef(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -68,16 +69,17 @@ export const MemoryMatchPlay = ({ onGameOver, onQuit, onOpenInfo }) => {
   };
 
   const handleCardClick = (index) => {
-    if (finishedRef.current || isLocked) return;
-    if (flippedIndices.includes(index) || cards[index].matched) return;
+    if (finishedRef.current || lockedRef.current) return;
+    if (flippedRef.current.includes(index) || cards[index].matched) return;
 
-    const nextFlipped = [...flippedIndices, index];
+    const nextFlipped = [...flippedRef.current, index];
+    flippedRef.current = nextFlipped;
     setFlippedIndices(nextFlipped);
 
     if (nextFlipped.length === 2) {
       const nextMoves = moves + 1;
       setMoves(nextMoves);
-      setIsLocked(true);
+      lockedRef.current = true;
 
       const [firstIdx, secondIdx] = nextFlipped;
       const firstCard = cards[firstIdx];
@@ -120,14 +122,16 @@ export const MemoryMatchPlay = ({ onGameOver, onQuit, onOpenInfo }) => {
             }
             return updated;
           });
+          flippedRef.current = [];
+          lockedRef.current = false;
           setFlippedIndices([]);
-          setIsLocked(false);
         }, 360);
       } else {
         setStreak(0);
         setTimeout(() => {
+          flippedRef.current = [];
+          lockedRef.current = false;
           setFlippedIndices([]);
-          setIsLocked(false);
         }, 700);
       }
     }

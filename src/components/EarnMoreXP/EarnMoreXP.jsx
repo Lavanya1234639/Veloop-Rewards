@@ -137,20 +137,21 @@ export const EarnMoreXP = ({
               onClick={() => handleCardClick(act)}
               className="interactive-hover-card"
               style={{
-                background: 'linear-gradient(155deg, rgba(28, 32, 58, 0.86) 0%, rgba(18, 21, 38, 0.96) 100%)',
+                background: 'linear-gradient(155deg, rgba(28, 32, 58, 0.9) 0%, rgba(16, 19, 34, 0.98) 100%)',
                 border: isPlayable
-                  ? '1px solid rgba(56, 189, 248, 0.32)'
-                  : '1px solid rgba(255, 255, 255, 0.08)',
+                  ? '1px solid rgba(56, 189, 248, 0.36)'
+                  : '1px solid rgba(255, 255, 255, 0.09)',
                 borderRadius: '20px',
-                padding: '16px 10px',
+                padding: '18px 10px',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
                 textAlign: 'center',
-                gap: '8px',
+                gap: '9px',
                 cursor: 'pointer',
                 position: 'relative',
+                boxShadow: '0 10px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07)',
                 opacity: isComingSoon ? 0.65 : 1
               }}
             >
